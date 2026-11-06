@@ -1,8 +1,8 @@
-# ADD mixin:standard-ui:codeblock-lang-fix
+# MODIFY mixin:standard-ui:codeblock-lang-fix
 
 ## Metadata
 
-template: `.agents/domains/specs/templates/no-comply-mod-entity-spec-template.md`
+template: `./knowledge/specs/no-comply-mod-entity-spec-template.md`
 
 ## Why
 

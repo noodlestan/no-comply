@@ -91,18 +91,30 @@ Projects in this repository use the following workflows:
 This repository maintains one repository level backlog:
 
 - The backlog lives at `_backlog/` with subdirectories such as `/3-now` and `/4-next/`.
-- The short-term focus is captured in `_backlog/_parking-lot.md`.lot.md`.
+- The short-term focus is captured in `_backlog/_parking-lot.md`.
 
 ## Spec Templates
 
-This section documents the available spec templates that can be used to generate specifications from backlog tasks. Templates are organized by type (`add`, `modify`) and include metadata about the entity kind, package, and required inputs.
+Spec templates available in this repo, one section per template.
+Resolved by Routine: Read Spec Instructions for every `write-spec` command.
 
-### Available Templates
+### Spec Template: No Comply New Entity Spec
 
-| Template Type | Template Name      | Template Path                                             | Entity Kind                         | Skill                         |
-| ------------- | ------------------ | --------------------------------------------------------- | ----------------------------------- | ----------------------------- |
-| `add`         | New Entity Spec    | `./knowledge/specs/no-comply-new-entity-spec-template.md` | component, mixin, provider, service | `write-no-comply-entity-task` |
-| `modify`      | Modify Entity Spec | `./knowledge/specs/no-comply-mod-entity-spec-template.md` | component, mixin, removal, refactor | `write-no-comply-entity-task` |
+- **Path:** `./knowledge/specs/no-comply-new-entity-spec-template.md`
+- **Type:** `add`
+- **Entity Kinds:** component, mixin, provider, service
+- **Fields:** why, example-usage, identity, responsibility, accessibility, composes, accepts-props, computes, styles, exposes-api, component, props, parts, renders
+- **Knowledge:** `./reference/conventions/components.md` (Identity, Responsibility, Component, Props, Parts, Renders); `./reference/conventions/composition.md` (Composes, Accepts Props, Computes, Exposes API); `./reference/patterns/components.md` (Component, Parts, Renders); `./reference/glossary.md` (Identity)
+- **Usage:** New entity with no existing counterpart.
+
+### Spec Template: No Comply Modify Entity Spec
+
+- **Path:** `./knowledge/specs/no-comply-mod-entity-spec-template.md`
+- **Type:** `modify`
+- **Entity Kinds:** component, mixin, provider, service, removal, refactor
+- **Fields:** why, example-usage, identity, responsibility, impact, changes, accessibility, responsibilities, changes-to-props, changes-to-computations, changes-to-composition, changes-to-styles, changes-to-api, other-changes
+- **Knowledge:** `./reference/conventions/components.md` (Identity, Responsibility, Impact, Component); `./reference/conventions/composition.md` (Changes to Composition, Changes to Computations, Changes to API); `./reference/patterns/components.md` (Changes to Props, Changes to Styles)
+- **Usage:** Modification, removal or refactor of an existing entity.
 
 ---
 

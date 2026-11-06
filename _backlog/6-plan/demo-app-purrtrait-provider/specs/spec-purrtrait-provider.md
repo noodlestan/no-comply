@@ -2,7 +2,7 @@
 
 ## Metadata
 
-template: `.agents/domains/specs/templates/no-comply-new-entity-spec-template.md`
+template: `./knowledge/specs/no-comply-new-entity-spec-template.md`
 
 ## Why
 

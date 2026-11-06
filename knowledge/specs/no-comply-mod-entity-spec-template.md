@@ -1,13 +1,33 @@
-# No Comply New Entity Specification Template
+# No Comply Modify Entity Specification Template
+
+template: `./knowledge/specs/no-comply-mod-entity-spec-template.md`
 
 > Template for Modifications / Removals / Refactors.
 > Rules for content and template usage in `SKILL.md` §"Rules for Writing Content for Entity Specifications" and §"Rules for Creating Entity Specifications from Template".
 
----
+**Template Name:** No Comply Modify Entity Spec Template
 
-## Metadata
+**Template Path:** `./knowledge/specs/no-comply-mod-entity-spec-template.md`
 
-template: `.agents/skills/write-no-comply-entity-task/no-comply-mod-entity-spec-template.md`
+**Type:** `modify`
+
+**Entity Kinds:** component, mixin, provider, service, removal, refactor
+
+**Fields:** why, example-usage, identity, responsibility, impact, changes, accessibility, responsibilities, changes-to-props, changes-to-computations, changes-to-composition, changes-to-styles, changes-to-api, other-changes
+
+**Knowledge:**
+
+- Conventions: `./reference/conventions/components.md` for Identity, Responsibility, Impact, Component
+- Conventions: `./reference/conventions/composition.md` for Changes to Composition, Changes to Computations, Changes to API
+- Patterns: `./reference/patterns/components.md` for Changes to Props, Changes to Styles
+
+**Usage:** Modification, removal or refactor of an existing entity.
+
+> The block above describes this template. Do not copy it into the generated spec.
+
+Change the h1 title to match the following pattern:
+
+`# MODIFY|REMOVE|REFACTOR mixin:solid-composables:badge`
 
 ## Why
 

@@ -1,15 +1,34 @@
 # No Comply New Entity Specification Template
 
+template: `./knowledge/specs/no-comply-new-entity-spec-template.md`
+
 > Template for new entities.
 > Rules for content and template usage in `SKILL.md` §"Rules for Writing Content for Entity Specifications" and §"Rules for Creating Entity Specifications from Template".
 
-Change the h1 title to the match the following pattern:
+**Template Name:** No Comply New Entity Spec Template
 
-`# ADD|REMOVE|MODIFY mixin:solid-composables:badge`
+**Template Path:** `./knowledge/specs/no-comply-new-entity-spec-template.md`
 
-## Metadata
+**Type:** `add`
 
-template: `.agents/skills/write-no-comply-entity-task/no-comply-new-entity-spec-template.md`
+**Entity Kinds:** component, mixin, provider, service
+
+**Fields:** why, example-usage, identity, responsibility, accessibility, composes, accepts-props, computes, styles, exposes-api, component, props, parts, renders
+
+**Knowledge:**
+
+- Conventions: `./reference/conventions/components.md` for Identity, Responsibility, Component, Props, Parts, Renders
+- Conventions: `./reference/conventions/composition.md` for Composes, Accepts Props, Computes, Exposes API
+- Patterns: `./reference/patterns/components.md` for Component, Parts, Renders
+- Glossary: `./reference/glossary.md` for Identity
+
+**Usage:** New entity with no existing counterpart.
+
+> The block above describes this template. Do not copy it into the generated spec.
+
+Change the h1 title to match the following pattern:
+
+`# ADD mixin:solid-composables:badge`
 
 ## Why
 
@@ -68,6 +87,8 @@ Composes `createSomethingNew()` inheriting all its props and exposing its full A
 
 Composes `createSomethingMore()` inheriting some props and exposing only the `$label` member, merged with the local styles.
 
+Composes `AlignedToFirstLineMixin` propagating the `alignFirstLine` prop.
+
 ## Accepts Props
 
 **Own props:**
@@ -79,10 +100,6 @@ Composes `createSomethingMore()` inheriting some props and exposing only the `$l
 
 - All props from `SomethingElseMixin`
 - Props `bar` and `baz` from `YetAnotherComosable`
-
-## Composes
-
-Composes `AlignedToFirstLineMixin` propagating the `alignFirstLine` prop.
 
 ## Computes
 
@@ -132,18 +149,18 @@ The new new `.palette-{palette}` classes map palette variants to `--{size}` toke
 
 Is a `ParentComponent` with regular `chilren` prop.
 
-### Props (for component entities only)
+## Props (for component entities only)
 
 Accepts also `ClosedTagProps` as `$others`.
 
-### Parts (for component entities only)
+## Parts (for component entities only)
 
 For multi-part components specify each part `Props`, `API` and what they render.
 
 - RULE: A very basic component part can be expressed here in no more than 5 bullet points.
 - RULE: A more complex component part requires its own specification file.
 
-### Renders (for component entities only)
+## Renders (for component entities only)
 
 **Structure**
 
@@ -164,3 +181,10 @@ Pseudo code:
 - The `SomethingProvider` (from ...) provides ... required by ... to ...
 - `div $root` - Visual root of the component
 - `PrivatePart` - partial to render the formatted number
+
+## Knowledge
+
+- Conventions: `./reference/conventions/components.md` for Identity, Responsibility, Component, Props, Parts, Renders
+- Conventions: `./reference/conventions/composition.md` for Composes, Accepts Props, Computes, Exposes API
+- Patterns: `./reference/patterns/components.md` for Component, Parts, Renders
+- Glossary: `./reference/glossary.md` for Identity
