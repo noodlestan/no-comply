@@ -50,27 +50,4 @@
 
 **PackageFile:** `package.json`
 
-**Dependencies:**
-
-- Runtime:
-  - `@no-comply/solid-primitives`
-
-- Peer:
-  - Package Dependency Set: Solid Lib Peer
-
-- Dev:
-  - Package Dependency Set: Purrception Extract
-  - Package Dependency Set: Solid Lib Development
-
-**Scripts:**
-
-- Package Script Set: Lib Build
-- Package Script Set: Purrception Extract
-- Package Script Set: Common Scripts
-
-**Scaffolders:**
-
-- Scaffolder Skeleton: Lib Package
-- Scaffolder Skeleton: Package Common
-
 **License:** License: Noodlestan 2025 MIT

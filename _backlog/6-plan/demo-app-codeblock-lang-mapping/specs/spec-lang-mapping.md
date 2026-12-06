@@ -18,7 +18,7 @@ const { getPurrceptionLang } = usePurrtraitProvider();
 const langId = getPurrceptionLang('javascript');
 
 // Use resolved language in CodeBlock
-<CodeBlock lang={langId} />
+<CodeBlock lang={langId} />;
 ```
 
 ## Identity

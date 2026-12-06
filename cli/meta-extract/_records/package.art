@@ -46,25 +46,8 @@
 
 **PackageFile:** `package.json`
 
-**Dependencies:**
+**Dependency Set:**
 
-- Runtime:
-  - `@no-comply/meta`
-  - `@purrception/primitives`
-  - `@purrception/lang-ts-extract`
-  - `@purrception/source-fs`
-
-- Dev:
-  - Package Dependency Set: CLI Development
-
-**Scripts:**
-
-- Package Script Set: CLI Build
-- Package Script Set: Common Scripts
-
-**Scaffolders:**
-
-- Scaffolder Skeleton: CLI Package
-- Scaffolder Skeleton: Package Common
+- Dependency Set: Purrception Extraction CLI
 
 **License:** License: Noodlestan 2025 MIT

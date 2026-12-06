@@ -44,7 +44,9 @@
   "dependencies": {
     "@no-comply/meta": "*",
     "@purrception/primitives": "0.1.0",
-    "@purrception/lang-ts-extract": "0.1.0",
+    "@purrception/lang-ts-extract": "0.1.1"
+  },
+  "devDependencies": {
     "@purrception/source-fs": "0.1.1"
   },
   "devDependencies": {}

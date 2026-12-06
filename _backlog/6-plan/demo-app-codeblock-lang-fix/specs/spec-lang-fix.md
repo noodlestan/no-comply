@@ -19,7 +19,7 @@ import { usePurrceptionLang } from '@purrtrait/solid-code';
 const langId = usePurrceptionLang('javascript');
 
 // Use the resolved language ID
-<CodeBlock lang={langId} />
+<CodeBlock lang={langId} />;
 ```
 
 ## Identity
