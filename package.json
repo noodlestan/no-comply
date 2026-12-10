@@ -15,10 +15,23 @@
     "url": "https://github.com/noodlestan/no-comply.git"
   },
   "private": true,
+  "packageManager": "npm@11.12.1",
   "engines": {
-    "node": ">=22"
+    "node": "^24.0.0",
+    "npm": "^11.12.1"
   },
-  "packageManager": "npm@10.2.3",
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^24.0.0",
+      "onFail": "error"
+    },
+    "packageManager": {
+      "name": "npm",
+      "version": "^11.12.1",
+      "onFail": "error"
+    }
+  },
   "workspaces": [
     "libs/*",
     "cli/*",
