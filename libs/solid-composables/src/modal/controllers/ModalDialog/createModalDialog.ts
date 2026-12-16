@@ -1,6 +1,6 @@
 import { createAriaDialog } from '@no-comply/solid-accessibility';
 import { createExposable, createModalContext, exposeAPI } from '@no-comply/solid-contexts';
-import { combineProps } from '@no-comply/solid-primitives';
+import { combineProps, computedProps } from '@no-comply/solid-primitives';
 
 import { createFocusTrap } from '../../../focus';
 
@@ -15,30 +15,28 @@ export const createModalDialog = (props: ModalDialogProps = {}): ModalDialogAPI 
 
 	const { $root: $dialogRoot, $label, $description } = createAriaDialog(locals);
 
+	// Native showModal() owns focus entry and return. The custom focus trap is
+	// opt-in; `focusable` only has meaning inside that trap, where it makes the
+	// container join the tab cycle with tabIndex=0. Without it the container is
+	// still a programmatic fallback target (tabIndex=-1) for the case where the
+	// original trigger was unmounted while the dialog was open.
+	const $focusTrapRoot = locals.trapFocus ? createFocusTrap(locals).$root : {};
+
+	const $fallbackFocusRoot = computedProps({
+		tabIndex: () => (locals.trapFocus ? (locals.focusable ? 0 : -1) : undefined),
+	});
+
 	const $dialogContextRoot = {
 		ref: context.setTargetRef,
 	};
 
-	const { $root: $focusTrapRoot } = createFocusTrap(locals);
-
-	const stopPropagation = (ev: Event) => ev.stopImmediatePropagation();
-
-	const handleKeyDown = async (ev: KeyboardEvent) => {
-		if (ev.key === 'Escape') {
-			locals.onDiscard?.(context);
-		}
-	};
-
 	const $static = {
 		component: 'dialog' as const,
-		onKeyDown: handleKeyDown,
-		onKeyUp: stopPropagation,
-		onKeyPress: stopPropagation,
 	};
 	const $root = $static;
 
 	return exposeAPI(expose, '$root', {
-		$root: combineProps($dialogRoot, $dialogContextRoot, $focusTrapRoot, $root),
+		$root: combineProps($dialogRoot, $dialogContextRoot, $focusTrapRoot, $fallbackFocusRoot, $root),
 		$label,
 		$description,
 		context,

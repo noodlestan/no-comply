@@ -84,14 +84,61 @@ const data = {
 			{
 				title: 'Basic usage',
 				description:
-					'Native close updates the harness so the dialog unmounts and reopens without Close (immediate).',
+					'Native showModal() owns focus and close updates the harness so the dialog unmounts and reopens without Close (immediate).',
 				tsx: `<Flex padding="l" direction="column" gap="m">
 					<ModalDialogDemo>
-						<ModalDialog tsx-view-target focusable onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => (
+						<ModalDialog tsx-view-target onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => (
 							<Flex direction="column" gap="m">
 								<Display level={2} {...dialog.$label}>Modal dialog</Display>
 								<Button variant="primary" onPress={() => dialog.context.close()}>Confirm</Button>
 								<Button variant="secondary" onPress={() => dialog.context.close()}>Cancel</Button>
+							</Flex>
+						)} />
+					</ModalDialogDemo>
+				</Flex>`,
+			},
+			{
+				title: 'Native focus (trapFocus off)',
+				description: 'showModal() owns focus. focusable is ignored unless trapFocus is enabled.',
+				tsx: `<Flex padding="l" direction="column" gap="m">
+					<ModalDialogDemo>
+						<ModalDialog tsx-view-target onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => (
+							<Flex direction="column" gap="m">
+								<Display level={2} {...dialog.$label}>Default focus</Display>
+								<Text>No custom trap; native showModal() manages focus.</Text>
+								<Button variant="primary" onPress={() => dialog.context.close()}>Confirm</Button>
+							</Flex>
+						)} />
+					</ModalDialogDemo>
+					<ModalDialogDemo>
+						<ModalDialog tsx-view-target focusable onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => (
+							<Flex direction="column" gap="m">
+								<Display level={2} {...dialog.$label}>focusable without trap</Display>
+								<Text>focusable has no effect while trapFocus is off.</Text>
+								<Button variant="primary" onPress={() => dialog.context.close()}>Confirm</Button>
+							</Flex>
+						)} />
+					</ModalDialogDemo>
+				</Flex>`,
+			},
+			{
+				title: 'Opt-in focus trap',
+				description:
+					'trapFocus enables the custom focus trap; focusable makes the container join the tab cycle with tabIndex=0.',
+				tsx: `<Flex padding="l" direction="column" gap="m">
+					<ModalDialogDemo>
+						<ModalDialog tsx-view-target trapFocus onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => (
+							<Flex direction="column" gap="m">
+								<Display level={2} {...dialog.$label}>Trap, container outside tab cycle</Display>
+								<Button variant="primary" onPress={() => dialog.context.close()}>Confirm</Button>
+							</Flex>
+						)} />
+					</ModalDialogDemo>
+					<ModalDialogDemo>
+						<ModalDialog tsx-view-target trapFocus focusable onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => (
+							<Flex direction="column" gap="m">
+								<Display level={2} {...dialog.$label}>Trap, container in tab cycle</Display>
+								<Button variant="primary" onPress={() => dialog.context.close()}>Confirm</Button>
 							</Flex>
 						)} />
 					</ModalDialogDemo>

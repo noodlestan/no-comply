@@ -9,23 +9,20 @@ import type {
 	ModalContextValue,
 } from '@no-comply/solid-contexts';
 
-import type { FocusTrapAPI, FocusTrapProps } from '../../../focus';
+import type { FocusTrapProps } from '../../../focus';
 
 export type ModalDialogProps = AriaDialogProps &
 	FocusTrapProps &
 	ModalContextOptions & {
+		trapFocus?: boolean;
 		onDiscard?: (context: ModalContext) => void;
 	};
 
 export type ModalDialogAPI = {
-	$root: AriaDialogAPI['$root'] &
-		FocusTrapAPI['$root'] & {
-			ref: (el: HTMLDialogElement | null) => void;
-			component: 'dialog';
-			onKeyDown: (ev: KeyboardEvent) => void;
-			onKeyUp: (ev: KeyboardEvent) => void;
-			onKeyPress: (ev: KeyboardEvent) => void;
-		};
+	$root: AriaDialogAPI['$root'] & {
+		ref: (el: HTMLDialogElement | null) => void;
+		component: 'dialog';
+	};
 	$label: AriaLabelledAPI['$label'];
 	$description: AriaLabelledAPI['$description'];
 	context: ModalContext;

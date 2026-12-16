@@ -12,5 +12,6 @@ export const MODAL_DIALOG_PROPS = definePropKeys<ModalDialogProps>()([
 	...ARIA_DIALOG_PROPS,
 	...FOCUS_TRAP_PROPS,
 	...MODAL_CONTEXT_OPTIONS,
+	'trapFocus',
 	'onDiscard',
 ]);

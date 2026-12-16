@@ -33,6 +33,9 @@ export function createPressable(
 			return;
 		}
 		if (ev.key === 'Enter' || ev.key === ' ') {
+			// Prevent the native click that follows Enter (and Space on a button)
+			// from dispatching onPress a second time.
+			ev.preventDefault();
 			ev.stopImmediatePropagation();
 			locals.onPress?.(ev);
 		}
