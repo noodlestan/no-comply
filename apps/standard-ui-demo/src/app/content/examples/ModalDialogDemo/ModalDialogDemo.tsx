@@ -1,5 +1,7 @@
 import { Button, Flex, Text } from '@no-comply/standard-ui';
-import { type Component, type JSX, Show, createSignal } from 'solid-js';
+import { type Component, type JSX, Show, createSignal, onCleanup, onMount } from 'solid-js';
+
+export const MODAL_DIALOG_DEMO_CLOSE = 'modal-dialog-demo:close';
 
 type Props = {
 	children?: JSX.Element;
@@ -18,6 +20,16 @@ export const ModalDialogDemo: Component<Props> = props => {
 		setLog('closed (immediate)');
 		setShow(false);
 	};
+
+	const handleClose = () => {
+		setLog('closed');
+		setShow(false);
+	};
+
+	onMount(() => {
+		document.addEventListener(MODAL_DIALOG_DEMO_CLOSE, handleClose);
+		onCleanup(() => document.removeEventListener(MODAL_DIALOG_DEMO_CLOSE, handleClose));
+	});
 
 	return (
 		<Flex direction="column" gap="m">

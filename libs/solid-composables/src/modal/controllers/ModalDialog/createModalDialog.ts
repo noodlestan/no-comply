@@ -1,6 +1,6 @@
 import { createAriaDialog } from '@no-comply/solid-accessibility';
 import { createExposable, createModalContext, exposeAPI } from '@no-comply/solid-contexts';
-import { combineProps, computedProps, dataBoolean } from '@no-comply/solid-primitives';
+import { combineProps } from '@no-comply/solid-primitives';
 
 import { createFocusTrap } from '../../../focus';
 
@@ -35,9 +35,7 @@ export const createModalDialog = (props: ModalDialogProps = {}): ModalDialogAPI 
 		onKeyUp: stopPropagation,
 		onKeyPress: stopPropagation,
 	};
-	const $root = computedProps($static, {
-		'data-modal-dialog-is-active': () => dataBoolean(context.isActive()),
-	});
+	const $root = $static;
 
 	return exposeAPI(expose, '$root', {
 		$root: combineProps($dialogRoot, $dialogContextRoot, $focusTrapRoot, $root),

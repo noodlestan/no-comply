@@ -4,6 +4,9 @@ import type { BaseContext } from '../../../context';
 
 export type ModalContextOptions = {
 	sticky?: boolean;
+	onClose?: () => void;
+	onCancel?: () => void;
+	onOpenChange?: (open: boolean) => void;
 };
 
 export type ModalContext = BaseContext & {
@@ -11,8 +14,7 @@ export type ModalContext = BaseContext & {
 	id: string;
 	setTargetRef: (el: HTMLDialogElement | null) => void;
 	sticky: Accessor<boolean>;
-	index: Accessor<number>;
-	isActive: Accessor<boolean>;
+	open: () => void;
 	close: () => Promise<void>;
 };
 

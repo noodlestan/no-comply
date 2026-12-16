@@ -38,7 +38,7 @@ This section summarises each package's role in the ecosystem, their scope, and r
 - **Package name:** `@no-comply/solid-contexts`
 - **Description:** Context-aware services and providers for SolidJS applications and component libraries.
 - **Role in ecosystem:** Provides a collection of context factories and providers that can be used at the level of composables, component, or applications to manage state and resources, encapsulate logic, and expose APIs.
-- **Scope:** Contexts grouped by domain: focus management, form state, icon registry, label/i18n services with i18next, locale, modal stack, navigation tree, selection, settings, keyboard shortcuts, and system-level bootstrapping. Includes a **experimental WIP ContextTree** that tracks persistent contexts with parent/child controller hierarchy and active state, aimed at supporting a keyboard shortcut service.
+- **Scope:** Contexts grouped by domain: focus management, form state, icon registry, label/i18n services with i18next, locale, navigation tree, selection, settings, keyboard shortcuts, and system-level bootstrapping. Includes a **experimental WIP ContextTree** that tracks persistent contexts with parent/child controller hierarchy and active state, aimed at supporting a keyboard shortcut service.
 - **Dependencies:** `@no-comply/solid-accessibility`, `@no-comply/solid-primitives`, `@solid-primitives/map`, `@solid-primitives/refs`, `@solid-primitives/set`, `ts-deepmerge`. Peer deps: `html-parse-string`, `i18next`, `lucide-solid`, `solid-js`.
 - **Dependency of:** `solid-composables`, `solid-dev-tools`, `standard-ui`.
 

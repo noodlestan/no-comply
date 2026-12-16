@@ -1,34 +1,54 @@
 import { uuid } from '@no-comply/solid-primitives';
 import { createSignal, onCleanup, onMount } from 'solid-js';
 
-import { useModals } from '../../providers';
-
 import type { ModalContext, ModalContextOptions, ModalContextValue } from './types';
 
 export const createModalContext = (options: ModalContextOptions = {}): ModalContextValue => {
-	const [isClosed, setIsClosed] = createSignal(false);
+	const [isOpen, setIsOpen] = createSignal(false);
 	let targetEl: HTMLDialogElement | undefined;
-	let resolvePromise: () => void;
-
-	const { addModal, removeModal, getModalIndex, isModalActive: isModalCurrent } = useModals();
+	let resolveClose: (() => void) | undefined;
 
 	const id = uuid();
 
-	const handleAnimationEnd = () => {
-		if (isClosed()) {
-			resolvePromise();
+	const sticky = () => Boolean(options.sticky);
+
+	const setOpen = (open: boolean) => {
+		if (isOpen() === open) {
+			return;
 		}
+		setIsOpen(open);
+		options.onOpenChange?.(open);
+	};
+
+	const handleClose = () => {
+		setOpen(false);
+		options.onClose?.();
+		resolveClose?.();
+		resolveClose = undefined;
+	};
+
+	const handleCancel = (ev: Event) => {
+		if (sticky()) {
+			ev.preventDefault();
+		}
+		options.onCancel?.();
 	};
 
 	const close = async () => {
-		targetEl?.addEventListener('animationend', handleAnimationEnd);
-		targetEl?.addEventListener('animationcancel', handleAnimationEnd);
-		targetEl?.close();
-		setIsClosed(true);
-		if (!targetEl) {
+		if (!targetEl?.open) {
 			return;
 		}
-		return new Promise<void>(resolve => (resolvePromise = resolve));
+		const closed = new Promise<void>(resolve => (resolveClose = resolve));
+		targetEl.close();
+		return closed;
+	};
+
+	const open = () => {
+		if (!targetEl || !targetEl.isConnected || targetEl.open) {
+			return;
+		}
+		targetEl.showModal();
+		setOpen(true);
 	};
 
 	const setTargetRef = (el: HTMLDialogElement | null) => {
@@ -38,28 +58,31 @@ export const createModalContext = (options: ModalContextOptions = {}): ModalCont
 	onMount(() => {
 		// Solid assigns refs during element creation, before the dialog is connected.
 		// showModal() throws "Dialog element is not connected" if called from the ref.
-		if (targetEl && !targetEl.open) {
-			targetEl.showModal();
+		const el = targetEl;
+		if (!el) {
+			return;
 		}
+		el.addEventListener('close', handleClose);
+		el.addEventListener('cancel', handleCancel);
+		if (!el.open) {
+			el.showModal();
+		}
+		setOpen(true);
+	});
+
+	onCleanup(() => {
+		targetEl?.removeEventListener('close', handleClose);
+		targetEl?.removeEventListener('cancel', handleCancel);
 	});
 
 	const context: ModalContext = {
 		type: 'modal',
 		id,
 		setTargetRef,
-		index: () => getModalIndex(id),
-		isActive: () => isModalCurrent(id),
-		sticky: () => Boolean(options.sticky),
+		sticky,
+		open,
 		close,
 	};
-
-	addModal(context);
-
-	onCleanup(() => {
-		removeModal(id);
-		targetEl?.removeEventListener('animationend', handleAnimationEnd);
-		targetEl?.removeEventListener('animationcancel', handleAnimationEnd);
-	});
 
 	return [context];
 };

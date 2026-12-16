@@ -84,10 +84,10 @@ const data = {
 			{
 				title: 'Basic usage',
 				description:
-					'Open mounts the dialog; Confirm and Cancel call context.close(). The harness log shows open/immediate close.',
+					'Native close updates the harness so the dialog unmounts and reopens without Close (immediate).',
 				tsx: `<Flex padding="l" direction="column" gap="m">
 					<ModalDialogDemo>
-						<ModalDialog tsx-view-target focusable children={({ dialog }) => (
+						<ModalDialog tsx-view-target focusable onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => (
 							<Flex direction="column" gap="m">
 								<Display level={2} {...dialog.$label}>Modal dialog</Display>
 								<Button variant="primary" onPress={() => dialog.context.close()}>Confirm</Button>
@@ -98,17 +98,48 @@ const data = {
 				</Flex>`,
 			},
 			{
+				title: 'Sticky',
+				description: 'A sticky dialog ignores Escape but still closes on Confirm or Cancel.',
+				tsx: `<Flex padding="l" direction="column" gap="m">
+					<ModalDialogDemo>
+						<ModalDialog tsx-view-target sticky onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => (
+							<Flex direction="column" gap="m">
+								<Display level={2} {...dialog.$label}>Sticky dialog</Display>
+								<Text>Escape is ignored; use the buttons below.</Text>
+								<Button variant="primary" onPress={() => dialog.context.close()}>Confirm</Button>
+								<Button variant="secondary" onPress={() => dialog.context.close()}>Cancel</Button>
+							</Flex>
+						)} />
+					</ModalDialogDemo>
+				</Flex>`,
+			},
+			{
+				title: 'onOpenChange',
+				description:
+					'onOpenChange reports native open-state transitions from showModal() and close().',
+				tsx: `<Flex padding="l" direction="column" gap="m">
+					<ModalDialogDemo>
+						<ModalDialog tsx-view-target onOpenChange={(open) => console.log('open:', open)} onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => (
+							<Flex direction="column" gap="m">
+								<Display level={2} {...dialog.$label}>Open-state changes</Display>
+								<Button variant="primary" onPress={() => dialog.context.close()}>Confirm</Button>
+							</Flex>
+						)} />
+					</ModalDialogDemo>
+				</Flex>`,
+			},
+			{
 				title: 'All sizes',
 				lockedProps: ['size'],
 				tsx: `<Flex padding="l" direction="column" gap="m">
 					<ModalDialogDemo>
-						<ModalDialog tsx-view-target size="s" focusable children={({ dialog }) => <Display level={2} {...dialog.$label}>Small</Display>} />
+						<ModalDialog tsx-view-target size="s" focusable onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => <Display level={2} {...dialog.$label}>Small</Display>} />
 					</ModalDialogDemo>
 					<ModalDialogDemo>
-						<ModalDialog tsx-view-target size="m" focusable children={({ dialog }) => <Display level={2} {...dialog.$label}>Medium</Display>} />
+						<ModalDialog tsx-view-target size="m" focusable onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => <Display level={2} {...dialog.$label}>Medium</Display>} />
 					</ModalDialogDemo>
 					<ModalDialogDemo>
-						<ModalDialog tsx-view-target size="l" focusable children={({ dialog }) => <Display level={2} {...dialog.$label}>Large</Display>} />
+						<ModalDialog tsx-view-target size="l" focusable onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => <Display level={2} {...dialog.$label}>Large</Display>} />
 					</ModalDialogDemo>
 				</Flex>`,
 			},
