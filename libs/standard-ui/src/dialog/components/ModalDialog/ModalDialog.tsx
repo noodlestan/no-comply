@@ -22,7 +22,7 @@ export const ModalDialog: Component<Props> = props => {
 	const { _surface, contextValue } = dialog;
 
 	return (
-		<ModalPortal context={contextValue}>
+		<ModalPortal portal={props.portal} context={contextValue}>
 			<Surface {..._surface}>{({ surface }) => props.children({ dialog, surface })}</Surface>
 		</ModalPortal>
 	);

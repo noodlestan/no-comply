@@ -98,6 +98,26 @@ const data = {
 				</Flex>`,
 			},
 			{
+				title: 'Nested form (portal isolation)',
+				description:
+					'With portal enabled, a dialog rendered inside a form keeps its submit button from submitting the outer form.',
+				tsx: `<Flex padding="l" direction="column" gap="m">
+					<ModalDialogDemo>
+						<form onSubmit={(ev) => { ev.preventDefault(); window.__portalOuterSubmits = (window.__portalOuterSubmits || 0) + 1; }}>
+							<Text>Outer form — submitting it is a failure.</Text>
+							<ModalDialog tsx-view-target portal onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => (
+								<Flex direction="column" gap="m">
+									<Display level={2} {...dialog.$label}>Nested form dialog</Display>
+									<Text>The submit button below belongs to the dialog, isolated from the outer form by the portal.</Text>
+									<button type="submit" onClick={() => { window.__portalInnerClicks = (window.__portalInnerClicks || 0) + 1; }}>Submit inner</button>
+									<Button variant="secondary" onPress={() => dialog.context.close()}>Cancel</Button>
+								</Flex>
+							)} />
+						</form>
+					</ModalDialogDemo>
+				</Flex>`,
+			},
+			{
 				title: 'Native focus (trapFocus off)',
 				description: 'showModal() owns focus. focusable is ignored unless trapFocus is enabled.',
 				tsx: `<Flex padding="l" direction="column" gap="m">

@@ -14,6 +14,14 @@ export type ModalDialogChildrenProps = {
 
 export type ModalDialogProps = HeadlessModalDialogProps & {
 	size?: ModalDialogSize;
+	/**
+	 * Opt into portalling the dialog into `document.body` via `Portal`.
+	 *
+	 * Defaults to `false`: native `showModal()` already renders in the top layer,
+	 * which solves stacking. Enable `portal` to escape ancestor CSS inheritance
+	 * and accidental outer-`<form>` submission.
+	 */
+	portal?: boolean;
 };
 
 export type ModalDialogAPI = {

@@ -4,6 +4,22 @@
 
 This package is part of the [@no-comply](../../README.md) project.
 
+## `ModalDialog` portal contract
+
+`ModalDialog` renders a native `<dialog>` and opens it with `showModal()`.
+The browser's **top layer** is the stacking mechanism, so portalling is not
+needed for z-index correctness. `portal` is therefore an opt-in escape hatch:
+
+- **`portal` (default `false`)** — the dialog renders in place, at its normal
+  DOM position. The top layer still lifts it above the page while open.
+- **`portal: true`** — the dialog is portalled into `document.body` via
+  `Portal`. Opt in to escape ancestor CSS inheritance and to prevent an inner
+  submit button from accidentally submitting an outer `<form>` when the dialog
+  is nested in a form.
+
+`ModalContextProvider` wraps the children in both modes, so `useModal()`
+resolves to the same modal context inside dialog children either way.
+
 ## Development
 
 Make sure you read the [@no-comply README](../../README.md) first.
