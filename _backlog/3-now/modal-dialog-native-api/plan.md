@@ -193,7 +193,7 @@ Execution occurs from `$WORKSPACE/`; work is performed in the `$PROJECT` checkou
 | ---------------------------------------------------------------------------------------------------- | ------- |
 | Iteration: Instrument Native Dialog Lifecycle `./instructions/instrument-native-dialog-lifecycle.md` | `DONE`  |
 | Iteration: Native Close Lifecycle `./instructions/native-close-lifecycle.md`                         | `DONE`  |
-| Iteration: Native Event Controller `./instructions/native-event-controller.md`                       | `READY` |
+| Iteration: Native Event Controller `./instructions/native-event-controller.md`                       | `DONE`  |
 | Iteration: Portal Contract `./instructions/portal-contract.md`                                       | `READY` |
 | Iteration: Regression and Verification `./instructions/regression-and-verification.md`               | `READY` |
 
@@ -276,7 +276,7 @@ fix(modal-dialog): Drive modal close state from native dialog events.
 
 **Id:** `native-event-controller`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Remove custom keyboard and focus management superseded by `showModal()`.
 
@@ -301,9 +301,9 @@ fix(modal-dialog): Drive modal close state from native dialog events.
 
 #### Commits:
 
-| ID                         | Repository / Checkout / Branch                          | Policy   | Hash  | Status     |
-| -------------------------- | ------------------------------------------------------- | -------- | ----- | ---------- |
-| `native-dialog-controller` | No Comply / `$PROJECT` / `temp/modal-dialog-native-api` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                         | Repository / Checkout / Branch                          | Policy   | Hash    | Status     |
+| -------------------------- | ------------------------------------------------------- | -------- | ------- | ---------- |
+| `native-dialog-controller` | No Comply / `$PROJECT` / `temp/modal-dialog-native-api` | `NOPUSH` | 15a836e | `AUTHORED` |
 
 ##### Commit: native-dialog-controller
 
