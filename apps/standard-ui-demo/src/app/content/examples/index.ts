@@ -6,3 +6,4 @@ export * from './ExampleNano';
 export * from './ExamplePopoverContents';
 export * from './ExampleSmall';
 export * from './ExampleTiny';
+export * from './ModalDialogDemo';

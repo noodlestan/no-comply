@@ -9,7 +9,7 @@ export type ModalContextOptions = {
 export type ModalContext = BaseContext & {
 	type: 'modal';
 	id: string;
-	setTargetRef: (el: HTMLDialogElement) => void;
+	setTargetRef: (el: HTMLDialogElement | null) => void;
 	sticky: Accessor<boolean>;
 	index: Accessor<number>;
 	isActive: Accessor<boolean>;

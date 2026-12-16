@@ -1,5 +1,5 @@
 import { uuid } from '@no-comply/solid-primitives';
-import { createSignal, onCleanup } from 'solid-js';
+import { createSignal, onCleanup, onMount } from 'solid-js';
 
 import { useModals } from '../../providers';
 
@@ -31,10 +31,17 @@ export const createModalContext = (options: ModalContextOptions = {}): ModalCont
 		return new Promise<void>(resolve => (resolvePromise = resolve));
 	};
 
-	const setTargetRef = (el: HTMLDialogElement) => {
-		targetEl = el;
-		targetEl.showModal();
+	const setTargetRef = (el: HTMLDialogElement | null) => {
+		targetEl = el ?? undefined;
 	};
+
+	onMount(() => {
+		// Solid assigns refs during element creation, before the dialog is connected.
+		// showModal() throws "Dialog element is not connected" if called from the ref.
+		if (targetEl && !targetEl.open) {
+			targetEl.showModal();
+		}
+	});
 
 	const context: ModalContext = {
 		type: 'modal',

@@ -45,6 +45,8 @@ import {
 	ToggleButton,
 } from '@no-comply/standard-ui';
 
+import { ModalDialogDemo } from '../../content/examples';
+
 export const STATIC_SCOPE = {
 	// action
 	Button,
@@ -60,6 +62,7 @@ export const STATIC_SCOPE = {
 	DataValue,
 	// dialog
 	ModalDialog,
+	ModalDialogDemo,
 	// feedback
 	ToastMessage,
 	// form

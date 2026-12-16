@@ -79,6 +79,41 @@ const data = {
 			},
 		],
 	},
+	ModalDialog: {
+		examples: [
+			{
+				title: 'Basic usage',
+				description:
+					'Open mounts the dialog; Confirm and Cancel call context.close(). The harness log shows open/immediate close.',
+				tsx: `<Flex padding="l" direction="column" gap="m">
+					<ModalDialogDemo>
+						<ModalDialog tsx-view-target focusable children={({ dialog }) => (
+							<Flex direction="column" gap="m">
+								<Display level={2} {...dialog.$label}>Modal dialog</Display>
+								<Button variant="primary" onPress={() => dialog.context.close()}>Confirm</Button>
+								<Button variant="secondary" onPress={() => dialog.context.close()}>Cancel</Button>
+							</Flex>
+						)} />
+					</ModalDialogDemo>
+				</Flex>`,
+			},
+			{
+				title: 'All sizes',
+				lockedProps: ['size'],
+				tsx: `<Flex padding="l" direction="column" gap="m">
+					<ModalDialogDemo>
+						<ModalDialog tsx-view-target size="s" focusable children={({ dialog }) => <Display level={2} {...dialog.$label}>Small</Display>} />
+					</ModalDialogDemo>
+					<ModalDialogDemo>
+						<ModalDialog tsx-view-target size="m" focusable children={({ dialog }) => <Display level={2} {...dialog.$label}>Medium</Display>} />
+					</ModalDialogDemo>
+					<ModalDialogDemo>
+						<ModalDialog tsx-view-target size="l" focusable children={({ dialog }) => <Display level={2} {...dialog.$label}>Large</Display>} />
+					</ModalDialogDemo>
+				</Flex>`,
+			},
+		],
+	},
 	CloseButton: {
 		examples: [
 			{
