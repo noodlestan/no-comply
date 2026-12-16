@@ -192,7 +192,7 @@ Execution occurs from `$WORKSPACE/`; work is performed in the `$PROJECT` checkou
 | Iteration / Instructions                                                                             | Status  |
 | ---------------------------------------------------------------------------------------------------- | ------- |
 | Iteration: Instrument Native Dialog Lifecycle `./instructions/instrument-native-dialog-lifecycle.md` | `DONE`  |
-| Iteration: Native Close Lifecycle `./instructions/native-close-lifecycle.md`                         | `READY` |
+| Iteration: Native Close Lifecycle `./instructions/native-close-lifecycle.md`                         | `DONE`  |
 | Iteration: Native Event Controller `./instructions/native-event-controller.md`                       | `READY` |
 | Iteration: Portal Contract `./instructions/portal-contract.md`                                       | `READY` |
 | Iteration: Regression and Verification `./instructions/regression-and-verification.md`               | `READY` |
@@ -228,7 +228,7 @@ Execution occurs from `$WORKSPACE/`; work is performed in the `$PROJECT` checkou
 
 **Id:** `native-close-lifecycle`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Make native `close`/`cancel` events authoritative for modal open state.
 
@@ -256,9 +256,9 @@ Execution occurs from `$WORKSPACE/`; work is performed in the `$PROJECT` checkou
 
 #### Commits:
 
-| ID                    | Repository / Checkout / Branch                          | Policy   | Hash  | Status     |
-| --------------------- | ------------------------------------------------------- | -------- | ----- | ---------- |
-| `native-close-events` | No Comply / `$PROJECT` / `temp/modal-dialog-native-api` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                    | Repository / Checkout / Branch                          | Policy   | Hash    | Status     |
+| --------------------- | ------------------------------------------------------- | -------- | ------- | ---------- |
+| `native-close-events` | No Comply / `$PROJECT` / `temp/modal-dialog-native-api` | `NOPUSH` | fb7c91b | `AUTHORED` |
 
 ##### Commit: native-close-events
 
