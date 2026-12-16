@@ -194,7 +194,7 @@ Execution occurs from `$WORKSPACE/`; work is performed in the `$PROJECT` checkou
 | Iteration: Instrument Native Dialog Lifecycle `./instructions/instrument-native-dialog-lifecycle.md` | `DONE`  |
 | Iteration: Native Close Lifecycle `./instructions/native-close-lifecycle.md`                         | `DONE`  |
 | Iteration: Native Event Controller `./instructions/native-event-controller.md`                       | `DONE`  |
-| Iteration: Portal Contract `./instructions/portal-contract.md`                                       | `READY` |
+| Iteration: Portal Contract `./instructions/portal-contract.md`                                       | `DONE`  |
 | Iteration: Regression and Verification `./instructions/regression-and-verification.md`               | `READY` |
 
 ### Iteration: Instrument Native Dialog Lifecycle
@@ -321,7 +321,7 @@ refactor(modal-dialog): Delegate Escape and focus handling to showModal.
 
 **Id:** `portal-contract`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Decide whether `ModalPortal` remains mandatory given native top-layer rendering.
 
@@ -344,9 +344,9 @@ refactor(modal-dialog): Delegate Escape and focus handling to showModal.
 
 #### Commits:
 
-| ID                | Repository / Checkout / Branch                          | Policy   | Hash  | Status     |
-| ----------------- | ------------------------------------------------------- | -------- | ----- | ---------- |
-| `optional-portal` | No Comply / `$PROJECT` / `temp/modal-dialog-native-api` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                | Repository / Checkout / Branch                          | Policy   | Hash    | Status     |
+| ----------------- | ------------------------------------------------------- | -------- | ------- | ---------- |
+| `optional-portal` | No Comply / `$PROJECT` / `temp/modal-dialog-native-api` | `NOPUSH` | 1bc49fd | `AUTHORED` |
 
 ##### Commit: optional-portal
 
