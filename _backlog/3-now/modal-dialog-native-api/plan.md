@@ -191,7 +191,7 @@ Execution occurs from `$WORKSPACE/`; work is performed in the `$PROJECT` checkou
 
 | Iteration / Instructions                                                                             | Status  |
 | ---------------------------------------------------------------------------------------------------- | ------- |
-| Iteration: Instrument Native Dialog Lifecycle `./instructions/instrument-native-dialog-lifecycle.md` | `READY` |
+| Iteration: Instrument Native Dialog Lifecycle `./instructions/instrument-native-dialog-lifecycle.md` | `DONE`  |
 | Iteration: Native Close Lifecycle `./instructions/native-close-lifecycle.md`                         | `READY` |
 | Iteration: Native Event Controller `./instructions/native-event-controller.md`                       | `READY` |
 | Iteration: Portal Contract `./instructions/portal-contract.md`                                       | `READY` |
@@ -201,7 +201,7 @@ Execution occurs from `$WORKSPACE/`; work is performed in the `$PROJECT` checkou
 
 **Id:** `instrument-native-dialog-lifecycle`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Pin the event order for the four reported demo failures before changing semantics.
 
@@ -401,7 +401,7 @@ test(modal-dialog): Cover native open, close, cancel, and reopen lifecycle.
 
 ### Next
 
-Delegate `instrument-native-dialog-lifecycle`; require its report and a browser screenshot of the lifecycle log before starting `native-close-lifecycle`.
+Delegate `native-close-lifecycle`, using the confirmed Enter-duplication finding and the captured native event order as its baseline.
 
 ### Blockers
 
@@ -455,7 +455,8 @@ Run `npm run ci` from each of `$MODAL_CONTEXT`, `$COMPOSABLES`, `$STANDARD_UI`, 
 - **Native API is already partially in use** — `Surface` renders a real `<dialog>` via `Dynamic`, and `showModal()` was called from a ref callback before connection. That call has been moved to `onMount`.
 - **`close()` never resolves** — it awaits `animationend`/`animationcancel`, but no animation exists; the only related CSS is `[data-modal-dialog-is-closing] { transition: all 1ms }` and that attribute is never written.
 - **Reopen requires remount** — ESC triggers native close but no `onClose` listener updates the harness `show` signal, so `showModal()` is not called again.
-- **Enter activation differs** — `createPressable.ts:31-39` calls `onPress` for both Enter and Space via `onKeyDown`, while a native `<button>` also fires `click` on Enter; it stops propagation but does not prevent default.
+- **Enter activation differs** — `createPressable.ts:31-39` calls `onPress` for both Enter and Space via `onKeyDown`, while a native `<button>` also fires `click` on Enter; it stops propagation but does not prevent default. Confirmed by the diagnostic: Enter opened then immediately closed the dialog; mouse and Space did not.
+- **Captured native event order** — mouse/Space/Confirm/Cancel: `before-showModal` → `showModal-success` → `close-entry` → `native-close`; ESC: `before-showModal` → `showModal-success` → `native-cancel` → `native-close` with no `close-entry`; `promise-resolution` never fired, confirming `close()` never resolves. `isConnected` was true at every point.
 - **`sticky` is a no-op** — `ModalContextOptions.sticky` is exposed as `sticky()` but has no consumer in any package or demo.
 - **`focusable` is a div-era focus workaround** — it includes the dialog container in the tab cycle, sets `tabIndex=0`, and focuses the first element on mount. `showModal()` already handles focus entry and trapping.
 - **The modal stack service duplicates browser state** — `ModalsProvider`/`createModalsService` track modal order only to compute `data-modal-dialog-is-active`, which CSS uses for `pointer-events`; native top layer already stacks and makes lower dialogs inert.
