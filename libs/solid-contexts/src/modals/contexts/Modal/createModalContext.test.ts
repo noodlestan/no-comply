@@ -1,0 +1,183 @@
+// @vitest-environment jsdom
+
+import { createRoot } from 'solid-js';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { createModalContext } from './createModalContext';
+import type { ModalContext, ModalContextOptions } from './types';
+
+const flushEffects = () => Promise.resolve();
+
+type DialogFixture = ReturnType<typeof createDialogFixture>;
+
+const createDialogFixture = (initiallyOpen = false) => {
+	const element = document.createElement('dialog');
+	element.open = initiallyOpen;
+	const showModal = vi.fn(() => {
+		element.open = true;
+	});
+	const close = vi.fn(() => {
+		element.open = false;
+		element.dispatchEvent(new Event('close'));
+	});
+	Object.defineProperties(element, {
+		showModal: { value: showModal, configurable: true },
+		close: { value: close, configurable: true },
+	});
+	return { element, showModal, close };
+};
+
+type Mounted = {
+	context: ModalContext;
+	dialog: DialogFixture['element'];
+	showModal: DialogFixture['showModal'];
+	close: DialogFixture['close'];
+	dispose: () => void;
+};
+
+const mount = async (
+	options: ModalContextOptions = {},
+	{ connect = true, initiallyOpen = false, assignRefBeforeMount = true } = {},
+): Promise<Mounted> => {
+	const { element, showModal, close } = createDialogFixture(initiallyOpen);
+	if (connect) {
+		document.body.appendChild(element);
+	}
+
+	let context!: ModalContext;
+	const dispose = createRoot(rootDispose => {
+		const [created] = createModalContext(options);
+		context = created;
+		if (assignRefBeforeMount) {
+			context.setTargetRef(element);
+		}
+		return rootDispose;
+	});
+	await flushEffects();
+
+	return { context, dialog: element, showModal, close, dispose };
+};
+
+const dispatchCancel = (dialog: HTMLDialogElement) => {
+	const event = new Event('cancel', { cancelable: true });
+	dialog.dispatchEvent(event);
+	return event;
+};
+
+describe('createModalContext native lifecycle', () => {
+	beforeEach(() => {
+		document.body.innerHTML = '';
+		Object.defineProperty(window.crypto, 'randomUUID', {
+			value: () => 'test-modal-id',
+			configurable: true,
+		});
+	});
+
+	it('calls showModal from onMount, not from the ref, and only when connected', async () => {
+		const onOpenChange = vi.fn();
+		const mounted = await mount({ onOpenChange });
+
+		expect(mounted.showModal).toHaveBeenCalledTimes(1);
+		expect(mounted.dialog.open).toBe(true);
+		expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(true);
+	});
+
+	it('keeps showModal from open() until the element is connected, and tolerates a missing ref', async () => {
+		const { context, showModal } = await mount({}, { assignRefBeforeMount: false });
+
+		// No ref was assigned before onMount, so onMount had nothing to open.
+		expect(showModal).not.toHaveBeenCalled();
+
+		// A detached ref cannot be opened.
+		const detached = document.createElement('dialog');
+		context.setTargetRef(detached);
+		context.open();
+		expect(showModal).not.toHaveBeenCalled();
+
+		// A missing ref is a no-op for both open and close.
+		context.setTargetRef(null);
+		context.open();
+		await expect(context.close()).resolves.toBeUndefined();
+	});
+
+	it('supports open -> close -> reopen with onOpenChange and onClose state sync', async () => {
+		const onClose = vi.fn();
+		const onOpenChange = vi.fn();
+		const { context, dialog, showModal, close } = await mount({ onClose, onOpenChange });
+
+		expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(true);
+
+		await context.close();
+
+		expect(close).toHaveBeenCalledTimes(1);
+		expect(dialog.open).toBe(false);
+		expect(onClose).toHaveBeenCalledTimes(1);
+		expect(onOpenChange).toHaveBeenLastCalledWith(false);
+
+		context.open();
+
+		expect(showModal).toHaveBeenCalledTimes(2);
+		expect(dialog.open).toBe(true);
+		expect(onOpenChange).toHaveBeenLastCalledWith(true);
+		expect(onOpenChange.mock.calls).toEqual([[true], [false], [true]]);
+
+		// Closing an already-closed dialog does nothing and resolves.
+		await context.close();
+		expect(close).toHaveBeenCalledTimes(2);
+	});
+
+	it('fires onCancel for Escape and does not preventDefault when not sticky', async () => {
+		const onCancel = vi.fn();
+		const { dialog } = await mount({ onCancel });
+
+		const event = dispatchCancel(dialog);
+
+		expect(onCancel).toHaveBeenCalledTimes(1);
+		expect(event.defaultPrevented).toBe(false);
+		expect(dialog.open).toBe(true);
+	});
+
+	it('ignores Escape while sticky but still closes from the explicit action', async () => {
+		const onCancel = vi.fn();
+		const onClose = vi.fn();
+		const { context, dialog } = await mount({ sticky: true, onCancel, onClose });
+		expect(context.sticky()).toBe(true);
+
+		const event = dispatchCancel(dialog);
+
+		expect(event.defaultPrevented).toBe(true);
+		expect(onCancel).toHaveBeenCalledTimes(1);
+		expect(dialog.open).toBe(true);
+		expect(onClose).not.toHaveBeenCalled();
+
+		await context.close();
+		expect(dialog.open).toBe(false);
+		expect(onClose).toHaveBeenCalledTimes(1);
+	});
+
+	it('does not emit duplicate onOpenChange when the open state is unchanged', async () => {
+		const onOpenChange = vi.fn();
+		const { context } = await mount({ onOpenChange });
+
+		// open() is a no-op while already open.
+		context.open();
+		context.open();
+
+		expect(onOpenChange).toHaveBeenCalledExactlyOnceWith(true);
+	});
+
+	it('removes native listeners on cleanup', async () => {
+		const onClose = vi.fn();
+		const onCancel = vi.fn();
+		const { dialog, dispose } = await mount({ onClose, onCancel });
+
+		dispose();
+
+		// Native events dispatched after cleanup no longer reach the context.
+		dialog.dispatchEvent(new Event('close'));
+		dispatchCancel(dialog);
+
+		expect(onClose).not.toHaveBeenCalled();
+		expect(onCancel).not.toHaveBeenCalled();
+	});
+});

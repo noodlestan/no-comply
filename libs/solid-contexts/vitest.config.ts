@@ -1,6 +1,10 @@
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
+	resolve: {
+		// Run the browser build of solid-js so onMount/onCleanup execute in tests.
+		alias: [{ find: /^solid-js$/, replacement: 'solid-js/dist/dev.js' }],
+	},
 	test: {
 		include: ['src/**/*.test.ts'],
 		passWithNoTests: true,
