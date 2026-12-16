@@ -256,9 +256,9 @@ Execution occurs from `$WORKSPACE/`; work is performed in the `$PROJECT` checkou
 
 #### Commits:
 
-| ID                    | Repository / Checkout / Branch                          | Policy   | Hash    | Status     |
-| --------------------- | ------------------------------------------------------- | -------- | ------- | ---------- |
-| `native-close-events` | No Comply / `$PROJECT` / `temp/modal-dialog-native-api` | `NOPUSH` | fb7c91b | `AUTHORED` |
+| ID                    | Repository / Checkout / Branch                          | Policy   | Hash    | Status      |
+| --------------------- | ------------------------------------------------------- | -------- | ------- | ----------- |
+| `native-close-events` | No Comply / `$PROJECT` / `temp/modal-dialog-native-api` | `NOPUSH` | fb7c91b | `COMMITTED` |
 
 ##### Commit: native-close-events
 
@@ -301,9 +301,9 @@ fix(modal-dialog): Drive modal close state from native dialog events.
 
 #### Commits:
 
-| ID                         | Repository / Checkout / Branch                          | Policy   | Hash    | Status     |
-| -------------------------- | ------------------------------------------------------- | -------- | ------- | ---------- |
-| `native-dialog-controller` | No Comply / `$PROJECT` / `temp/modal-dialog-native-api` | `NOPUSH` | 15a836e | `AUTHORED` |
+| ID                         | Repository / Checkout / Branch                          | Policy   | Hash    | Status      |
+| -------------------------- | ------------------------------------------------------- | -------- | ------- | ----------- |
+| `native-dialog-controller` | No Comply / `$PROJECT` / `temp/modal-dialog-native-api` | `NOPUSH` | 15a836e | `COMMITTED` |
 
 ##### Commit: native-dialog-controller
 
@@ -344,9 +344,9 @@ refactor(modal-dialog): Delegate Escape and focus handling to showModal.
 
 #### Commits:
 
-| ID                | Repository / Checkout / Branch                          | Policy   | Hash    | Status     |
-| ----------------- | ------------------------------------------------------- | -------- | ------- | ---------- |
-| `optional-portal` | No Comply / `$PROJECT` / `temp/modal-dialog-native-api` | `NOPUSH` | 1bc49fd | `AUTHORED` |
+| ID                | Repository / Checkout / Branch                          | Policy   | Hash    | Status      |
+| ----------------- | ------------------------------------------------------- | -------- | ------- | ----------- |
+| `optional-portal` | No Comply / `$PROJECT` / `temp/modal-dialog-native-api` | `NOPUSH` | 1bc49fd | `COMMITTED` |
 
 ##### Commit: optional-portal
 
@@ -383,9 +383,9 @@ refactor(modal-dialog): Make portalling opt-in for form and CSS isolation.
 
 #### Commits:
 
-| ID                        | Repository / Checkout / Branch                          | Policy   | Hash    | Status     |
-| ------------------------- | ------------------------------------------------------- | -------- | ------- | ---------- |
-| `modal-dialog-regression` | No Comply / `$PROJECT` / `temp/modal-dialog-native-api` | `NOPUSH` | 4e797d9 | `AUTHORED` |
+| ID                        | Repository / Checkout / Branch                          | Policy   | Hash    | Status      |
+| ------------------------- | ------------------------------------------------------- | -------- | ------- | ----------- |
+| `modal-dialog-regression` | No Comply / `$PROJECT` / `temp/modal-dialog-native-api` | `NOPUSH` | 4e797d9 | `COMMITTED` |
 
 ##### Commit: modal-dialog-regression
 
