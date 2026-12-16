@@ -189,13 +189,13 @@ Execution occurs from `$WORKSPACE/`; work is performed in the `$PROJECT` checkou
 
 ## Items:
 
-| Iteration / Instructions                                                                             | Status  |
-| ---------------------------------------------------------------------------------------------------- | ------- |
-| Iteration: Instrument Native Dialog Lifecycle `./instructions/instrument-native-dialog-lifecycle.md` | `DONE`  |
-| Iteration: Native Close Lifecycle `./instructions/native-close-lifecycle.md`                         | `DONE`  |
-| Iteration: Native Event Controller `./instructions/native-event-controller.md`                       | `DONE`  |
-| Iteration: Portal Contract `./instructions/portal-contract.md`                                       | `DONE`  |
-| Iteration: Regression and Verification `./instructions/regression-and-verification.md`               | `READY` |
+| Iteration / Instructions                                                                             | Status |
+| ---------------------------------------------------------------------------------------------------- | ------ |
+| Iteration: Instrument Native Dialog Lifecycle `./instructions/instrument-native-dialog-lifecycle.md` | `DONE` |
+| Iteration: Native Close Lifecycle `./instructions/native-close-lifecycle.md`                         | `DONE` |
+| Iteration: Native Event Controller `./instructions/native-event-controller.md`                       | `DONE` |
+| Iteration: Portal Contract `./instructions/portal-contract.md`                                       | `DONE` |
+| Iteration: Regression and Verification `./instructions/regression-and-verification.md`               | `DONE` |
 
 ### Iteration: Instrument Native Dialog Lifecycle
 
@@ -360,7 +360,7 @@ refactor(modal-dialog): Make portalling opt-in for form and CSS isolation.
 
 **Id:** `regression-and-verification`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Lock in the native lifecycle with regression coverage and end-to-end verification.
 
@@ -383,9 +383,9 @@ refactor(modal-dialog): Make portalling opt-in for form and CSS isolation.
 
 #### Commits:
 
-| ID                        | Repository / Checkout / Branch                          | Policy   | Hash  | Status     |
-| ------------------------- | ------------------------------------------------------- | -------- | ----- | ---------- |
-| `modal-dialog-regression` | No Comply / `$PROJECT` / `temp/modal-dialog-native-api` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                        | Repository / Checkout / Branch                          | Policy   | Hash    | Status     |
+| ------------------------- | ------------------------------------------------------- | -------- | ------- | ---------- |
+| `modal-dialog-regression` | No Comply / `$PROJECT` / `temp/modal-dialog-native-api` | `NOPUSH` | 4e797d9 | `AUTHORED` |
 
 ##### Commit: modal-dialog-regression
 
