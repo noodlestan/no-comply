@@ -12,6 +12,12 @@ export const createModalContext = (options: ModalContextOptions = {}): ModalCont
 
 	const sticky = () => Boolean(options.sticky);
 
+	// `sticky` and `escapeDismisses={false}` are independent opt-outs with the
+	// same effect on Escape: either one suppresses native dismissal. `sticky`
+	// itself is unchanged — both flags are checked, with no precedence between
+	// them, so setting either (or both) keeps the dialog open on Escape.
+	const escapeDismissalSuppressed = () => sticky() || options.escapeDismisses === false;
+
 	const setOpen = (open: boolean) => {
 		if (isOpen() === open) {
 			return;
@@ -28,8 +34,9 @@ export const createModalContext = (options: ModalContextOptions = {}): ModalCont
 	};
 
 	const handleCancel = (ev: Event) => {
-		if (options.escapeDismisses === false || sticky()) {
+		if (escapeDismissalSuppressed()) {
 			ev.preventDefault();
+			return;
 		}
 		options.onCancel?.();
 	};

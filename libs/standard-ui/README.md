@@ -20,6 +20,25 @@ needed for z-index correctness. `portal` is therefore an opt-in escape hatch:
 `ModalContextProvider` wraps the children in both modes, so `useModal()`
 resolves to the same modal context inside dialog children either way.
 
+## Dismissal props
+
+`ModalDialog` exposes three dismissal controls. `escapeDismisses` and
+`clickOutsideDismisses` default to `true`; `sticky` defaults to `false`:
+
+- **`sticky`** — when set, ignores Escape while the dialog stays open; explicit `close()`
+  (for example a Confirm or Cancel button) still works.
+- **`escapeDismisses`** — set to `false` to ignore Escape. It is an independent
+  opt-out with the same effect as `sticky`: either flag alone suppresses Escape,
+  with no precedence between them. Setting both is equivalent to setting one.
+- **`clickOutsideDismisses`** — set to `false` to ignore clicks on the backdrop
+  area. Clicks on dialog content never dismiss, regardless of this flag.
+
+`onClose` fires when the dialog actually closes. `onCancel` fires **only when
+Escape actually dismisses the dialog**; when Escape is suppressed by `sticky`
+or `escapeDismisses={false}`, `onCancel` does not fire. This keeps callbacks
+aligned with real dismissals, like `onClose` and `onOpenChange`. Use an explicit
+close action to dismiss a sticky or Escape-opted-out dialog.
+
 ## Development
 
 Make sure you read the [@no-comply README](../../README.md) first.

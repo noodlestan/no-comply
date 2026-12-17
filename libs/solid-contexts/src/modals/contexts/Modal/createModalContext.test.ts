@@ -141,7 +141,7 @@ describe('createModalContext native lifecycle', () => {
 		expect(dialog.open).toBe(true);
 	});
 
-	it('ignores Escape while sticky but still closes from the explicit action', async () => {
+	it('ignores Escape while sticky, without firing onCancel, but still closes explicitly', async () => {
 		const onCancel = vi.fn();
 		const onClose = vi.fn();
 		const { context, dialog } = await mount({ sticky: true, onCancel, onClose });
@@ -150,7 +150,7 @@ describe('createModalContext native lifecycle', () => {
 		const event = dispatchCancel(dialog);
 
 		expect(event.defaultPrevented).toBe(true);
-		expect(onCancel).toHaveBeenCalledTimes(1);
+		expect(onCancel).not.toHaveBeenCalled();
 		expect(dialog.open).toBe(true);
 		expect(onClose).not.toHaveBeenCalled();
 
@@ -170,7 +170,7 @@ describe('createModalContext native lifecycle', () => {
 		expect(dialog.open).toBe(true);
 	});
 
-	it('suppresses Escape with escapeDismisses false while explicit close still works', async () => {
+	it('suppresses Escape with escapeDismisses false without firing onCancel', async () => {
 		const onCancel = vi.fn();
 		const onClose = vi.fn();
 		const { context, dialog } = await mount({ escapeDismisses: false, onCancel, onClose });
@@ -178,7 +178,7 @@ describe('createModalContext native lifecycle', () => {
 		const event = dispatchCancel(dialog);
 
 		expect(event.defaultPrevented).toBe(true);
-		expect(onCancel).toHaveBeenCalledTimes(1);
+		expect(onCancel).not.toHaveBeenCalled();
 		expect(dialog.open).toBe(true);
 		expect(onClose).not.toHaveBeenCalled();
 
@@ -187,25 +187,47 @@ describe('createModalContext native lifecycle', () => {
 		expect(onClose).toHaveBeenCalledTimes(1);
 	});
 
-	it('keeps sticky Escape suppression when escapeDismisses is true', async () => {
+	it('keeps sticky Escape suppression when escapeDismisses is true, without firing onCancel', async () => {
 		const onCancel = vi.fn();
 		const { dialog } = await mount({ sticky: true, escapeDismisses: true, onCancel });
 
 		const event = dispatchCancel(dialog);
 
 		expect(event.defaultPrevented).toBe(true);
-		expect(onCancel).toHaveBeenCalledTimes(1);
+		expect(onCancel).not.toHaveBeenCalled();
 		expect(dialog.open).toBe(true);
 	});
 
-	it('prevents Escape when sticky is off but escapeDismisses is false', async () => {
+	it('prevents Escape when sticky is off but escapeDismisses is false, without firing onCancel', async () => {
 		const onCancel = vi.fn();
 		const { dialog } = await mount({ sticky: false, escapeDismisses: false, onCancel });
 
 		const event = dispatchCancel(dialog);
 
 		expect(event.defaultPrevented).toBe(true);
-		expect(onCancel).toHaveBeenCalledTimes(1);
+		expect(onCancel).not.toHaveBeenCalled();
+	});
+
+	it('suppresses Escape when both opt-outs are set, with no onCancel and no close', async () => {
+		const onCancel = vi.fn();
+		const onClose = vi.fn();
+		const { context, dialog } = await mount({
+			sticky: true,
+			escapeDismisses: false,
+			onCancel,
+			onClose,
+		});
+
+		const event = dispatchCancel(dialog);
+
+		expect(event.defaultPrevented).toBe(true);
+		expect(onCancel).not.toHaveBeenCalled();
+		expect(onClose).not.toHaveBeenCalled();
+		expect(dialog.open).toBe(true);
+
+		await context.close();
+		expect(dialog.open).toBe(false);
+		expect(onClose).toHaveBeenCalledTimes(1);
 	});
 
 	it('closes on a backdrop click by default because clickOutsideDismisses defaults to true', async () => {

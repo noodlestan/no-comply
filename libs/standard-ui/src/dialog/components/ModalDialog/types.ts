@@ -13,6 +13,23 @@ export type ModalDialogChildrenProps = {
 };
 
 export type ModalDialogProps = HeadlessModalDialogProps & {
+	/**
+	 * Keeps the dialog open on Escape when set. Defaults to `false`; explicit
+	 * `close()` still works. An independent opt-out with the same effect on
+	 * Escape as `escapeDismisses={false}`: either flag alone suppresses Escape.
+	 */
+	sticky?: boolean;
+	/**
+	 * Whether Escape closes the dialog. Defaults to `true`, preserving native
+	 * `<dialog>` cancellation; set to `false` to ignore Escape. Independent of
+	 * `sticky`, with no precedence between them.
+	 */
+	escapeDismisses?: boolean;
+	/**
+	 * Whether clicking the backdrop area closes the dialog. Defaults to `true`;
+	 * set to `false` to ignore backdrop clicks. Clicks on dialog content are ignored.
+	 */
+	clickOutsideDismisses?: boolean;
 	size?: ModalDialogSize;
 	/**
 	 * Opt into portalling the dialog into `document.body` via `Portal`.
