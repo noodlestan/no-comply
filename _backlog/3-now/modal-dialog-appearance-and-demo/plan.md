@@ -213,7 +213,7 @@ build(modal-dialog): Style the native dialog backdrop.
 
 **Id:** `fix-aria-region-label`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Remove `AriaRegionAPI` warnings by giving the dialog region an accessible name.
 
@@ -235,9 +235,9 @@ build(modal-dialog): Style the native dialog backdrop.
 
 #### Commits:
 
-| ID                      | Repository / Checkout / Branch                          | Policy   | Hash  | Status     |
-| ----------------------- | ------------------------------------------------------- | -------- | ----- | ---------- |
-| `fix-aria-region-label` | No Comply / `$PROJECT` / `temp/modal-dialog-appearance` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                      | Repository / Checkout / Branch                          | Policy   | Hash    | Status      |
+| ----------------------- | ------------------------------------------------------- | -------- | ------- | ----------- |
+| `fix-aria-region-label` | No Comply / `$PROJECT` / `temp/modal-dialog-appearance` | `NOPUSH` | 104a705 | `COMMITTED` |
 
 ##### Commit: fix-aria-region-label
 
