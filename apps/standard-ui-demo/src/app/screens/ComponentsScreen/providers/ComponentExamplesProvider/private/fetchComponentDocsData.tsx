@@ -98,6 +98,31 @@ const data = {
 				</Flex>`,
 			},
 			{
+				title: 'Click boundary (short content)',
+				description:
+					'Short content leaves empty dialog surface visible. The default dialog closes on a backdrop click but not on an empty-surface click; the opt-out ignores backdrop clicks. Both close via their buttons.',
+				tsx: `<Flex padding="l" direction="column" gap="m">
+					<ModalDialogDemo>
+						<ModalDialog tsx-view-target onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => (
+							<Flex direction="column" gap="m">
+								<Display level={2} {...dialog.$label}>Default dismissal</Display>
+								<Text>Backdrop clicks close; empty-surface clicks keep it open.</Text>
+								<Button variant="primary" onPress={() => dialog.context.close()}>Close</Button>
+							</Flex>
+						)} />
+					</ModalDialogDemo>
+					<ModalDialogDemo>
+						<ModalDialog tsx-view-target clickOutsideDismisses={false} onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => (
+							<Flex direction="column" gap="m">
+								<Display level={2} {...dialog.$label}>Opt-out dismissal</Display>
+								<Text>Backdrop clicks are ignored; the Close button still works.</Text>
+								<Button variant="primary" onPress={() => dialog.context.close()}>Close</Button>
+							</Flex>
+						)} />
+					</ModalDialogDemo>
+				</Flex>`,
+			},
+			{
 				title: 'Nested form (portal isolation)',
 				description:
 					'With portal enabled, a dialog rendered inside a form keeps its submit button from submitting the outer form.',
