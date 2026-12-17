@@ -132,7 +132,7 @@ Execution occurs from `$WORKSPACE/`; work is performed in the `$PROJECT` checkou
 | Iteration: Build Dialog Centering        | `DONE`  |
 | Iteration: Build Dialog Backdrop         | `DONE`  |
 | Iteration: Fix Aria Region Label         | `READY` |
-| Iteration: Fix Dialog Sizes and Dead CSS | `READY` |
+| Iteration: Fix Dialog Sizes and Dead CSS | `DONE`  |
 | Iteration: Fix Demo Harness              | `READY` |
 
 ### Iteration: Build Dialog Centering
@@ -251,7 +251,7 @@ fix(modal-dialog): Label the dialog region for screen readers.
 
 **Id:** `fix-dialog-sizes-and-dead-css`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Correct vertical size limits and remove a dead transition contract.
 
@@ -273,9 +273,9 @@ fix(modal-dialog): Label the dialog region for screen readers.
 
 #### Commits:
 
-| ID                              | Repository / Checkout / Branch                          | Policy   | Hash  | Status     |
-| ------------------------------- | ------------------------------------------------------- | -------- | ----- | ---------- |
-| `fix-dialog-sizes-and-dead-css` | No Comply / `$PROJECT` / `temp/modal-dialog-appearance` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                              | Repository / Checkout / Branch                          | Policy   | Hash    | Status      |
+| ------------------------------- | ------------------------------------------------------- | -------- | ------- | ----------- |
+| `fix-dialog-sizes-and-dead-css` | No Comply / `$PROJECT` / `temp/modal-dialog-appearance` | `NOPUSH` | 3ac36a3 | `COMMITTED` |
 
 ##### Commit: fix-dialog-sizes-and-dead-css
 
