@@ -25,13 +25,16 @@ resolves to the same modal context inside dialog children either way.
 `ModalDialog` exposes three dismissal controls. `escapeDismisses` and
 `clickOutsideDismisses` default to `true`; `sticky` defaults to `false`:
 
-- **`sticky`** — when set, suppresses the current Escape close request while the
-  dialog stays open; explicit `close()` (for example a Confirm or Cancel button)
-  still works.
-- **`escapeDismisses`** — set to `false` to suppress the Escape close request. It
-  is an independent opt-out with the same effect as `sticky`: either flag alone
-  suppresses Escape, with no precedence between them. Setting both is equivalent
-  to setting one.
+- **`sticky`** — when set, suppresses the current native `cancel` (Escape close)
+  request with `preventDefault()`, so the dialog stays open. Its native
+  one-request behaviour is deliberately unchanged; explicit `close()` (for
+  example a Confirm or Cancel button) still works.
+- **`escapeDismisses`** — set to `false` to block the Escape key entirely. The
+  headless controller intercepts the Escape `keydown` with `preventDefault()` and
+  `stopImmediatePropagation()` before the browser can produce a native `cancel`,
+  so repeated Escape presses never dismiss the dialog. This is **not** the same
+  as `sticky`, which only suppresses one native close request; the two flags are
+  independent and setting both does not change either contract.
 - **`clickOutsideDismisses`** — set to `false` to disable backdrop dismissal.
   An "outside click" is a click whose coordinates fall outside the dialog's
   bounding rectangle. Native backdrop clicks target the `<dialog>` element but
@@ -39,17 +42,17 @@ resolves to the same modal context inside dialog children either way.
   rectangle — on dialog content or on empty dialog surface — never dismiss,
   regardless of this flag.
 
-Escape suppression calls `preventDefault()` on the native `cancel` event, so it
-prevents only the current platform close request. Per native `cancel` semantics,
-a repeated Escape without fresh user activation is not cancelable and will close
-the dialog. `sticky` is unchanged: it remains an independent opt-out with the
-same effect as `escapeDismisses={false}`.
+`sticky` keeps native semantics: it calls `preventDefault()` on the current
+`cancel` event, so that request is suppressed while the dialog remains open.
+`escapeDismisses={false}` never relies on `cancel` — it blocks the key itself, so
+repeated Escape cannot reach native cancellation regardless of user activation.
 
 `onClose` fires when the dialog actually closes. `onCancel` fires **only for an
-unsuppressed Escape close request**; when Escape is suppressed by `sticky` or
-`escapeDismisses={false}`, `onCancel` does not fire. This keeps callbacks aligned
-with real dismissals, like `onClose` and `onOpenChange`. Use an explicit close
-action for a reliable dismissal of a sticky or Escape-opted-out dialog.
+unsuppressed native `cancel` event**: the request suppressed by `sticky` does not
+fire it, and `escapeDismisses={false}` generates no `cancel` for the blocked key,
+so it does not fire either. This keeps callbacks aligned with real dismissals,
+like `onClose` and `onOpenChange`. Use an explicit close action for a reliable
+dismissal of a sticky or Escape-opted-out dialog.
 
 ## Development
 

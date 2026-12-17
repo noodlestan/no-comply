@@ -234,9 +234,11 @@ describe('createModalContext native lifecycle', () => {
 			onClose,
 		});
 
-		const event = dispatchCancel(dialog);
+		const first = dispatchCancel(dialog);
+		const second = dispatchCancel(dialog);
 
-		expect(event.defaultPrevented).toBe(true);
+		expect(first.defaultPrevented).toBe(true);
+		expect(second.defaultPrevented).toBe(true);
 		expect(onCancel).not.toHaveBeenCalled();
 		expect(onClose).not.toHaveBeenCalled();
 		expect(dialog.open).toBe(true);

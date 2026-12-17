@@ -15,20 +15,23 @@ export type ModalDialogChildrenProps = {
 export type ModalDialogProps = HeadlessModalDialogProps & {
 	/**
 	 * Keeps the dialog open on Escape when set. Defaults to `false`; explicit
-	 * `close()` still works. An independent opt-out with the same effect on
-	 * Escape as `escapeDismisses={false}`: either flag alone suppresses the
-	 * current Escape close request. Native `cancel` semantics still apply.
+	 * `close()` still works. Suppresses the current native `cancel` request by
+	 * calling `preventDefault()` on it; native `cancel` semantics still apply to
+	 * later requests. This behaviour is deliberately unchanged and is distinct
+	 * from `escapeDismisses={false}`, which blocks the key itself.
 	 */
 	sticky?: boolean;
 	/**
 	 * Whether Escape closes the dialog. Defaults to `true`, preserving native
-	 * `<dialog>` cancellation; set to `false` to suppress the current Escape
-	 * close request. Independent of `sticky`, with no precedence between them.
+	 * `<dialog>` cancellation; set to `false` to block the Escape key entirely.
 	 *
-	 * Suppression calls `preventDefault()` on the native `cancel` event, so it
-	 * prevents only the current platform close request. Per native `cancel`
-	 * semantics, a repeated Escape without fresh user activation is not
-	 * cancelable and will close the dialog.
+	 * The opt-out is enforced at the keyboard boundary: the headless controller
+	 * calls `preventDefault()` and `stopImmediatePropagation()` on the Escape
+	 * `keydown`, so the browser never generates a native `cancel` for that key.
+	 * Repeated Escape presses therefore cannot dismiss the dialog and produce no
+	 * `onCancel` callback. Unlike `sticky`, which only suppresses one native
+	 * close request, this blocks the key regardless of user activation. Explicit
+	 * `close()` still works.
 	 */
 	escapeDismisses?: boolean;
 	/**
