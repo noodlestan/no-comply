@@ -5,6 +5,7 @@ export const MODAL_DIALOG_DEMO_CLOSE = 'modal-dialog-demo:close';
 
 type Props = {
 	children?: JSX.Element;
+	label?: string;
 };
 
 export const ModalDialogDemo: Component<Props> = props => {
@@ -29,7 +30,7 @@ export const ModalDialogDemo: Component<Props> = props => {
 	return (
 		<Flex direction="column" gap="m">
 			<Flex direction="row" align="center" gap="m" wrap>
-				<Button onPress={open}>Open</Button>
+				<Button onPress={open}>{props.label ?? 'Open'}</Button>
 				<Text>{log()}</Text>
 			</Flex>
 			<Show when={show()}>{props.children}</Show>

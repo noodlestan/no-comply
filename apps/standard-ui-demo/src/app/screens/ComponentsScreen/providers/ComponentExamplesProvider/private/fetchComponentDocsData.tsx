@@ -82,26 +82,9 @@ const data = {
 	ModalDialog: {
 		examples: [
 			{
-				title: 'All sizes',
-				lockedProps: ['size'],
-				description:
-					'size sets the dialog width. Each trigger opens a dialog at s, m, or l so the three widths can be compared one after another.',
-				tsx: `<Flex padding="l" direction="column" gap="m">
-					<ModalDialogDemo>
-						<ModalDialog tsx-view-target size="s" focusable onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => <Display level={2} {...dialog.$label}>Small</Display>} />
-					</ModalDialogDemo>
-					<ModalDialogDemo>
-						<ModalDialog tsx-view-target size="m" focusable onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => <Display level={2} {...dialog.$label}>Medium</Display>} />
-					</ModalDialogDemo>
-					<ModalDialogDemo>
-						<ModalDialog tsx-view-target size="l" focusable onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => <Display level={2} {...dialog.$label}>Large</Display>} />
-					</ModalDialogDemo>
-				</Flex>`,
-			},
-			{
 				title: 'Basic usage',
 				description:
-					'Native showModal() owns focus; onClose updates the harness so the dialog unmounts and reopens via Confirm, Cancel, or Escape.',
+					'Native showModal() does not trap focus to the application, but it makes the rest of the application inert; Tab can only leave the page for browser chrome. onClose updates the harness so the dialog unmounts and reopens via Confirm, Cancel, or Escape.',
 				tsx: `<Flex padding="l" direction="column" gap="m">
 					<ModalDialogDemo>
 						<ModalDialog tsx-view-target onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => (
@@ -115,59 +98,19 @@ const data = {
 				</Flex>`,
 			},
 			{
-				title: 'Nested form (portal isolation)',
+				title: 'All sizes',
+				lockedProps: ['size'],
 				description:
-					'With portal enabled, a dialog rendered inside a form keeps its submit button from submitting the outer form.',
+					'size sets the dialog width. Each trigger opens a dialog at s, m, or l so the three widths can be compared one after another.',
 				tsx: `<Flex padding="l" direction="column" gap="m">
-					<ModalDialogDemo>
-						<form onSubmit={(ev) => { ev.preventDefault(); window.__portalOuterSubmits = (window.__portalOuterSubmits || 0) + 1; }}>
-							<Text>Outer form — submitting it is a failure.</Text>
-							<ModalDialog tsx-view-target portal onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => (
-								<Flex direction="column" gap="m">
-									<Display level={2} {...dialog.$label}>Nested form dialog</Display>
-									<Text>The submit button below belongs to the dialog, isolated from the outer form by the portal.</Text>
-									<button type="submit" onClick={() => { window.__portalInnerClicks = (window.__portalInnerClicks || 0) + 1; }}>Submit inner</button>
-									<Button variant="secondary" onPress={() => dialog.context.close()}>Cancel</Button>
-								</Flex>
-							)} />
-						</form>
+					<ModalDialogDemo label="Small">
+						<ModalDialog tsx-view-target size="s" focusable onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => <Display level={2} {...dialog.$label}>Small</Display>} />
 					</ModalDialogDemo>
-				</Flex>`,
-			},
-			{
-				title: 'Native focus (trapFocus off)',
-				description:
-					'showModal() provides native focus containment within the page and restores focus to the trigger on close. Tab can still leave the page for browser chrome (for example DevTools), which the page cannot control. trapFocus is off and focusable is inert without it.',
-				tsx: `<Flex padding="l" direction="column" gap="m">
-					<ModalDialogDemo>
-						<ModalDialog tsx-view-target onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => (
-							<Flex direction="column" gap="m">
-								<Display level={2} {...dialog.$label}>Default focus</Display>
-								<Text>No custom trap; native showModal() contains focus and restores it here on close.</Text>
-								<Button variant="primary" onPress={() => dialog.context.close()}>Confirm</Button>
-							</Flex>
-						)} />
+					<ModalDialogDemo label="Medium">
+						<ModalDialog tsx-view-target size="m" focusable onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => <Display level={2} {...dialog.$label}>Medium</Display>} />
 					</ModalDialogDemo>
-				</Flex>`,
-			},
-			{
-				title: 'Opt-in focus trap',
-				description:
-					'trapFocus enables the custom focus trap. Two text inputs and two side-by-side buttons give four controls to Tab through, so the trap is easy to observe. focusable is inert without trapFocus; with it, the dialog container also joins the tab cycle.',
-				tsx: `<Flex padding="l" direction="column" gap="m">
-					<ModalDialogDemo>
-						<ModalDialog tsx-view-target trapFocus onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => (
-							<Flex direction="column" gap="m">
-								<Display level={2} {...dialog.$label}>Opt-in focus trap</Display>
-								<Text>Tab through four controls; focus stays inside the dialog.</Text>
-								<TextInput placeholder="First field" aria-label="First field" />
-								<TextInput placeholder="Second field" aria-label="Second field" />
-								<Flex direction="row" gap="m">
-									<Button variant="primary" onPress={() => dialog.context.close()}>Confirm</Button>
-									<Button variant="secondary" onPress={() => dialog.context.close()}>Cancel</Button>
-								</Flex>
-							</Flex>
-						)} />
+					<ModalDialogDemo label="Large">
+						<ModalDialog tsx-view-target size="l" focusable onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => <Display level={2} {...dialog.$label}>Large</Display>} />
 					</ModalDialogDemo>
 				</Flex>`,
 			},
@@ -219,6 +162,47 @@ const data = {
 								<Button variant="secondary" onPress={() => dialog.context.close()}>Cancel</Button>
 							</Flex>
 						)} />
+					</ModalDialogDemo>
+				</Flex>`,
+			},
+			{
+				title: 'Opt-in focus trap',
+				description:
+					'trapFocus traps focus to the dialog and does not let it leave the application; there is no tabbing into user-agent interactive elements. Two text inputs and two side-by-side buttons give four controls to Tab through, so the trap is easy to observe. focusable is inert without trapFocus; with it, the dialog container also joins the tab cycle.',
+				tsx: `<Flex padding="l" direction="column" gap="m">
+					<ModalDialogDemo>
+						<ModalDialog tsx-view-target trapFocus onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => (
+							<Flex direction="column" gap="m">
+								<Display level={2} {...dialog.$label}>Opt-in focus trap</Display>
+								<Text>Tab through four controls; focus stays inside the dialog.</Text>
+								<TextInput placeholder="First field" aria-label="First field" />
+								<TextInput placeholder="Second field" aria-label="Second field" />
+								<Flex direction="row" gap="m">
+									<Button variant="primary" onPress={() => dialog.context.close()}>Confirm</Button>
+									<Button variant="secondary" onPress={() => dialog.context.close()}>Cancel</Button>
+								</Flex>
+							</Flex>
+						)} />
+					</ModalDialogDemo>
+				</Flex>`,
+			},
+			{
+				title: 'Nested form (portal isolation)',
+				description:
+					'With portal enabled, a dialog rendered inside a form keeps its submit button from submitting the outer form.',
+				tsx: `<Flex padding="l" direction="column" gap="m">
+					<ModalDialogDemo>
+						<form onSubmit={(ev) => { ev.preventDefault(); window.__portalOuterSubmits = (window.__portalOuterSubmits || 0) + 1; }}>
+							<Text>Outer form — submitting it is a failure.</Text>
+							<ModalDialog tsx-view-target portal onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => (
+								<Flex direction="column" gap="m">
+									<Display level={2} {...dialog.$label}>Nested form dialog</Display>
+									<Text>The submit button below belongs to the dialog, isolated from the outer form by the portal.</Text>
+									<button type="submit" onClick={() => { window.__portalInnerClicks = (window.__portalInnerClicks || 0) + 1; }}>Submit inner</button>
+									<Button variant="secondary" onPress={() => dialog.context.close()}>Cancel</Button>
+								</Flex>
+							)} />
+						</form>
 					</ModalDialogDemo>
 				</Flex>`,
 			},
