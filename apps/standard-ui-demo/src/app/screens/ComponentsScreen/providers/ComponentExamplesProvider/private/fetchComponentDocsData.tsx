@@ -104,13 +104,28 @@ const data = {
 					'size sets the dialog width. Each trigger opens a dialog at s, m, or l so the three widths can be compared one after another.',
 				tsx: `<Flex padding="m" direction="column" gap="m">
 					<ModalDialogDemo label="Small">
-						<ModalDialog tsx-view-target size="s" focusable onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => <Display level={4} {...dialog.$label}>Small</Display>} />
+						<ModalDialog tsx-view-target size="s" focusable onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => (
+							<Flex padding="m" direction="column" gap="m">
+								<Display level={4} {...dialog.$label}>Small</Display>
+								<Button variant="secondary" onPress={() => dialog.context.close()}>Cancel</Button>
+							</Flex>
+						)} />
 					</ModalDialogDemo>
 					<ModalDialogDemo label="Medium">
-						<ModalDialog tsx-view-target size="m" focusable onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => <Display level={3} {...dialog.$label}>Medium</Display>} />
+						<ModalDialog tsx-view-target size="m" focusable onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => (
+							<Flex padding="m" direction="column" gap="m">
+								<Display level={3} {...dialog.$label}>Medium</Display>
+								<Button variant="secondary" onPress={() => dialog.context.close()}>Cancel</Button>
+							</Flex>
+						)} />
 					</ModalDialogDemo>
 					<ModalDialogDemo label="Large">
-						<ModalDialog tsx-view-target size="l" focusable onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => <Display level={2} {...dialog.$label}>Large</Display>} />
+						<ModalDialog tsx-view-target size="l" focusable onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => (
+							<Flex padding="m" direction="column" gap="m">
+								<Display level={2} {...dialog.$label}>Large</Display>
+								<Button variant="secondary" onPress={() => dialog.context.close()}>Cancel</Button>
+							</Flex>
+						)} />
 					</ModalDialogDemo>
 				</Flex>`,
 			},
