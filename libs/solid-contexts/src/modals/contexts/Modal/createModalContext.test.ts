@@ -79,8 +79,8 @@ const dispatchCancel = (dialog: HTMLDialogElement) => {
 	return event;
 };
 
-const dispatchClick = (target: HTMLElement) => {
-	target.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+const dispatchClick = (target: HTMLElement, clientX = 0, clientY = 0) => {
+	target.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX, clientY }));
 };
 
 describe('createModalContext native lifecycle', () => {
@@ -249,18 +249,32 @@ describe('createModalContext native lifecycle', () => {
 		const onClose = vi.fn();
 		const { dialog, close } = await mount({ onClose });
 
-		dispatchClick(dialog);
+		// Backdrop click: target is the dialog, coordinates fall outside its rect.
+		dispatchClick(dialog, 50, 50);
 
 		expect(close).toHaveBeenCalledTimes(1);
 		expect(dialog.open).toBe(false);
 		expect(onClose).toHaveBeenCalledTimes(1);
 	});
 
+	it('does not dismiss on a click on the dialog empty surface inside its rectangle', async () => {
+		const onClose = vi.fn();
+		const { dialog, close } = await mount({ onClose });
+
+		// Same dialog target as a backdrop click, but inside the fixture rect.
+		dispatchClick(dialog, 300, 200);
+
+		expect(close).not.toHaveBeenCalled();
+		expect(dialog.open).toBe(true);
+		expect(onClose).not.toHaveBeenCalled();
+	});
+
 	it('keeps the dialog open on a backdrop click with clickOutsideDismisses false while explicit close works', async () => {
 		const onClose = vi.fn();
 		const { context, dialog, close } = await mount({ clickOutsideDismisses: false, onClose });
 
-		dispatchClick(dialog);
+		// Outside the dialog rectangle, as a native backdrop click.
+		dispatchClick(dialog, 50, 50);
 
 		expect(close).not.toHaveBeenCalled();
 		expect(dialog.open).toBe(true);
@@ -277,7 +291,7 @@ describe('createModalContext native lifecycle', () => {
 		const content = document.createElement('div');
 		dialog.appendChild(content);
 
-		dispatchClick(content);
+		dispatchClick(content, 300, 200);
 
 		expect(close).not.toHaveBeenCalled();
 		expect(dialog.open).toBe(true);
