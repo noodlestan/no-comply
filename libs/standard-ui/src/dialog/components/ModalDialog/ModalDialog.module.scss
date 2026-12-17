@@ -1,6 +1,7 @@
 @layer lib.standard-ui.modal-dialog {
   .ModalDialog {
-    /* */
+    margin: auto;
+    inset: 0;
   }
 
   .size-s {
