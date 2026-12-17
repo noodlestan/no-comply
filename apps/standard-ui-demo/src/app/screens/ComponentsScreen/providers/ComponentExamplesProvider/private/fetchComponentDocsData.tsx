@@ -85,11 +85,11 @@ const data = {
 				title: 'Basic usage',
 				description:
 					'Native showModal() does not trap focus to the application, but it makes the rest of the application inert; Tab can only leave the page for browser chrome. onClose updates the harness so the dialog unmounts and reopens via Confirm, Cancel, or Escape.',
-				tsx: `<Flex padding="l" direction="column" gap="m">
+				tsx: `<Flex padding="m" direction="column" gap="m">
 					<ModalDialogDemo>
 						<ModalDialog tsx-view-target onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => (
-							<Flex direction="column" gap="m">
-								<Display level={2} {...dialog.$label}>Modal dialog</Display>
+							<Flex padding="m" direction="column" gap="m">
+								<Display level={3} {...dialog.$label}>Modal dialog</Display>
 								<Button variant="primary" onPress={() => dialog.context.close()}>Confirm</Button>
 								<Button variant="secondary" onPress={() => dialog.context.close()}>Cancel</Button>
 							</Flex>
@@ -102,12 +102,12 @@ const data = {
 				lockedProps: ['size'],
 				description:
 					'size sets the dialog width. Each trigger opens a dialog at s, m, or l so the three widths can be compared one after another.',
-				tsx: `<Flex padding="l" direction="column" gap="m">
+				tsx: `<Flex padding="m" direction="column" gap="m">
 					<ModalDialogDemo label="Small">
-						<ModalDialog tsx-view-target size="s" focusable onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => <Display level={2} {...dialog.$label}>Small</Display>} />
+						<ModalDialog tsx-view-target size="s" focusable onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => <Display level={4} {...dialog.$label}>Small</Display>} />
 					</ModalDialogDemo>
 					<ModalDialogDemo label="Medium">
-						<ModalDialog tsx-view-target size="m" focusable onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => <Display level={2} {...dialog.$label}>Medium</Display>} />
+						<ModalDialog tsx-view-target size="m" focusable onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => <Display level={3} {...dialog.$label}>Medium</Display>} />
 					</ModalDialogDemo>
 					<ModalDialogDemo label="Large">
 						<ModalDialog tsx-view-target size="l" focusable onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => <Display level={2} {...dialog.$label}>Large</Display>} />
@@ -118,11 +118,11 @@ const data = {
 				title: 'Sticky',
 				description:
 					'The first Escape press is ignored. Native cancel semantics can let a later press close the dialog; Confirm and Cancel are the explicit dismissals.',
-				tsx: `<Flex padding="l" direction="column" gap="m">
+				tsx: `<Flex padding="m" direction="column" gap="m">
 					<ModalDialogDemo>
 						<ModalDialog tsx-view-target sticky onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => (
-							<Flex direction="column" gap="m">
-								<Display level={2} {...dialog.$label}>Sticky dialog</Display>
+							<Flex padding="m" direction="column" gap="m">
+								<Display level={3} {...dialog.$label}>Sticky dialog</Display>
 								<Text>The first Escape is ignored; a later press may close via native cancel. Confirm and Cancel close explicitly.</Text>
 								<Button variant="primary" onPress={() => dialog.context.close()}>Confirm</Button>
 								<Button variant="secondary" onPress={() => dialog.context.close()}>Cancel</Button>
@@ -135,11 +135,11 @@ const data = {
 				title: 'Escape dismissal opt-out',
 				description:
 					'escapeDismisses={false} blocks the Escape key itself: press Escape twice or more and the dialog stays open. Confirm and Cancel still close it.',
-				tsx: `<Flex padding="l" direction="column" gap="m">
+				tsx: `<Flex padding="m" direction="column" gap="m">
 					<ModalDialogDemo>
 						<ModalDialog tsx-view-target escapeDismisses={false} onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => (
-							<Flex direction="column" gap="m">
-								<Display level={2} {...dialog.$label}>Escape opt-out dialog</Display>
+							<Flex padding="m" direction="column" gap="m">
+								<Display level={3} {...dialog.$label}>Escape opt-out dialog</Display>
 								<Text>Press Escape repeatedly: the keydown is blocked before any native cancel, so the dialog stays open. Use the buttons below to close.</Text>
 								<Button variant="primary" onPress={() => dialog.context.close()}>Confirm</Button>
 								<Button variant="secondary" onPress={() => dialog.context.close()}>Cancel</Button>
@@ -152,11 +152,11 @@ const data = {
 				title: 'Click-outside dismissal opt-out',
 				description:
 					'clickOutsideDismisses={false} keeps the dialog open on backdrop clicks, while Confirm and Cancel still close it.',
-				tsx: `<Flex padding="l" direction="column" gap="m">
+				tsx: `<Flex padding="m" direction="column" gap="m">
 					<ModalDialogDemo>
 						<ModalDialog tsx-view-target clickOutsideDismisses={false} onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => (
-							<Flex direction="column" gap="m">
-								<Display level={2} {...dialog.$label}>Click-outside opt-out dialog</Display>
+							<Flex padding="m" direction="column" gap="m">
+								<Display level={3} {...dialog.$label}>Click-outside opt-out dialog</Display>
 								<Text>Backdrop clicks are ignored; use the buttons below.</Text>
 								<Button variant="primary" onPress={() => dialog.context.close()}>Confirm</Button>
 								<Button variant="secondary" onPress={() => dialog.context.close()}>Cancel</Button>
@@ -169,11 +169,11 @@ const data = {
 				title: 'Opt-in focus trap',
 				description:
 					'trapFocus traps focus to the dialog and does not let it leave the application; there is no tabbing into user-agent interactive elements. Two text inputs and two side-by-side buttons give four controls to Tab through, so the trap is easy to observe. focusable is inert without trapFocus; with it, the dialog container also joins the tab cycle.',
-				tsx: `<Flex padding="l" direction="column" gap="m">
+				tsx: `<Flex padding="m" direction="column" gap="m">
 					<ModalDialogDemo>
 						<ModalDialog tsx-view-target trapFocus onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => (
-							<Flex direction="column" gap="m">
-								<Display level={2} {...dialog.$label}>Opt-in focus trap</Display>
+							<Flex padding="m" direction="column" gap="m">
+								<Display level={3} {...dialog.$label}>Opt-in focus trap</Display>
 								<Text>Tab through four controls; focus stays inside the dialog.</Text>
 								<TextInput placeholder="First field" aria-label="First field" />
 								<TextInput placeholder="Second field" aria-label="Second field" />
@@ -190,13 +190,13 @@ const data = {
 				title: 'Nested form (portal isolation)',
 				description:
 					'With portal enabled, a dialog rendered inside a form keeps its submit button from submitting the outer form.',
-				tsx: `<Flex padding="l" direction="column" gap="m">
+				tsx: `<Flex padding="m" direction="column" gap="m">
 					<ModalDialogDemo>
 						<form onSubmit={(ev) => { ev.preventDefault(); window.__portalOuterSubmits = (window.__portalOuterSubmits || 0) + 1; }}>
 							<Text>Outer form — submitting it is a failure.</Text>
 							<ModalDialog tsx-view-target portal onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => (
-								<Flex direction="column" gap="m">
-									<Display level={2} {...dialog.$label}>Nested form dialog</Display>
+								<Flex padding="m" direction="column" gap="m">
+									<Display level={3} {...dialog.$label}>Nested form dialog</Display>
 									<Text>The submit button below belongs to the dialog, isolated from the outer form by the portal.</Text>
 									<button type="submit" onClick={() => { window.__portalInnerClicks = (window.__portalInnerClicks || 0) + 1; }}>Submit inner</button>
 									<Button variant="secondary" onPress={() => dialog.context.close()}>Cancel</Button>
@@ -210,11 +210,11 @@ const data = {
 				title: 'onOpenChange',
 				description:
 					'onOpenChange reports native open-state transitions from showModal() and close().',
-				tsx: `<Flex padding="l" direction="column" gap="m">
+				tsx: `<Flex padding="m" direction="column" gap="m">
 					<ModalDialogDemo>
 						<ModalDialog tsx-view-target onOpenChange={(open) => console.log('open:', open)} onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => (
-							<Flex direction="column" gap="m">
-								<Display level={2} {...dialog.$label}>Open-state changes</Display>
+							<Flex padding="m" direction="column" gap="m">
+								<Display level={3} {...dialog.$label}>Open-state changes</Display>
 								<Button variant="primary" onPress={() => dialog.context.close()}>Confirm</Button>
 							</Flex>
 						)} />
