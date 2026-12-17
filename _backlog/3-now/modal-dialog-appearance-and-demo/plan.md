@@ -129,7 +129,7 @@ Execution occurs from `$WORKSPACE/`; work is performed in the `$PROJECT` checkou
 
 | Iteration / Instructions                 | Status  |
 | ---------------------------------------- | ------- |
-| Iteration: Build Dialog Centering        | `READY` |
+| Iteration: Build Dialog Centering        | `DONE`  |
 | Iteration: Build Dialog Backdrop         | `READY` |
 | Iteration: Fix Aria Region Label         | `READY` |
 | Iteration: Fix Dialog Sizes and Dead CSS | `READY` |
@@ -139,7 +139,7 @@ Execution occurs from `$WORKSPACE/`; work is performed in the `$PROJECT` checkou
 
 **Id:** `build-dialog-centering`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Center the native dialog in the viewport.
 
@@ -160,9 +160,9 @@ Execution occurs from `$WORKSPACE/`; work is performed in the `$PROJECT` checkou
 
 #### Commits:
 
-| ID                       | Repository / Checkout / Branch                          | Policy   | Hash  | Status     |
-| ------------------------ | ------------------------------------------------------- | -------- | ----- | ---------- |
-| `build-dialog-centering` | No Comply / `$PROJECT` / `temp/modal-dialog-appearance` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                       | Repository / Checkout / Branch                          | Policy   | Hash    | Status      |
+| ------------------------ | ------------------------------------------------------- | -------- | ------- | ----------- |
+| `build-dialog-centering` | No Comply / `$PROJECT` / `temp/modal-dialog-appearance` | `NOPUSH` | 54a17ed | `COMMITTED` |
 
 ##### Commit: build-dialog-centering
 

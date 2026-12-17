@@ -1,0 +1,45 @@
+{
+  "url": "http://127.0.0.1:4173/features/components/ModalDialog/playground#main",
+  "selected": "All sizes",
+  "metrics": [
+    {
+      "openCount": 1,
+      "label": "Small",
+      "x": 504,
+      "y": 315,
+      "width": 432,
+      "height": 270,
+      "cx": 720,
+      "cy": 450,
+      "viewport": [1440, 900],
+      "margin": "315px 504px",
+      "inset": "0px"
+    },
+    {
+      "openCount": 1,
+      "label": "Medium",
+      "x": 360,
+      "y": 225,
+      "width": 720,
+      "height": 450,
+      "cx": 720,
+      "cy": 450,
+      "viewport": [1440, 900],
+      "margin": "225px 360px",
+      "inset": "0px"
+    },
+    {
+      "openCount": 1,
+      "label": "Large",
+      "x": 180,
+      "y": 113,
+      "width": 1080,
+      "height": 675,
+      "cx": 720,
+      "cy": 450,
+      "viewport": [1440, 900],
+      "margin": "112.5px 180px",
+      "inset": "0px"
+    }
+  ]
+}
