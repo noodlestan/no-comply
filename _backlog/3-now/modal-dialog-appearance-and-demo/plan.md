@@ -130,7 +130,7 @@ Execution occurs from `$WORKSPACE/`; work is performed in the `$PROJECT` checkou
 | Iteration / Instructions                 | Status  |
 | ---------------------------------------- | ------- |
 | Iteration: Build Dialog Centering        | `DONE`  |
-| Iteration: Build Dialog Backdrop         | `READY` |
+| Iteration: Build Dialog Backdrop         | `DONE`  |
 | Iteration: Fix Aria Region Label         | `READY` |
 | Iteration: Fix Dialog Sizes and Dead CSS | `READY` |
 | Iteration: Fix Demo Harness              | `READY` |
@@ -176,7 +176,7 @@ build(modal-dialog): Center native dialog in the viewport.
 
 **Id:** `build-dialog-backdrop`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Give the modal dialog a visible backdrop.
 
@@ -197,9 +197,9 @@ build(modal-dialog): Center native dialog in the viewport.
 
 #### Commits:
 
-| ID                      | Repository / Checkout / Branch                          | Policy   | Hash  | Status     |
-| ----------------------- | ------------------------------------------------------- | -------- | ----- | ---------- |
-| `build-dialog-backdrop` | No Comply / `$PROJECT` / `temp/modal-dialog-appearance` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                      | Repository / Checkout / Branch                          | Policy   | Hash    | Status      |
+| ----------------------- | ------------------------------------------------------- | -------- | ------- | ----------- |
+| `build-dialog-backdrop` | No Comply / `$PROJECT` / `temp/modal-dialog-appearance` | `NOPUSH` | d8ce7aa | `COMMITTED` |
 
 ##### Commit: build-dialog-backdrop
 
