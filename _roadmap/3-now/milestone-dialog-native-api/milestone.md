@@ -191,13 +191,13 @@ Execution occurs from `$WORKSPACE/`; work is performed in the `$PROJECT` checkou
 
 ## Items:
 
-| Phase | Resource / Record                                                                                           | Status     |
-| ----- | ----------------------------------------------------------------------------------------------------------- | ---------- |
-| 1     | Plan: `modal-dialog-native-api` `$PROJECT/_backlog/3-now/modal-dialog-native-api/plan.md`                   | `DONE`     |
-| -     |                                                                                                             |            |
-| 2     | Plan: `modal-dialog-dismissal-props` `$PROJECT/_backlog/3-now/modal-dialog-dismissal-props/plan.md`         | `PLANNING` |
-| -     |                                                                                                             |            |
-| 3     | Plan: `modal-dialog-appearance-and-demo` `$PROJECT/_backlog/3-now/modal-dialog-appearance-and-demo/plan.md` | `PLANNING` |
+| Phase | Resource / Record                                                                                           | Status |
+| ----- | ----------------------------------------------------------------------------------------------------------- | ------ |
+| 1     | Plan: `modal-dialog-native-api` `$PROJECT/_backlog/3-now/modal-dialog-native-api/plan.md`                   | `DONE` |
+| -     |                                                                                                             |        |
+| 2     | Plan: `modal-dialog-dismissal-props` `$PROJECT/_backlog/3-now/modal-dialog-dismissal-props/plan.md`         | `DONE` |
+| -     |                                                                                                             |        |
+| 3     | Plan: `modal-dialog-appearance-and-demo` `$PROJECT/_backlog/3-now/modal-dialog-appearance-and-demo/plan.md` | `DONE` |
 
 ---
 
@@ -205,7 +205,7 @@ Execution occurs from `$WORKSPACE/`; work is performed in the `$PROJECT` checkou
 
 ### Next
 
-Plan the iterations of `modal-dialog-dismissal-props` to `READY` and delegate its first build iteration; plan `modal-dialog-appearance-and-demo` afterwards.
+Plan the corrective plans `click-outside-boundary` and `escape-dismisses-keyboard-guard` to `READY`; no further delegation is authorized until instructed.
 
 ### Blockers
 
