@@ -8,6 +8,7 @@ import {
 	combineProps,
 	computedProps,
 	createClassList,
+	shortId,
 } from '@no-comply/solid-primitives';
 
 import styles from './ModalDialog.module.scss';
@@ -19,7 +20,12 @@ const defaultProps: PickRequired<ModalDialogProps, 'size'> = {
 };
 
 export const createModalDialog = (props: ModalDialogProps): ModalDialogAPI => {
-	const [locals, expose, compose] = createExposable($MODAL_DIALOG, props);
+	const id = shortId();
+
+	const [locals, expose, compose] = createExposable(
+		$MODAL_DIALOG,
+		combineProps(props, { 'aria-labelledby': id }),
+	);
 
 	const {
 		$root: $dialogRoot,
@@ -39,11 +45,12 @@ export const createModalDialog = (props: ModalDialogProps): ModalDialogAPI => {
 
 	const _surface = {
 		variant: 'dialog' as const,
+		'aria-labelledby': id,
 	};
 
 	return exposeAPI(expose, '_surface', {
 		_surface: combineProps(_surface, $dialogRoot, $dialogMixinRoot, $root),
-		$label,
+		$label: combineProps($label, { id }),
 		$description,
 		context,
 		contextValue,
