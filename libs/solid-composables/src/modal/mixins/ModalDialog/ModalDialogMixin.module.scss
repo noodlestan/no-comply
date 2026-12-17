@@ -5,9 +5,5 @@
     min-height: var(--__modal-dialog-min-height);
     max-height: var(--__modal-dialog-max-height);
     padding: 0;
-
-    &[data-modal-dialog-is-closing] {
-      transition: all 1ms;
-    }
   }
 }
