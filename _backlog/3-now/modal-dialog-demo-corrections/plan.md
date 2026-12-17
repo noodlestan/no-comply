@@ -2,7 +2,7 @@
 
 **ID:** `modal-dialog-demo-corrections`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -91,15 +91,15 @@ Execution occurs from `$WORKSPACE/`; work is performed in `$PROJECT/apps/standar
 
 ## Items:
 
-| Iteration / Instructions                                                   | Status  |
-| -------------------------------------------------------------------------- | ------- |
-| Iteration: Correct Demo Examples `./instructions/correct-demo-examples.md` | `READY` |
+| Iteration / Instructions                                                   | Status |
+| -------------------------------------------------------------------------- | ------ |
+| Iteration: Correct Demo Examples `./instructions/correct-demo-examples.md` | `DONE` |
 
 ### Iteration: Correct Demo Examples
 
 **Id:** `correct-demo-examples`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Make the playground examples demonstrate features, not regressions, and describe native focus accurately.
 
@@ -128,9 +128,9 @@ Execution occurs from `$WORKSPACE/`; work is performed in `$PROJECT/apps/standar
 
 #### Commits:
 
-| ID                      | Repository / Checkout / Branch                    | Policy   | Hash  | Status     |
-| ----------------------- | ------------------------------------------------- | -------- | ----- | ---------- |
-| `correct-demo-examples` | No Comply / `$PROJECT` / `temp/dialog-corrective` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                      | Repository / Checkout / Branch                    | Policy   | Hash    | Status      |
+| ----------------------- | ------------------------------------------------- | -------- | ------- | ----------- |
+| `correct-demo-examples` | No Comply / `$PROJECT` / `temp/dialog-corrective` | `NOPUSH` | a5eb265 | `COMMITTED` |
 
 ##### Commit: correct-demo-examples
 
