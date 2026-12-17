@@ -12,11 +12,11 @@ export const createModalContext = (options: ModalContextOptions = {}): ModalCont
 
 	const sticky = () => Boolean(options.sticky);
 
-	// `sticky` and `escapeDismisses={false}` are independent opt-outs with the
-	// same effect on Escape: either one suppresses native dismissal. `sticky`
-	// itself is unchanged — both flags are checked, with no precedence between
-	// them, so setting either (or both) keeps the dialog open on Escape.
-	const escapeDismissalSuppressed = () => sticky() || options.escapeDismisses === false;
+	// `escapeDismisses={false}` is enforced at the keyboard boundary by the
+	// headless dialog controller, which blocks Escape before a native `cancel`
+	// is generated. Suppression here belongs to `sticky` alone and is unchanged:
+	// it prevents only the current native close request.
+	const escapeDismissalSuppressed = () => sticky();
 
 	const setOpen = (open: boolean) => {
 		if (isOpen() === open) {

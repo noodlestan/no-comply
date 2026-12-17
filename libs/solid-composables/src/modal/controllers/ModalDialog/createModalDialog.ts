@@ -26,6 +26,24 @@ export const createModalDialog = (props: ModalDialogProps = {}): ModalDialogAPI 
 		tabIndex: () => (locals.trapFocus ? (locals.focusable ? 0 : -1) : undefined),
 	});
 
+	// `escapeDismisses={false}` is a keyboard-boundary opt-out: preventing the
+	// key event and stopping immediate propagation keeps the browser from ever
+	// generating a native `cancel`, so repeated Escape cannot dismiss the dialog.
+	// `sticky` stays untouched in the native `cancel` path.
+	const $escapeGuardRoot = computedProps({
+		onKeyDown: () => {
+			if (locals.escapeDismisses !== false) {
+				return undefined;
+			}
+			return (ev: KeyboardEvent) => {
+				if (ev.key === 'Escape') {
+					ev.preventDefault();
+					ev.stopImmediatePropagation();
+				}
+			};
+		},
+	});
+
 	const $dialogContextRoot = {
 		ref: context.setTargetRef,
 	};
@@ -36,7 +54,14 @@ export const createModalDialog = (props: ModalDialogProps = {}): ModalDialogAPI 
 	const $root = $static;
 
 	return exposeAPI(expose, '$root', {
-		$root: combineProps($dialogRoot, $dialogContextRoot, $focusTrapRoot, $fallbackFocusRoot, $root),
+		$root: combineProps(
+			$dialogRoot,
+			$dialogContextRoot,
+			$escapeGuardRoot,
+			$focusTrapRoot,
+			$fallbackFocusRoot,
+			$root,
+		),
 		$label,
 		$description,
 		context,

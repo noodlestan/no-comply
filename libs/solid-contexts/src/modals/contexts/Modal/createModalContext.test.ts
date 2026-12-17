@@ -185,17 +185,18 @@ describe('createModalContext native lifecycle', () => {
 		expect(dialog.open).toBe(true);
 	});
 
-	it('suppresses Escape with escapeDismisses false without firing onCancel', async () => {
+	it('leaves native cancel unsuppressed with escapeDismisses false (the keyboard guard blocks Escape)', async () => {
 		const onCancel = vi.fn();
 		const onClose = vi.fn();
 		const { context, dialog } = await mount({ escapeDismisses: false, onCancel, onClose });
 
 		const event = dispatchCancel(dialog);
 
-		expect(event.defaultPrevented).toBe(true);
-		expect(onCancel).not.toHaveBeenCalled();
+		// Native dismissal is no longer suppressed here; `escapeDismisses={false}`
+		// is enforced by the headless controller's keydown guard instead.
+		expect(event.defaultPrevented).toBe(false);
+		expect(onCancel).toHaveBeenCalledTimes(1);
 		expect(dialog.open).toBe(true);
-		expect(onClose).not.toHaveBeenCalled();
 
 		await context.close();
 		expect(dialog.open).toBe(false);
@@ -213,17 +214,17 @@ describe('createModalContext native lifecycle', () => {
 		expect(dialog.open).toBe(true);
 	});
 
-	it('prevents Escape when sticky is off but escapeDismisses is false, without firing onCancel', async () => {
+	it('leaves native cancel unsuppressed when sticky is off even if escapeDismisses is false', async () => {
 		const onCancel = vi.fn();
 		const { dialog } = await mount({ sticky: false, escapeDismisses: false, onCancel });
 
 		const event = dispatchCancel(dialog);
 
-		expect(event.defaultPrevented).toBe(true);
-		expect(onCancel).not.toHaveBeenCalled();
+		expect(event.defaultPrevented).toBe(false);
+		expect(onCancel).toHaveBeenCalledTimes(1);
 	});
 
-	it('suppresses Escape when both opt-outs are set, with no onCancel and no close', async () => {
+	it('keeps sticky native cancel suppression when both opt-outs are set, with no onCancel and no close', async () => {
 		const onCancel = vi.fn();
 		const onClose = vi.fn();
 		const { context, dialog } = await mount({
