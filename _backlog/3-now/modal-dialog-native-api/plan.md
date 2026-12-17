@@ -482,8 +482,8 @@ Run `npm run ci` from each of `$MODAL_CONTEXT`, `$COMPOSABLES`, `$STANDARD_UI`, 
 
 ### Follow Ups
 
-- **AriaRegion label wiring** — pass `dialog.$label` to the `Surface` root so `role="dialog"` has an accessible name.
-- **Dialog centering and backdrop** — restore visual styling after the lifecycle migration.
+- **AriaRegion label wiring, centering, backdrop, and demo cleanup** — tracked in Plan: `modal-dialog-appearance-and-demo`.
+- **Escape and outside-click dismissal props** — tracked in Plan: `modal-dialog-dismissal-props`.
 - **Regression tests in other packages** — several scoped packages currently report no test files.
 
 ### Feedback
