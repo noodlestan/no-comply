@@ -145,7 +145,7 @@ Execution occurs from `$WORKSPACE/`; work is performed in the `$PROJECT` checkou
 | Iteration / Instructions                      | Status  |
 | --------------------------------------------- | ------- |
 | Iteration: Build Escape Dismisses Prop        | `DONE`  |
-| Iteration: Build Click Outside Dismisses Prop | `READY` |
+| Iteration: Build Click Outside Dismisses Prop | `DONE`  |
 | Iteration: Fix Dismissal Semantics            | `READY` |
 
 ### Iteration: Build Escape Dismisses Prop
@@ -192,7 +192,7 @@ build(modal-dialog): Add escapeDismisses prop.
 
 **Id:** `build-click-outside-dismisses`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Let consumers disable light-dismiss behaviour for clicks on the backdrop area.
 
@@ -216,9 +216,9 @@ build(modal-dialog): Add escapeDismisses prop.
 
 #### Commits:
 
-| ID                              | Repository / Checkout / Branch                               | Policy   | Hash  | Status     |
-| ------------------------------- | ------------------------------------------------------------ | -------- | ----- | ---------- |
-| `build-click-outside-dismisses` | No Comply / `$PROJECT` / `temp/modal-dialog-dismissal-props` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                              | Repository / Checkout / Branch                               | Policy   | Hash    | Status     |
+| ------------------------------- | ------------------------------------------------------------ | -------- | ------- | ---------- |
+| `build-click-outside-dismisses` | No Comply / `$PROJECT` / `temp/modal-dialog-dismissal-props` | `NOPUSH` | 464711c | `AUTHORED` |
 
 ##### Commit: build-click-outside-dismisses
 
