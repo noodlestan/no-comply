@@ -208,6 +208,7 @@ Rebuild `$DEMO` and verify the playground examples in the browser.
 ### Follow Ups
 
 - If browser testing proves Tab escapes a default dialog, create a separate plan to make the custom trap the default.
+- **`focusable` remains on the three "All sizes" instances** — inert without `trapFocus`; deferred from review as a cosmetic inconsistency.
 
 ### Feedback
 
