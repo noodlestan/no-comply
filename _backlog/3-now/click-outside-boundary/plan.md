@@ -2,7 +2,7 @@
 
 **ID:** `click-outside-boundary`
 
-**Status:** `PLANNING`
+**Status:** `READY`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -12,7 +12,7 @@
 
 **Purpose:** Stop treating clicks on the dialog's empty surface as outside clicks while preserving true backdrop dismissal.
 
-**Description:** Diagnose the current `ev.target === dialog` boundary, choose a content-aware boundary, implement it behind the existing `clickOutsideDismisses` prop, add regression coverage, and verify in the playground.
+**Description:** Confirm and implement a geometry-based boundary behind the existing `clickOutsideDismisses` prop, add regression coverage, and verify in the playground.
 
 ## Mandatory Reading
 
@@ -22,9 +22,9 @@
 
 ## Path Variables
 
-| Variable         | Resolved Path                                    | Purpose                                |
+| Variable         | Path                                             | Purpose                                |
 | ---------------- | ------------------------------------------------ | -------------------------------------- |
-| `$WORKSPACE`     | Current working directory                        | Workspace root directory.              |
+| `$WORKSPACE`     | Workspace root                                   | Workspace root directory.              |
 | `$DOMAINS`       | `$WORKSPACE/.agents/domains`                     | Agent context files.                   |
 | `$PROJECT`       | `$WORKSPACE/checkouts/no-comply`                 | Repository root.                       |
 | `$PLAN`          | `$PROJECT/_backlog/3-now/click-outside-boundary` | Plan, instructions, and reports.       |
@@ -34,7 +34,7 @@
 
 ## Summary
 
-`clickOutsideDismisses` currently treats any click whose target is the `<dialog>` element as outside. Native backdrop clicks do that, but so do clicks on empty dialog space below the content. This plan replaces that proxy with a boundary that distinguishes the backdrop from the dialog's own surface.
+`clickOutsideDismisses` currently treats any click whose target is the `<dialog>` element as outside. Native backdrop clicks do that, but so do clicks on empty dialog space below the content. This plan uses the dialog's geometry to distinguish backdrop clicks from clicks inside its own surface.
 
 ## Scope
 
@@ -57,16 +57,16 @@
 
 **Record:** `$STANDARD_UI/_records/package.art`
 
-**Role:** — Optional content wrapper or geometry hook.
+**Role:** — Public API documentation and any required presentation support.
 
 **Changes:**
 
-- If the chosen boundary needs a DOM marker or content styling, add it without changing the public render-prop API.
-- Document the exact definition of "outside click".
+- Keep the public render-prop API unchanged; add presentation support only if required by the geometry boundary.
+- Document that only clicks outside the dialog's bounding rectangle count as outside clicks.
 
 **Dependencies:**
 
-- Context boundary decision.
+- Geometry boundary implementation.
 
 ### (Scope) Application: Standard UI Demo
 
@@ -120,31 +120,32 @@ Execution occurs from `$WORKSPACE/`; work is performed in the `$PROJECT` checkou
 
 ## Items:
 
-| Iteration / Instructions                       | Status  |
-| ---------------------------------------------- | ------- |
-| Iteration: Diagnose Click Boundary             | `DRAFT` |
-| Iteration: Fix Outside Click Detection         | `DRAFT` |
-| Iteration: Add Boundary Regression Tests       | `DRAFT` |
-| Iteration: Verify Click Boundary in Playground | `DRAFT` |
+| Iteration / Instructions                                                                       | Status  |
+| ---------------------------------------------------------------------------------------------- | ------- |
+| Iteration: Diagnose Click Boundary `$PLAN/instructions/diagnose-click-boundary.md`             | `READY` |
+| Iteration: Fix Outside Click Detection `$PLAN/instructions/fix-outside-click-detection.md`     | `READY` |
+| Iteration: Add Boundary Regression Tests `$PLAN/instructions/add-boundary-regression-tests.md` | `READY` |
+| Iteration: Verify Click Boundary in Playground `$PLAN/instructions/verify-click-boundary.md`   | `READY` |
 
 ### Iteration: Diagnose Click Boundary
 
 **Id:** `diagnose-click-boundary`
 
-**Status:** `DRAFT`
+**Status:** `READY`
 
 **Purpose:** Confirm which element receives clicks on the empty dialog surface versus the backdrop.
 
-**Description:** Diagnostic-only iteration: instrument click target and geometry, then decide the boundary strategy.
+**Description:** Confirm browser event targets and coordinates for backdrop, empty dialog surface, and content clicks, and validate the geometry-based boundary.
 
-**Instructions Mode:** `INSTRUCTIONS_INLINED_IN_ITERATION`
+**Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
+
+**Instructions:** `$PLAN/instructions/diagnose-click-boundary.md`
 
 **Changes:**
 
-- Add temporary logging of `ev.target`, `ev.currentTarget`, and client coordinates for clicks on backdrop, empty dialog surface, and dialog content.
-- Confirm the reported behaviour with a short-content example.
-- Choose between a content wrapper/geometry check and making content fill the dialog surface with overflow handling; record the rationale in the report.
-- Remove temporary instrumentation.
+- Inspect the current `handleClick` boundary and confirm event targets and client coordinates for backdrop, empty dialog surface, and dialog content in the browser.
+- Confirm that a bounding-rectangle check separates backdrop coordinates from points inside the empty dialog surface.
+- Record the evidence and any browser-specific caveat in the report.
 
 **Dependencies:**
 
@@ -154,18 +155,21 @@ Execution occurs from `$WORKSPACE/`; work is performed in the `$PROJECT` checkou
 
 **Id:** `fix-outside-click-detection`
 
-**Status:** `DRAFT`
+**Status:** `READY`
 
-**Purpose:** Implement the chosen boundary so only true backdrop clicks dismiss.
+**Purpose:** Make only clicks outside the dialog's bounding rectangle dismiss it.
 
-**Description:** Replace the current target proxy with the selected strategy.
+**Description:** Replace the target-only proxy with a geometry check that excludes the dialog's empty surface.
 
-**Instructions Mode:** `INSTRUCTIONS_INLINED_IN_ITERATION`
+**Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
+
+**Instructions:** `$PLAN/instructions/fix-outside-click-detection.md`
 
 **Changes:**
 
-- Implement the boundary in `$MODAL_CONTEXT/src/modals/contexts/Modal/createModalContext.ts`.
-- If a DOM marker or content styling is needed, add it in `$STANDARD_UI` without changing the render-prop API.
+- In `$MODAL_CONTEXT/src/modals/contexts/Modal/createModalContext.ts`, dismiss only when a click on the dialog element has coordinates outside `targetEl.getBoundingClientRect()`.
+- Document the precise outside-click boundary in `$STANDARD_UI/README.md`.
+- Add presentation support only if the geometry-based implementation requires it; do not change the public render-prop API.
 - Preserve `clickOutsideDismisses={false}` and explicit close behaviour.
 
 **Dependencies:**
@@ -190,18 +194,20 @@ fix(modal-dialog): Distinguish backdrop clicks from dialog surface clicks.
 
 **Id:** `add-boundary-regression-tests`
 
-**Status:** `DRAFT`
+**Status:** `READY`
 
 **Purpose:** Cover the gap left by the current content-child-only test.
 
 **Description:** Add tests for empty-surface clicks, content clicks, backdrop clicks, and the opt-out.
 
-**Instructions Mode:** `INSTRUCTIONS_INLINED_IN_ITERATION`
+**Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
+
+**Instructions:** `$PLAN/instructions/add-boundary-regression-tests.md`
 
 **Changes:**
 
-- Extend `$MODAL_CONTEXT/src/modals/contexts/Modal/createModalContext.test.ts` with a click dispatched directly on the dialog element's empty area that must not close.
-- Keep the existing backdrop-click and child-content assertions.
+- Extend `$MODAL_CONTEXT/src/modals/contexts/Modal/createModalContext.test.ts` to cover an empty-surface click inside the mocked dialog bounds, a backdrop click outside those bounds, and a child-content click.
+- Keep or update the existing backdrop-click assertion to provide explicit client coordinates and a deterministic `getBoundingClientRect()` fixture.
 - Verify `clickOutsideDismisses={false}` still blocks all outside dismissal.
 
 **Dependencies:**
@@ -226,13 +232,15 @@ fix(modal-dialog): Cover empty-surface click boundary.
 
 **Id:** `verify-click-boundary`
 
-**Status:** `DRAFT`
+**Status:** `READY`
 
 **Purpose:** Prove the fix visually with short dialog content.
 
 **Description:** Add browser evidence and final verification.
 
-**Instructions Mode:** `INSTRUCTIONS_INLINED_IN_ITERATION`
+**Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
+
+**Instructions:** `$PLAN/instructions/verify-click-boundary.md`
 
 **Changes:**
 
@@ -264,7 +272,7 @@ fix(modal-dialog): Verify outside-click boundary in playground.
 
 ### Next
 
-Plan the iterations to `READY` and write instructions; delegate only after the current appearance worker and planned review cycles finish.
+Delegate the READY instruction files when delegation is authorized.
 
 ### Blockers
 
@@ -312,7 +320,7 @@ Run `npm run ci` in all scoped packages and verify the playground route in the b
 
 ### Decisions
 
-- **No solution committed yet** — the diagnostic iteration chooses between a content-aware boundary and making content fill the surface with overflow handling.
+- **Geometry boundary** — clicks are outside only when they fall beyond the dialog's bounding rectangle; the diagnostic iteration verifies this against browser events.
 - **Public prop API unchanged.**
 
 ### Knowledge to Update

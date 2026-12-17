@@ -2,7 +2,7 @@
 
 **ID:** `escape-dismisses-keyboard-guard`
 
-**Status:** `PLANNING`
+**Status:** `READY`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -22,9 +22,9 @@
 
 ## Path Variables
 
-| Variable         | Resolved Path                                             | Purpose                          |
+| Variable         | Path                                                      | Purpose                          |
 | ---------------- | --------------------------------------------------------- | -------------------------------- |
-| `$WORKSPACE`     | Current working directory                                 | Workspace root directory.        |
+| `$WORKSPACE`     | Workspace root                                            | Workspace root directory.        |
 | `$DOMAINS`       | `$WORKSPACE/.agents/domains`                              | Agent context files.             |
 | `$PROJECT`       | `$WORKSPACE/checkouts/no-comply`                          | Repository root.                 |
 | `$PLAN`          | `$PROJECT/_backlog/3-now/escape-dismisses-keyboard-guard` | Plan, instructions, and reports. |
@@ -135,23 +135,25 @@ Execution occurs from `$WORKSPACE/`; work is performed in the `$PROJECT` checkou
 
 ## Items:
 
-| Iteration / Instructions                        | Status  |
-| ----------------------------------------------- | ------- |
-| Iteration: Add Escape Keydown Guard             | `DRAFT` |
-| Iteration: Align Dismissal Semantics and Docs   | `DRAFT` |
-| Iteration: Verify Repeated Escape in Playground | `DRAFT` |
+| Iteration / Instructions                                                                          | Status  |
+| ------------------------------------------------------------------------------------------------- | ------- |
+| Iteration: Add Escape Keydown Guard `$PLAN/instructions/add-escape-keydown-guard.md`              | `READY` |
+| Iteration: Align Dismissal Semantics and Docs `$PLAN/instructions/align-escape-dismissal-docs.md` | `READY` |
+| Iteration: Verify Repeated Escape in Playground `$PLAN/instructions/verify-repeated-escape.md`    | `READY` |
 
 ### Iteration: Add Escape Keydown Guard
 
 **Id:** `add-escape-keydown-guard`
 
-**Status:** `DRAFT`
+**Status:** `READY`
 
 **Purpose:** Block Escape at the keyboard boundary when `escapeDismisses={false}`.
 
 **Description:** Move the opt-out out of the native `cancel` path and into the headless dialog's `keydown` handler.
 
-**Instructions Mode:** `INSTRUCTIONS_INLINED_IN_ITERATION`
+**Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
+
+**Instructions:** `$PLAN/instructions/add-escape-keydown-guard.md`
 
 **Changes:**
 
@@ -182,13 +184,15 @@ fix(modal-dialog): Block Escape key when escapeDismisses is false.
 
 **Id:** `align-escape-dismissal-docs`
 
-**Status:** `DRAFT`
+**Status:** `READY`
 
 **Purpose:** Document the two distinct Escape behaviours accurately.
 
 **Description:** Correct JSDoc and README so `sticky` and `escapeDismisses={false}` are not described as equivalent.
 
-**Instructions Mode:** `INSTRUCTIONS_INLINED_IN_ITERATION`
+**Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
+
+**Instructions:** `$PLAN/instructions/align-escape-dismissal-docs.md`
 
 **Changes:**
 
@@ -218,13 +222,15 @@ fix(modal-dialog): Distinguish sticky from escapeDismisses semantics.
 
 **Id:** `verify-repeated-escape`
 
-**Status:** `DRAFT`
+**Status:** `READY`
 
 **Purpose:** Prove repeated Escape cannot dismiss an Escape-opted-out dialog.
 
 **Description:** Add browser evidence and final verification.
 
-**Instructions Mode:** `INSTRUCTIONS_INLINED_IN_ITERATION`
+**Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
+
+**Instructions:** `$PLAN/instructions/verify-repeated-escape.md`
 
 **Changes:**
 
@@ -256,7 +262,7 @@ fix(modal-dialog): Verify repeated Escape opt-out in playground.
 
 ### Next
 
-Plan the iterations to `READY` and write instructions; delegate only after the current appearance worker finishes.
+Delegate the READY instruction files when delegation is authorized.
 
 ### Blockers
 
