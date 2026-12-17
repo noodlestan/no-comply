@@ -2,7 +2,7 @@
 
 **ID:** `modal-dialog-dismissal-props`
 
-**Status:** `PLANNING`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -176,9 +176,9 @@ Execution occurs from `$WORKSPACE/`; work is performed in the `$PROJECT` checkou
 
 #### Commits:
 
-| ID                       | Repository / Checkout / Branch                               | Policy   | Hash    | Status     |
-| ------------------------ | ------------------------------------------------------------ | -------- | ------- | ---------- |
-| `build-escape-dismisses` | No Comply / `$PROJECT` / `temp/modal-dialog-dismissal-props` | `NOPUSH` | d099477 | `AUTHORED` |
+| ID                       | Repository / Checkout / Branch                               | Policy   | Hash    | Status      |
+| ------------------------ | ------------------------------------------------------------ | -------- | ------- | ----------- |
+| `build-escape-dismisses` | No Comply / `$PROJECT` / `temp/modal-dialog-dismissal-props` | `NOPUSH` | d099477 | `COMMITTED` |
 
 ##### Commit: build-escape-dismisses
 
@@ -216,9 +216,9 @@ build(modal-dialog): Add escapeDismisses prop.
 
 #### Commits:
 
-| ID                              | Repository / Checkout / Branch                               | Policy   | Hash    | Status     |
-| ------------------------------- | ------------------------------------------------------------ | -------- | ------- | ---------- |
-| `build-click-outside-dismisses` | No Comply / `$PROJECT` / `temp/modal-dialog-dismissal-props` | `NOPUSH` | 464711c | `AUTHORED` |
+| ID                              | Repository / Checkout / Branch                               | Policy   | Hash    | Status      |
+| ------------------------------- | ------------------------------------------------------------ | -------- | ------- | ----------- |
+| `build-click-outside-dismisses` | No Comply / `$PROJECT` / `temp/modal-dialog-dismissal-props` | `NOPUSH` | 464711c | `COMMITTED` |
 
 ##### Commit: build-click-outside-dismisses
 
@@ -255,9 +255,9 @@ build(modal-dialog): Add clickOutsideDismisses prop.
 
 #### Commits:
 
-| ID                        | Repository / Checkout / Branch                               | Policy   | Hash    | Status     |
-| ------------------------- | ------------------------------------------------------------ | -------- | ------- | ---------- |
-| `fix-dismissal-semantics` | No Comply / `$PROJECT` / `temp/modal-dialog-dismissal-props` | `NOPUSH` | 2a65bb5 | `AUTHORED` |
+| ID                        | Repository / Checkout / Branch                               | Policy   | Hash    | Status      |
+| ------------------------- | ------------------------------------------------------------ | -------- | ------- | ----------- |
+| `fix-dismissal-semantics` | No Comply / `$PROJECT` / `temp/modal-dialog-dismissal-props` | `NOPUSH` | 2a65bb5 | `COMMITTED` |
 
 ##### Commit: fix-dismissal-semantics
 
