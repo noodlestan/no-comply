@@ -129,28 +129,30 @@ Execution occurs from `$WORKSPACE/`; work is performed in the `$PROJECT` checkou
 
 | Iteration / Instructions                 | Status  |
 | ---------------------------------------- | ------- |
-| Iteration: Build Dialog Centering        | `DRAFT` |
-| Iteration: Build Dialog Backdrop         | `DRAFT` |
-| Iteration: Fix Aria Region Label         | `DRAFT` |
-| Iteration: Fix Dialog Sizes and Dead CSS | `DRAFT` |
-| Iteration: Fix Demo Harness              | `DRAFT` |
+| Iteration: Build Dialog Centering        | `READY` |
+| Iteration: Build Dialog Backdrop         | `READY` |
+| Iteration: Fix Aria Region Label         | `READY` |
+| Iteration: Fix Dialog Sizes and Dead CSS | `READY` |
+| Iteration: Fix Demo Harness              | `READY` |
 
 ### Iteration: Build Dialog Centering
 
 **Id:** `build-dialog-centering`
 
-**Status:** `DRAFT`
+**Status:** `READY`
 
 **Purpose:** Center the native dialog in the viewport.
 
 **Description:** Add explicit centring styles to the `ModalDialog` class so top-layer presentation does not depend on author layout.
 
-**Instructions Mode:** `INSTRUCTIONS_INLINED_IN_ITERATION`
+**Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
 
 **Changes:**
 
 - In `$STANDARD_UI/src/dialog/components/ModalDialog/ModalDialog.module.scss`, set `margin: auto` and `inset: 0` on `.ModalDialog`.
 - Verify in the playground that each size renders centred.
+
+**Instructions:** `./instructions/build-dialog-centering.md`
 
 **Dependencies:**
 
@@ -174,18 +176,20 @@ build(modal-dialog): Center native dialog in the viewport.
 
 **Id:** `build-dialog-backdrop`
 
-**Status:** `DRAFT`
+**Status:** `READY`
 
 **Purpose:** Give the modal dialog a visible backdrop.
 
 **Description:** Style the native `::backdrop` pseudo-element owned by the top layer.
 
-**Instructions Mode:** `INSTRUCTIONS_INLINED_IN_ITERATION`
+**Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
 
 **Changes:**
 
 - Add a `::backdrop` rule to `$STANDARD_UI/src/dialog/components/ModalDialog/ModalDialog.module.scss`.
 - Verify the backdrop appears and dims the page in the playground.
+
+**Instructions:** `./instructions/build-dialog-backdrop.md`
 
 **Dependencies:**
 
@@ -209,19 +213,21 @@ build(modal-dialog): Style the native dialog backdrop.
 
 **Id:** `fix-aria-region-label`
 
-**Status:** `DRAFT`
+**Status:** `READY`
 
 **Purpose:** Remove `AriaRegionAPI` warnings by giving the dialog region an accessible name.
 
 **Description:** Share one generated label id between the `Surface` root and the `$label` element.
 
-**Instructions Mode:** `INSTRUCTIONS_INLINED_IN_ITERATION`
+**Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
 
 **Changes:**
 
 - Generate a single id in `$STANDARD_UI/src/dialog/components/ModalDialog/createModalDialog.ts`.
 - Pass it as `aria-labelledby` on `_surface` and as `id` on `$label`.
 - Verify no `AriaRegionAPI: when role is set, label or aria-labelledby are required` warning appears in the playground.
+
+**Instructions:** `./instructions/fix-aria-region-label.md`
 
 **Dependencies:**
 
@@ -245,19 +251,21 @@ fix(modal-dialog): Label the dialog region for screen readers.
 
 **Id:** `fix-dialog-sizes-and-dead-css`
 
-**Status:** `DRAFT`
+**Status:** `READY`
 
 **Purpose:** Correct vertical size limits and remove a dead transition contract.
 
 **Description:** Replace `vw` with `vh` in `max-height` rules and delete the unused closing-transition selector.
 
-**Instructions Mode:** `INSTRUCTIONS_INLINED_IN_ITERATION`
+**Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
 
 **Changes:**
 
 - Change `max-height: 50vw/75vw/90vw` to `50vh/75vh/90vh` in `$STANDARD_UI/src/dialog/components/ModalDialog/ModalDialog.module.scss`.
 - Delete `[data-modal-dialog-is-closing] { transition: all 1ms; }` from `$COMPOSABLES/src/modal/mixins/ModalDialog/ModalDialogMixin.module.scss`.
 - Verify all three sizes in the playground.
+
+**Instructions:** `./instructions/fix-dialog-sizes-and-dead-css.md`
 
 **Dependencies:**
 
@@ -281,13 +289,13 @@ fix(modal-dialog): Correct size heights and remove dead transition CSS.
 
 **Id:** `fix-demo-harness`
 
-**Status:** `DRAFT`
+**Status:** `READY`
 
 **Purpose:** Retire the obsolete `Close (immediate)` control and align demo evidence.
 
 **Description:** Remove the workaround button, rely on native `onClose`, and update example descriptions and reports that still reference it.
 
-**Instructions Mode:** `INSTRUCTIONS_INLINED_IN_ITERATION`
+**Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
 
 **Changes:**
 
@@ -297,6 +305,8 @@ fix(modal-dialog): Correct size heights and remove dead transition CSS.
 - Simplify `$DEMO/src/app/screens/AppHomeScreen/AppHomeScreen.tsx` so the QUIT buttons exercise the migrated dialog without manual duplicate state.
 - Update the completed plan's evidence wording only where it names `Close (immediate)` as a required step.
 - Verify open/close/reopen and all visual fixes in the playground.
+
+**Instructions:** `./instructions/fix-demo-harness.md`
 
 **Dependencies:**
 

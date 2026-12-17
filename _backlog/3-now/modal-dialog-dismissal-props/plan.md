@@ -144,21 +144,21 @@ Execution occurs from `$WORKSPACE/`; work is performed in the `$PROJECT` checkou
 
 | Iteration / Instructions                      | Status  |
 | --------------------------------------------- | ------- |
-| Iteration: Build Escape Dismisses Prop        | `DRAFT` |
-| Iteration: Build Click Outside Dismisses Prop | `DRAFT` |
-| Iteration: Fix Dismissal Semantics            | `DRAFT` |
+| Iteration: Build Escape Dismisses Prop        | `READY` |
+| Iteration: Build Click Outside Dismisses Prop | `READY` |
+| Iteration: Fix Dismissal Semantics            | `READY` |
 
 ### Iteration: Build Escape Dismisses Prop
 
 **Id:** `build-escape-dismisses`
 
-**Status:** `DRAFT`
+**Status:** `READY`
 
 **Purpose:** Let consumers disable Escape dismissal without changing `sticky`.
 
 **Description:** Add `escapeDismisses` (default `true`) through context, controller, component props, tests, and a playground example.
 
-**Instructions Mode:** `INSTRUCTIONS_INLINED_IN_ITERATION`
+**Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
 
 **Changes:**
 
@@ -167,6 +167,8 @@ Execution occurs from `$WORKSPACE/`; work is performed in the `$PROJECT` checkou
 - Add the prop to `$COMPOSABLES` and `$STANDARD_UI` prop types/keys and forward it.
 - Add a `$DEMO` example with `escapeDismisses={false}` and verify Escape does not close while Confirm/Cancel still do.
 - Add regression tests for default `true`, opt-out `false`, and interaction with `sticky`.
+
+**Instructions:** `./instructions/build-escape-dismisses.md`
 
 **Dependencies:**
 
@@ -190,13 +192,13 @@ build(modal-dialog): Add escapeDismisses prop.
 
 **Id:** `build-click-outside-dismisses`
 
-**Status:** `DRAFT`
+**Status:** `READY`
 
 **Purpose:** Let consumers disable light-dismiss behaviour for clicks on the backdrop area.
 
 **Description:** Add `clickOutsideDismisses` (default `true`) with native dialog click detection, tests, and a playground example.
 
-**Instructions Mode:** `INSTRUCTIONS_INLINED_IN_ITERATION`
+**Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
 
 **Changes:**
 
@@ -205,6 +207,8 @@ build(modal-dialog): Add escapeDismisses prop.
 - Add the prop through `$COMPOSABLES` and `$STANDARD_UI` prop types/keys.
 - Add a `$DEMO` example with `clickOutsideDismisses={false}`; verify clicking the backdrop area leaves the dialog open and explicit close still works.
 - Add regression tests for default `true`, opt-out `false`, and clicks on dialog content.
+
+**Instructions:** `./instructions/build-click-outside-dismisses.md`
 
 **Dependencies:**
 
@@ -228,13 +232,13 @@ build(modal-dialog): Add clickOutsideDismisses prop.
 
 **Id:** `fix-dismissal-semantics`
 
-**Status:** `DRAFT`
+**Status:** `READY`
 
 **Purpose:** Resolve interactions between `sticky`, the two new flags, and dismissal callbacks.
 
 **Description:** Local fix iteration covering precedence, callback behaviour, and documentation for the dismissal API.
 
-**Instructions Mode:** `INSTRUCTIONS_INLINED_IN_ITERATION`
+**Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
 
 **Changes:**
 
@@ -242,6 +246,8 @@ build(modal-dialog): Add clickOutsideDismisses prop.
 - Decide whether `onCancel` fires when Escape is suppressed; keep behaviour consistent and tested.
 - Document all dismissal props in `$STANDARD_UI` and `$MODAL_CONTEXT` JSDoc.
 - Re-run the playground examples for all prop combinations.
+
+**Instructions:** `./instructions/fix-dismissal-semantics.md`
 
 **Dependencies:**
 
