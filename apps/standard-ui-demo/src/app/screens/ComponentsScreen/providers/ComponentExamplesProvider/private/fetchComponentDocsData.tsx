@@ -84,7 +84,7 @@ const data = {
 			{
 				title: 'Basic usage',
 				description:
-					'Native showModal() owns focus and close updates the harness so the dialog unmounts and reopens without Close (immediate).',
+					'Native showModal() owns focus; onClose updates the harness so the dialog unmounts and reopens via Confirm, Cancel, or Escape.',
 				tsx: `<Flex padding="l" direction="column" gap="m">
 					<ModalDialogDemo>
 						<ModalDialog tsx-view-target onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => (

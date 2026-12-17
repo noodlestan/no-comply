@@ -15,14 +15,14 @@ export const QuitAppModalDialog: Component<QuitAppModalDialogProps> = props => {
 		props.onConfirm();
 	};
 
-	const handleDiscard = async (context: ModalContext) => {
+	const handleCancel = async (context: ModalContext) => {
 		await context.close();
 		props.onCancel();
 	};
 
 	return (
 		<Show when={props.show}>
-			<ModalDialog size="s" focusable onDiscard={handleDiscard}>
+			<ModalDialog size="s" trapFocus onClose={() => props.onCancel()}>
 				{({ dialog }) => (
 					<>
 						<Display level={2} {...dialog.$label}>
@@ -35,7 +35,7 @@ export const QuitAppModalDialog: Component<QuitAppModalDialogProps> = props => {
 						>
 							Quit
 						</Button>
-						<Button variant="secondary" onPress={() => handleDiscard(dialog.context)}>
+						<Button variant="secondary" onPress={() => handleCancel(dialog.context)}>
 							Cancel
 						</Button>
 					</>

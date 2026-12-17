@@ -13,13 +13,13 @@ export const AppHomeScreen: ParentComponent = () => {
 
 	const handleQuitAppConfirm = () => {
 		console.info('quit');
+		setShowQuitAppModalDialog(false);
 	};
 
 	return (
 		<ScreenTemplateWithSidebar id="app" sidebar={<SidebarNav items={APP_SIDEBAR_ITEMS} />}>
 			<SignupPage />
-			<Button onPress={() => setShowQuitAppModalDialog(true)}>QUIT 1</Button>
-			<Button onPress={() => setShowQuitAppModalDialog(true)}>QUIT 2</Button>
+			<Button onPress={() => setShowQuitAppModalDialog(true)}>QUIT</Button>
 			<QuitAppModalDialog
 				show={showQuitAppModalDialog()}
 				onCancel={() => setShowQuitAppModalDialog(false)}

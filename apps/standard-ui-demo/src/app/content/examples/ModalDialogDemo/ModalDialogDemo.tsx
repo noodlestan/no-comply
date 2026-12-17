@@ -16,11 +16,6 @@ export const ModalDialogDemo: Component<Props> = props => {
 		setShow(true);
 	};
 
-	const closeImmediately = () => {
-		setLog('closed (immediate)');
-		setShow(false);
-	};
-
 	const handleClose = () => {
 		setLog('closed');
 		setShow(false);
@@ -35,9 +30,6 @@ export const ModalDialogDemo: Component<Props> = props => {
 		<Flex direction="column" gap="m">
 			<Flex direction="row" align="center" gap="m" wrap>
 				<Button onPress={open}>Open</Button>
-				<Button variant="secondary" onPress={closeImmediately}>
-					Close (immediate)
-				</Button>
 				<Text>{log()}</Text>
 			</Flex>
 			<Show when={show()}>{props.children}</Show>
