@@ -2,7 +2,7 @@
 
 **ID:** `modal-dialog-demo-corrections`
 
-**Status:** `PLANNING`
+**Status:** `READY`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -91,21 +91,21 @@ Execution occurs from `$WORKSPACE/`; work is performed in `$PROJECT/apps/standar
 
 ## Items:
 
-| Iteration / Instructions         | Status  |
-| -------------------------------- | ------- |
-| Iteration: Correct Demo Examples | `DRAFT` |
+| Iteration / Instructions                                                   | Status  |
+| -------------------------------------------------------------------------- | ------- |
+| Iteration: Correct Demo Examples `./instructions/correct-demo-examples.md` | `READY` |
 
 ### Iteration: Correct Demo Examples
 
 **Id:** `correct-demo-examples`
 
-**Status:** `DRAFT`
+**Status:** `READY`
 
 **Purpose:** Make the playground examples demonstrate features, not regressions, and describe native focus accurately.
 
 **Description:** Demo-only edits in the shared example registry, plus browser verification of default focus containment.
 
-**Instructions Mode:** `INSTRUCTIONS_INLINED_IN_ITERATION`
+**Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
 
 **Changes:**
 
@@ -119,6 +119,8 @@ Execution occurs from `$WORKSPACE/`; work is performed in `$PROJECT/apps/standar
 - Keep `tsx-view-target` on `ModalDialog` and `children={…}` render props in every remaining example.
 - Rebuild `$DEMO` and verify in the browser that Tab stays within the page and cycles through the trap example's four controls, and that focus returns to the trigger after close; capture evidence in the report.
 - Run `npm run ci` from `$DEMO`.
+
+**Instructions:** `./instructions/correct-demo-examples.md`
 
 **Dependencies:**
 
