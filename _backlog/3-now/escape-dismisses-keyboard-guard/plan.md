@@ -2,7 +2,7 @@
 
 **ID:** `escape-dismisses-keyboard-guard`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -135,17 +135,17 @@ Execution occurs from `$WORKSPACE/`; work is performed in the `$PROJECT` checkou
 
 ## Items:
 
-| Iteration / Instructions                                                                          | Status  |
-| ------------------------------------------------------------------------------------------------- | ------- |
-| Iteration: Add Escape Keydown Guard `$PLAN/instructions/add-escape-keydown-guard.md`              | `READY` |
-| Iteration: Align Dismissal Semantics and Docs `$PLAN/instructions/align-escape-dismissal-docs.md` | `READY` |
-| Iteration: Verify Repeated Escape in Playground `$PLAN/instructions/verify-repeated-escape.md`    | `READY` |
+| Iteration / Instructions                                                                          | Status |
+| ------------------------------------------------------------------------------------------------- | ------ |
+| Iteration: Add Escape Keydown Guard `$PLAN/instructions/add-escape-keydown-guard.md`              | `DONE` |
+| Iteration: Align Dismissal Semantics and Docs `$PLAN/instructions/align-escape-dismissal-docs.md` | `DONE` |
+| Iteration: Verify Repeated Escape in Playground `$PLAN/instructions/verify-repeated-escape.md`    | `DONE` |
 
 ### Iteration: Add Escape Keydown Guard
 
 **Id:** `add-escape-keydown-guard`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Block Escape at the keyboard boundary when `escapeDismisses={false}`.
 
@@ -168,9 +168,9 @@ Execution occurs from `$WORKSPACE/`; work is performed in the `$PROJECT` checkou
 
 #### Commits:
 
-| ID                         | Repository / Checkout / Branch                         | Policy   | Hash  | Status     |
-| -------------------------- | ------------------------------------------------------ | -------- | ----- | ---------- |
-| `add-escape-keydown-guard` | No Comply / `$PROJECT` / `temp/escape-dismisses-guard` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                         | Repository / Checkout / Branch                         | Policy   | Hash    | Status      |
+| -------------------------- | ------------------------------------------------------ | -------- | ------- | ----------- |
+| `add-escape-keydown-guard` | No Comply / `$PROJECT` / `temp/escape-dismisses-guard` | `NOPUSH` | 18ef665 | `COMMITTED` |
 
 ##### Commit: add-escape-keydown-guard
 
@@ -184,7 +184,7 @@ fix(modal-dialog): Block Escape key when escapeDismisses is false.
 
 **Id:** `align-escape-dismissal-docs`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Document the two distinct Escape behaviours accurately.
 
@@ -206,9 +206,9 @@ fix(modal-dialog): Block Escape key when escapeDismisses is false.
 
 #### Commits:
 
-| ID                            | Repository / Checkout / Branch                         | Policy   | Hash  | Status     |
-| ----------------------------- | ------------------------------------------------------ | -------- | ----- | ---------- |
-| `align-escape-dismissal-docs` | No Comply / `$PROJECT` / `temp/escape-dismisses-guard` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                            | Repository / Checkout / Branch                         | Policy   | Hash    | Status      |
+| ----------------------------- | ------------------------------------------------------ | -------- | ------- | ----------- |
+| `align-escape-dismissal-docs` | No Comply / `$PROJECT` / `temp/escape-dismisses-guard` | `NOPUSH` | a78f674 | `COMMITTED` |
 
 ##### Commit: align-escape-dismissal-docs
 
@@ -222,7 +222,7 @@ fix(modal-dialog): Distinguish sticky from escapeDismisses semantics.
 
 **Id:** `verify-repeated-escape`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Prove repeated Escape cannot dismiss an Escape-opted-out dialog.
 
@@ -244,9 +244,9 @@ fix(modal-dialog): Distinguish sticky from escapeDismisses semantics.
 
 #### Commits:
 
-| ID                       | Repository / Checkout / Branch                         | Policy   | Hash  | Status     |
-| ------------------------ | ------------------------------------------------------ | -------- | ----- | ---------- |
-| `verify-repeated-escape` | No Comply / `$PROJECT` / `temp/escape-dismisses-guard` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                       | Repository / Checkout / Branch                         | Policy   | Hash    | Status      |
+| ------------------------ | ------------------------------------------------------ | -------- | ------- | ----------- |
+| `verify-repeated-escape` | No Comply / `$PROJECT` / `temp/escape-dismisses-guard` | `NOPUSH` | 4e73fdd | `COMMITTED` |
 
 ##### Commit: verify-repeated-escape
 
