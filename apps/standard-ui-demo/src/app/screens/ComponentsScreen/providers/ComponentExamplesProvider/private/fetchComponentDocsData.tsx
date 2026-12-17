@@ -82,6 +82,23 @@ const data = {
 	ModalDialog: {
 		examples: [
 			{
+				title: 'All sizes',
+				lockedProps: ['size'],
+				description:
+					'size sets the dialog width. Each trigger opens a dialog at s, m, or l so the three widths can be compared one after another.',
+				tsx: `<Flex padding="l" direction="column" gap="m">
+					<ModalDialogDemo>
+						<ModalDialog tsx-view-target size="s" focusable onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => <Display level={2} {...dialog.$label}>Small</Display>} />
+					</ModalDialogDemo>
+					<ModalDialogDemo>
+						<ModalDialog tsx-view-target size="m" focusable onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => <Display level={2} {...dialog.$label}>Medium</Display>} />
+					</ModalDialogDemo>
+					<ModalDialogDemo>
+						<ModalDialog tsx-view-target size="l" focusable onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => <Display level={2} {...dialog.$label}>Large</Display>} />
+					</ModalDialogDemo>
+				</Flex>`,
+			},
+			{
 				title: 'Basic usage',
 				description:
 					'Native showModal() owns focus; onClose updates the harness so the dialog unmounts and reopens via Confirm, Cancel, or Escape.',
@@ -92,31 +109,6 @@ const data = {
 								<Display level={2} {...dialog.$label}>Modal dialog</Display>
 								<Button variant="primary" onPress={() => dialog.context.close()}>Confirm</Button>
 								<Button variant="secondary" onPress={() => dialog.context.close()}>Cancel</Button>
-							</Flex>
-						)} />
-					</ModalDialogDemo>
-				</Flex>`,
-			},
-			{
-				title: 'Click boundary (short content)',
-				description:
-					'Short content leaves empty dialog surface visible. The default dialog closes on a backdrop click but not on an empty-surface click; the opt-out ignores backdrop clicks. Both close via their buttons.',
-				tsx: `<Flex padding="l" direction="column" gap="m">
-					<ModalDialogDemo>
-						<ModalDialog tsx-view-target onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => (
-							<Flex direction="column" gap="m">
-								<Display level={2} {...dialog.$label}>Default dismissal</Display>
-								<Text>Backdrop clicks close; empty-surface clicks keep it open.</Text>
-								<Button variant="primary" onPress={() => dialog.context.close()}>Close</Button>
-							</Flex>
-						)} />
-					</ModalDialogDemo>
-					<ModalDialogDemo>
-						<ModalDialog tsx-view-target clickOutsideDismisses={false} onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => (
-							<Flex direction="column" gap="m">
-								<Display level={2} {...dialog.$label}>Opt-out dismissal</Display>
-								<Text>Backdrop clicks are ignored; the Close button still works.</Text>
-								<Button variant="primary" onPress={() => dialog.context.close()}>Close</Button>
 							</Flex>
 						)} />
 					</ModalDialogDemo>
@@ -144,22 +136,14 @@ const data = {
 			},
 			{
 				title: 'Native focus (trapFocus off)',
-				description: 'showModal() owns focus. focusable is ignored unless trapFocus is enabled.',
+				description:
+					'showModal() provides native focus containment within the page and restores focus to the trigger on close. Tab can still leave the page for browser chrome (for example DevTools), which the page cannot control. trapFocus is off and focusable is inert without it.',
 				tsx: `<Flex padding="l" direction="column" gap="m">
 					<ModalDialogDemo>
 						<ModalDialog tsx-view-target onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => (
 							<Flex direction="column" gap="m">
 								<Display level={2} {...dialog.$label}>Default focus</Display>
-								<Text>No custom trap; native showModal() manages focus.</Text>
-								<Button variant="primary" onPress={() => dialog.context.close()}>Confirm</Button>
-							</Flex>
-						)} />
-					</ModalDialogDemo>
-					<ModalDialogDemo>
-						<ModalDialog tsx-view-target focusable onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => (
-							<Flex direction="column" gap="m">
-								<Display level={2} {...dialog.$label}>focusable without trap</Display>
-								<Text>focusable has no effect while trapFocus is off.</Text>
+								<Text>No custom trap; native showModal() contains focus and restores it here on close.</Text>
 								<Button variant="primary" onPress={() => dialog.context.close()}>Confirm</Button>
 							</Flex>
 						)} />
@@ -169,21 +153,19 @@ const data = {
 			{
 				title: 'Opt-in focus trap',
 				description:
-					'trapFocus enables the custom focus trap; focusable makes the container join the tab cycle with tabIndex=0.',
+					'trapFocus enables the custom focus trap. Two text inputs and two side-by-side buttons give four controls to Tab through, so the trap is easy to observe. focusable is inert without trapFocus; with it, the dialog container also joins the tab cycle.',
 				tsx: `<Flex padding="l" direction="column" gap="m">
 					<ModalDialogDemo>
 						<ModalDialog tsx-view-target trapFocus onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => (
 							<Flex direction="column" gap="m">
-								<Display level={2} {...dialog.$label}>Trap, container outside tab cycle</Display>
-								<Button variant="primary" onPress={() => dialog.context.close()}>Confirm</Button>
-							</Flex>
-						)} />
-					</ModalDialogDemo>
-					<ModalDialogDemo>
-						<ModalDialog tsx-view-target trapFocus focusable onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => (
-							<Flex direction="column" gap="m">
-								<Display level={2} {...dialog.$label}>Trap, container in tab cycle</Display>
-								<Button variant="primary" onPress={() => dialog.context.close()}>Confirm</Button>
+								<Display level={2} {...dialog.$label}>Opt-in focus trap</Display>
+								<Text>Tab through four controls; focus stays inside the dialog.</Text>
+								<TextInput placeholder="First field" aria-label="First field" />
+								<TextInput placeholder="Second field" aria-label="Second field" />
+								<Flex direction="row" gap="m">
+									<Button variant="primary" onPress={() => dialog.context.close()}>Confirm</Button>
+									<Button variant="secondary" onPress={() => dialog.context.close()}>Cancel</Button>
+								</Flex>
 							</Flex>
 						)} />
 					</ModalDialogDemo>
@@ -191,13 +173,14 @@ const data = {
 			},
 			{
 				title: 'Sticky',
-				description: 'A sticky dialog ignores Escape but still closes on Confirm or Cancel.',
+				description:
+					'The first Escape press is ignored. Native cancel semantics can let a later press close the dialog; Confirm and Cancel are the explicit dismissals.',
 				tsx: `<Flex padding="l" direction="column" gap="m">
 					<ModalDialogDemo>
 						<ModalDialog tsx-view-target sticky onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => (
 							<Flex direction="column" gap="m">
 								<Display level={2} {...dialog.$label}>Sticky dialog</Display>
-								<Text>Escape is ignored; use the buttons below.</Text>
+								<Text>The first Escape is ignored; a later press may close via native cancel. Confirm and Cancel close explicitly.</Text>
 								<Button variant="primary" onPress={() => dialog.context.close()}>Confirm</Button>
 								<Button variant="secondary" onPress={() => dialog.context.close()}>Cancel</Button>
 							</Flex>
@@ -251,21 +234,6 @@ const data = {
 								<Button variant="primary" onPress={() => dialog.context.close()}>Confirm</Button>
 							</Flex>
 						)} />
-					</ModalDialogDemo>
-				</Flex>`,
-			},
-			{
-				title: 'All sizes',
-				lockedProps: ['size'],
-				tsx: `<Flex padding="l" direction="column" gap="m">
-					<ModalDialogDemo>
-						<ModalDialog tsx-view-target size="s" focusable onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => <Display level={2} {...dialog.$label}>Small</Display>} />
-					</ModalDialogDemo>
-					<ModalDialogDemo>
-						<ModalDialog tsx-view-target size="m" focusable onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => <Display level={2} {...dialog.$label}>Medium</Display>} />
-					</ModalDialogDemo>
-					<ModalDialogDemo>
-						<ModalDialog tsx-view-target size="l" focusable onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => <Display level={2} {...dialog.$label}>Large</Display>} />
 					</ModalDialogDemo>
 				</Flex>`,
 			},
