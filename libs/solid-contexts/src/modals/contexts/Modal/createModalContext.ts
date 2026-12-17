@@ -50,8 +50,22 @@ export const createModalContext = (options: ModalContextOptions = {}): ModalCont
 		return closed;
 	};
 
+	// Native backdrop clicks target the <dialog> element, but so do clicks on its
+	// own empty surface. Only coordinates beyond the dialog's bounding rectangle
+	// identify a true backdrop click; a click anywhere inside (content or empty
+	// surface) leaves the dialog open.
 	const handleClick = (ev: MouseEvent) => {
-		if (options.clickOutsideDismisses !== false && ev.target === targetEl) {
+		const el = targetEl;
+		if (options.clickOutsideDismisses === false || !el || ev.target !== el) {
+			return;
+		}
+		const rect = el.getBoundingClientRect();
+		const insideRect =
+			ev.clientX >= rect.left &&
+			ev.clientX <= rect.right &&
+			ev.clientY >= rect.top &&
+			ev.clientY <= rect.bottom;
+		if (!insideRect) {
 			close();
 		}
 	};

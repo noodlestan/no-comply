@@ -23,6 +23,21 @@ const createDialogFixture = (initiallyOpen = false) => {
 	Object.defineProperties(element, {
 		showModal: { value: showModal, configurable: true },
 		close: { value: close, configurable: true },
+		// jsdom reports a zero-sized box by default; give the dialog deterministic
+		// geometry so backdrop coordinates fall outside the boundary.
+		getBoundingClientRect: {
+			value: () => ({
+				x: 100,
+				y: 100,
+				left: 100,
+				top: 100,
+				right: 500,
+				bottom: 400,
+				width: 400,
+				height: 300,
+			}),
+			configurable: true,
+		},
 	});
 	return { element, showModal, close };
 };

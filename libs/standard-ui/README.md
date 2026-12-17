@@ -32,8 +32,12 @@ resolves to the same modal context inside dialog children either way.
   is an independent opt-out with the same effect as `sticky`: either flag alone
   suppresses Escape, with no precedence between them. Setting both is equivalent
   to setting one.
-- **`clickOutsideDismisses`** — set to `false` to ignore clicks on the backdrop
-  area. Clicks on dialog content never dismiss, regardless of this flag.
+- **`clickOutsideDismisses`** — set to `false` to disable backdrop dismissal.
+  An "outside click" is a click whose coordinates fall outside the dialog's
+  bounding rectangle. Native backdrop clicks target the `<dialog>` element but
+  land outside that rectangle, so they dismiss by default. Clicks inside the
+  rectangle — on dialog content or on empty dialog surface — never dismiss,
+  regardless of this flag.
 
 Escape suppression calls `preventDefault()` on the native `cancel` event, so it
 prevents only the current platform close request. Per native `cancel` semantics,
