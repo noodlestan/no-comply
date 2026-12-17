@@ -144,7 +144,7 @@ Execution occurs from `$WORKSPACE/`; work is performed in the `$PROJECT` checkou
 
 | Iteration / Instructions                      | Status  |
 | --------------------------------------------- | ------- |
-| Iteration: Build Escape Dismisses Prop        | `READY` |
+| Iteration: Build Escape Dismisses Prop        | `DONE`  |
 | Iteration: Build Click Outside Dismisses Prop | `READY` |
 | Iteration: Fix Dismissal Semantics            | `READY` |
 
@@ -152,7 +152,7 @@ Execution occurs from `$WORKSPACE/`; work is performed in the `$PROJECT` checkou
 
 **Id:** `build-escape-dismisses`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Let consumers disable Escape dismissal without changing `sticky`.
 
@@ -176,9 +176,9 @@ Execution occurs from `$WORKSPACE/`; work is performed in the `$PROJECT` checkou
 
 #### Commits:
 
-| ID                       | Repository / Checkout / Branch                               | Policy   | Hash  | Status     |
-| ------------------------ | ------------------------------------------------------------ | -------- | ----- | ---------- |
-| `build-escape-dismisses` | No Comply / `$PROJECT` / `temp/modal-dialog-dismissal-props` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                       | Repository / Checkout / Branch                               | Policy   | Hash    | Status     |
+| ------------------------ | ------------------------------------------------------------ | -------- | ------- | ---------- |
+| `build-escape-dismisses` | No Comply / `$PROJECT` / `temp/modal-dialog-dismissal-props` | `NOPUSH` | d099477 | `AUTHORED` |
 
 ##### Commit: build-escape-dismisses
 
