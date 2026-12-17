@@ -335,6 +335,7 @@ Run `npm run ci` from each scoped package; rebuild `$DEMO` and verify the playgr
 ### Follow Ups
 
 - Visual and demo fixes are tracked in `modal-dialog-appearance-and-demo`.
+- **`onDiscard` has no producer** — its removal from `MODAL_DIALOG_PROPS` and demo call sites is tracked in `modal-dialog-appearance-and-demo` iteration `fix-demo-harness`.
 
 ### Feedback
 
