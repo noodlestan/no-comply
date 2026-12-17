@@ -28,7 +28,7 @@ export const createModalContext = (options: ModalContextOptions = {}): ModalCont
 	};
 
 	const handleCancel = (ev: Event) => {
-		if (sticky()) {
+		if (options.escapeDismisses === false || sticky()) {
 			ev.preventDefault();
 		}
 		options.onCancel?.();

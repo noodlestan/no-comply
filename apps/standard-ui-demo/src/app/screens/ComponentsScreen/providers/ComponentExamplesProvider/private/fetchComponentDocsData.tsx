@@ -181,6 +181,23 @@ const data = {
 				</Flex>`,
 			},
 			{
+				title: 'Escape dismissal opt-out',
+				description:
+					'escapeDismisses={false} keeps the dialog open on Escape, while Confirm and Cancel still close it.',
+				tsx: `<Flex padding="l" direction="column" gap="m">
+					<ModalDialogDemo>
+						<ModalDialog tsx-view-target escapeDismisses={false} onClose={() => document.dispatchEvent(new Event('modal-dialog-demo:close'))} children={({ dialog }) => (
+							<Flex direction="column" gap="m">
+								<Display level={2} {...dialog.$label}>Escape opt-out dialog</Display>
+								<Text>Escape is ignored; use the buttons below.</Text>
+								<Button variant="primary" onPress={() => dialog.context.close()}>Confirm</Button>
+								<Button variant="secondary" onPress={() => dialog.context.close()}>Cancel</Button>
+							</Flex>
+						)} />
+					</ModalDialogDemo>
+				</Flex>`,
+			},
+			{
 				title: 'onOpenChange',
 				description:
 					'onOpenChange reports native open-state transitions from showModal() and close().',

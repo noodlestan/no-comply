@@ -155,6 +155,55 @@ describe('createModalContext native lifecycle', () => {
 		expect(onClose).toHaveBeenCalledTimes(1);
 	});
 
+	it('allows Escape by default because escapeDismisses defaults to true', async () => {
+		const onCancel = vi.fn();
+		const { dialog } = await mount({ onCancel });
+
+		const event = dispatchCancel(dialog);
+
+		expect(event.defaultPrevented).toBe(false);
+		expect(onCancel).toHaveBeenCalledTimes(1);
+		expect(dialog.open).toBe(true);
+	});
+
+	it('suppresses Escape with escapeDismisses false while explicit close still works', async () => {
+		const onCancel = vi.fn();
+		const onClose = vi.fn();
+		const { context, dialog } = await mount({ escapeDismisses: false, onCancel, onClose });
+
+		const event = dispatchCancel(dialog);
+
+		expect(event.defaultPrevented).toBe(true);
+		expect(onCancel).toHaveBeenCalledTimes(1);
+		expect(dialog.open).toBe(true);
+		expect(onClose).not.toHaveBeenCalled();
+
+		await context.close();
+		expect(dialog.open).toBe(false);
+		expect(onClose).toHaveBeenCalledTimes(1);
+	});
+
+	it('keeps sticky Escape suppression when escapeDismisses is true', async () => {
+		const onCancel = vi.fn();
+		const { dialog } = await mount({ sticky: true, escapeDismisses: true, onCancel });
+
+		const event = dispatchCancel(dialog);
+
+		expect(event.defaultPrevented).toBe(true);
+		expect(onCancel).toHaveBeenCalledTimes(1);
+		expect(dialog.open).toBe(true);
+	});
+
+	it('prevents Escape when sticky is off but escapeDismisses is false', async () => {
+		const onCancel = vi.fn();
+		const { dialog } = await mount({ sticky: false, escapeDismisses: false, onCancel });
+
+		const event = dispatchCancel(dialog);
+
+		expect(event.defaultPrevented).toBe(true);
+		expect(onCancel).toHaveBeenCalledTimes(1);
+	});
+
 	it('does not emit duplicate onOpenChange when the open state is unchanged', async () => {
 		const onOpenChange = vi.fn();
 		const { context } = await mount({ onOpenChange });
