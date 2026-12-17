@@ -2,7 +2,7 @@
 
 **ID:** `click-outside-boundary`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -131,7 +131,7 @@ Execution occurs from `$WORKSPACE/`; work is performed in the `$PROJECT` checkou
 
 **Id:** `diagnose-click-boundary`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Confirm which element receives clicks on the empty dialog surface versus the backdrop.
 
@@ -155,7 +155,7 @@ Execution occurs from `$WORKSPACE/`; work is performed in the `$PROJECT` checkou
 
 **Id:** `fix-outside-click-detection`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Make only clicks outside the dialog's bounding rectangle dismiss it.
 
@@ -178,9 +178,9 @@ Execution occurs from `$WORKSPACE/`; work is performed in the `$PROJECT` checkou
 
 #### Commits:
 
-| ID                            | Repository / Checkout / Branch                         | Policy   | Hash  | Status     |
-| ----------------------------- | ------------------------------------------------------ | -------- | ----- | ---------- |
-| `fix-outside-click-detection` | No Comply / `$PROJECT` / `temp/click-outside-boundary` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                            | Repository / Checkout / Branch                         | Policy   | Hash    | Status      |
+| ----------------------------- | ------------------------------------------------------ | -------- | ------- | ----------- |
+| `fix-outside-click-detection` | No Comply / `$PROJECT` / `temp/click-outside-boundary` | `NOPUSH` | db8d437 | `COMMITTED` |
 
 ##### Commit: fix-outside-click-detection
 
@@ -194,7 +194,7 @@ fix(modal-dialog): Distinguish backdrop clicks from dialog surface clicks.
 
 **Id:** `add-boundary-regression-tests`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Cover the gap left by the current content-child-only test.
 
@@ -216,9 +216,9 @@ fix(modal-dialog): Distinguish backdrop clicks from dialog surface clicks.
 
 #### Commits:
 
-| ID                              | Repository / Checkout / Branch                         | Policy   | Hash  | Status     |
-| ------------------------------- | ------------------------------------------------------ | -------- | ----- | ---------- |
-| `add-boundary-regression-tests` | No Comply / `$PROJECT` / `temp/click-outside-boundary` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                              | Repository / Checkout / Branch                         | Policy   | Hash    | Status      |
+| ------------------------------- | ------------------------------------------------------ | -------- | ------- | ----------- |
+| `add-boundary-regression-tests` | No Comply / `$PROJECT` / `temp/click-outside-boundary` | `NOPUSH` | f2c6280 | `COMMITTED` |
 
 ##### Commit: add-boundary-regression-tests
 
@@ -232,7 +232,7 @@ fix(modal-dialog): Cover empty-surface click boundary.
 
 **Id:** `verify-click-boundary`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Prove the fix visually with short dialog content.
 
@@ -254,9 +254,9 @@ fix(modal-dialog): Cover empty-surface click boundary.
 
 #### Commits:
 
-| ID                      | Repository / Checkout / Branch                         | Policy   | Hash  | Status     |
-| ----------------------- | ------------------------------------------------------ | -------- | ----- | ---------- |
-| `verify-click-boundary` | No Comply / `$PROJECT` / `temp/click-outside-boundary` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                      | Repository / Checkout / Branch                         | Policy   | Hash    | Status      |
+| ----------------------- | ------------------------------------------------------ | -------- | ------- | ----------- |
+| `verify-click-boundary` | No Comply / `$PROJECT` / `temp/click-outside-boundary` | `NOPUSH` | 6495966 | `COMMITTED` |
 
 ##### Commit: verify-click-boundary
 
