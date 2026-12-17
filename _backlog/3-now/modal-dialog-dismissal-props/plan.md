@@ -336,6 +336,8 @@ Run `npm run ci` from each scoped package; rebuild `$DEMO` and verify the playgr
 
 - Visual and demo fixes are tracked in `modal-dialog-appearance-and-demo`.
 - **`onDiscard` has no producer** — its removal from `MODAL_DIALOG_PROPS` and demo call sites is tracked in `modal-dialog-appearance-and-demo` iteration `fix-demo-harness`.
+- **`escapeDismisses={false}` only suppresses one Escape** — corrective plan `escape-dismisses-keyboard-guard`.
+- **Empty dialog surface counts as outside click** — corrective plan `click-outside-boundary`.
 
 ### Feedback
 

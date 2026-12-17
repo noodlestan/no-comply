@@ -2,7 +2,7 @@
 
 **ID:** `modal-dialog-appearance-and-demo`
 
-**Status:** `PLANNING`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -397,6 +397,7 @@ Run `npm run ci` from each scoped package; rebuild `$DEMO` and verify the playgr
 
 ### Follow Ups
 
+- **`QuitAppDialog` maps native `onClose` to `onCancel` unconditionally** — Confirm also reports cancel; deferred from review, no re-delegation authorized.
 - Dismissal props are tracked in `modal-dialog-dismissal-props`.
 
 ### Feedback

@@ -2,7 +2,7 @@
 
 **ID:** `dialog-native-api`
 
-**Status:** `PLANNING`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/milestones/templates/milestone.tart`
 
@@ -169,7 +169,7 @@ Execution occurs from `$WORKSPACE/`; work is performed in the `$PROJECT` checkou
 
 **Description:** Add `escapeDismisses` and `clickOutsideDismisses`, both defaulting to `true`, while keeping `sticky` unchanged.
 
-**Status:** `PLANNING`
+**Status:** `DONE`
 
 **Dependencies:**
 
@@ -181,7 +181,7 @@ Execution occurs from `$WORKSPACE/`; work is performed in the `$PROJECT` checkou
 
 **Description:** Center the dialog, style its backdrop, wire an accessible name, correct size CSS, remove the obsolete `Close (immediate)` control, and migrate `QuitAppDialog`.
 
-**Status:** `PLANNING`
+**Status:** `DONE`
 
 **Dependencies:**
 
@@ -270,6 +270,8 @@ Run `npm run ci` from each scoped package; rebuild `$DEMO` and verify the playgr
 ### Follow Ups
 
 - Regression tests in packages that currently report no test files.
+- **Escape opt-out only suppresses one platform request** — corrective plan `escape-dismisses-keyboard-guard`.
+- **Empty dialog surface treated as outside click** — corrective plan `click-outside-boundary`.
 
 ### Feedback
 
