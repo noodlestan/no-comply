@@ -133,7 +133,7 @@ Execution occurs from `$WORKSPACE/`; work is performed in the `$PROJECT` checkou
 | Iteration: Build Dialog Backdrop         | `DONE`  |
 | Iteration: Fix Aria Region Label         | `READY` |
 | Iteration: Fix Dialog Sizes and Dead CSS | `DONE`  |
-| Iteration: Fix Demo Harness              | `READY` |
+| Iteration: Fix Demo Harness              | `DONE`  |
 
 ### Iteration: Build Dialog Centering
 
@@ -289,7 +289,7 @@ fix(modal-dialog): Correct size heights and remove dead transition CSS.
 
 **Id:** `fix-demo-harness`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Retire the obsolete `Close (immediate)` control and align demo evidence.
 
@@ -314,9 +314,9 @@ fix(modal-dialog): Correct size heights and remove dead transition CSS.
 
 #### Commits:
 
-| ID                 | Repository / Checkout / Branch                          | Policy   | Hash  | Status     |
-| ------------------ | ------------------------------------------------------- | -------- | ----- | ---------- |
-| `fix-demo-harness` | No Comply / `$PROJECT` / `temp/modal-dialog-appearance` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                 | Repository / Checkout / Branch                          | Policy   | Hash    | Status      |
+| ------------------ | ------------------------------------------------------- | -------- | ------- | ----------- |
+| `fix-demo-harness` | No Comply / `$PROJECT` / `temp/modal-dialog-appearance` | `NOPUSH` | 14a5106 | `COMMITTED` |
 
 ##### Commit: fix-demo-harness
 
