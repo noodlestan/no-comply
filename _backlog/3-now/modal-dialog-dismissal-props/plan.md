@@ -142,11 +142,11 @@ Execution occurs from `$WORKSPACE/`; work is performed in the `$PROJECT` checkou
 
 ## Items:
 
-| Iteration / Instructions                      | Status  |
-| --------------------------------------------- | ------- |
-| Iteration: Build Escape Dismisses Prop        | `DONE`  |
-| Iteration: Build Click Outside Dismisses Prop | `DONE`  |
-| Iteration: Fix Dismissal Semantics            | `READY` |
+| Iteration / Instructions                      | Status |
+| --------------------------------------------- | ------ |
+| Iteration: Build Escape Dismisses Prop        | `DONE` |
+| Iteration: Build Click Outside Dismisses Prop | `DONE` |
+| Iteration: Fix Dismissal Semantics            | `DONE` |
 
 ### Iteration: Build Escape Dismisses Prop
 
@@ -232,7 +232,7 @@ build(modal-dialog): Add clickOutsideDismisses prop.
 
 **Id:** `fix-dismissal-semantics`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Resolve interactions between `sticky`, the two new flags, and dismissal callbacks.
 
@@ -255,9 +255,9 @@ build(modal-dialog): Add clickOutsideDismisses prop.
 
 #### Commits:
 
-| ID                        | Repository / Checkout / Branch                               | Policy   | Hash  | Status     |
-| ------------------------- | ------------------------------------------------------------ | -------- | ----- | ---------- |
-| `fix-dismissal-semantics` | No Comply / `$PROJECT` / `temp/modal-dialog-dismissal-props` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                        | Repository / Checkout / Branch                               | Policy   | Hash    | Status     |
+| ------------------------- | ------------------------------------------------------------ | -------- | ------- | ---------- |
+| `fix-dismissal-semantics` | No Comply / `$PROJECT` / `temp/modal-dialog-dismissal-props` | `NOPUSH` | 2a65bb5 | `AUTHORED` |
 
 ##### Commit: fix-dismissal-semantics
 
