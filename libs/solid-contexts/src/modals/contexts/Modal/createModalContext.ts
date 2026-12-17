@@ -43,6 +43,12 @@ export const createModalContext = (options: ModalContextOptions = {}): ModalCont
 		return closed;
 	};
 
+	const handleClick = (ev: MouseEvent) => {
+		if (options.clickOutsideDismisses !== false && ev.target === targetEl) {
+			close();
+		}
+	};
+
 	const open = () => {
 		if (!targetEl || !targetEl.isConnected || targetEl.open) {
 			return;
@@ -64,6 +70,7 @@ export const createModalContext = (options: ModalContextOptions = {}): ModalCont
 		}
 		el.addEventListener('close', handleClose);
 		el.addEventListener('cancel', handleCancel);
+		el.addEventListener('click', handleClick);
 		if (!el.open) {
 			el.showModal();
 		}
@@ -73,6 +80,7 @@ export const createModalContext = (options: ModalContextOptions = {}): ModalCont
 	onCleanup(() => {
 		targetEl?.removeEventListener('close', handleClose);
 		targetEl?.removeEventListener('cancel', handleCancel);
+		targetEl?.removeEventListener('click', handleClick);
 	});
 
 	const context: ModalContext = {

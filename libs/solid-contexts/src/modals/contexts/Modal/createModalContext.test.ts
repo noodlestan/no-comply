@@ -64,6 +64,10 @@ const dispatchCancel = (dialog: HTMLDialogElement) => {
 	return event;
 };
 
+const dispatchClick = (target: HTMLElement) => {
+	target.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+};
+
 describe('createModalContext native lifecycle', () => {
 	beforeEach(() => {
 		document.body.innerHTML = '';
@@ -204,6 +208,45 @@ describe('createModalContext native lifecycle', () => {
 		expect(onCancel).toHaveBeenCalledTimes(1);
 	});
 
+	it('closes on a backdrop click by default because clickOutsideDismisses defaults to true', async () => {
+		const onClose = vi.fn();
+		const { dialog, close } = await mount({ onClose });
+
+		dispatchClick(dialog);
+
+		expect(close).toHaveBeenCalledTimes(1);
+		expect(dialog.open).toBe(false);
+		expect(onClose).toHaveBeenCalledTimes(1);
+	});
+
+	it('keeps the dialog open on a backdrop click with clickOutsideDismisses false while explicit close works', async () => {
+		const onClose = vi.fn();
+		const { context, dialog, close } = await mount({ clickOutsideDismisses: false, onClose });
+
+		dispatchClick(dialog);
+
+		expect(close).not.toHaveBeenCalled();
+		expect(dialog.open).toBe(true);
+		expect(onClose).not.toHaveBeenCalled();
+
+		await context.close();
+		expect(dialog.open).toBe(false);
+		expect(onClose).toHaveBeenCalledTimes(1);
+	});
+
+	it('does not dismiss on clicks inside dialog content', async () => {
+		const onClose = vi.fn();
+		const { dialog, close } = await mount({ onClose });
+		const content = document.createElement('div');
+		dialog.appendChild(content);
+
+		dispatchClick(content);
+
+		expect(close).not.toHaveBeenCalled();
+		expect(dialog.open).toBe(true);
+		expect(onClose).not.toHaveBeenCalled();
+	});
+
 	it('does not emit duplicate onOpenChange when the open state is unchanged', async () => {
 		const onOpenChange = vi.fn();
 		const { context } = await mount({ onOpenChange });
@@ -225,6 +268,7 @@ describe('createModalContext native lifecycle', () => {
 		// Native events dispatched after cleanup no longer reach the context.
 		dialog.dispatchEvent(new Event('close'));
 		dispatchCancel(dialog);
+		dispatchClick(dialog);
 
 		expect(onClose).not.toHaveBeenCalled();
 		expect(onCancel).not.toHaveBeenCalled();
