@@ -2,7 +2,7 @@
 
 **ID:** `evolve-signup-screen-state`
 
-**Status:** `READY`
+**Status:** `WORKING`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -154,7 +154,7 @@ This section lists the downstream work items produced by the plan. There are no 
 
 | Iteration / Instructions                                                                         | Status  |
 | ------------------------------------------------------------------------------------------------ | ------- |
-| Iteration: Validate Signup Form `./instructions/validate-signup-form.md`                         | `READY` |
+| Iteration: Validate Signup Form `./instructions/validate-signup-form.md`                         | `DONE`  |
 | Iteration: Add Signed-In and Quit Flow `./instructions/add-signup-success-quit-flow.md`          | `READY` |
 | Iteration: Replace Referral Input with Select `./instructions/replace-signup-referral-select.md` | `READY` |
 
@@ -162,7 +162,7 @@ This section lists the downstream work items produced by the plan. There are no 
 
 **Id:** `validate-signup-form`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Make signup controls purposeful, prevent native submission, and show field feedback from actual validation state.
 
@@ -187,9 +187,9 @@ This section lists the downstream work items produced by the plan. There are no 
 
 #### Commits:
 
-| ID                     | Repository / Checkout / Branch                | Policy   | Hash  | Status     |
-| ---------------------- | --------------------------------------------- | -------- | ----- | ---------- |
-| `validate-signup-form` | No Comply / `$PROJECT` / `temp/signup-screen` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                     | Repository / Checkout / Branch                | Policy   | Hash      | Status      |
+| ---------------------- | --------------------------------------------- | -------- | --------- | ----------- |
+| `validate-signup-form` | No Comply / `$PROJECT` / `temp/signup-screen` | `NOPUSH` | `690473c` | `COMMITTED` |
 
 ##### Commit: validate-signup-form
 
@@ -372,7 +372,8 @@ npm run ci # lint, build and test
 
 ### Follow Ups
 
-- None.
+- Signup field feedback uses fixed per-field copy; derive messages from the field's `validationMessage` before adding constraints beyond `required`.
+- `CloseButtonAPI['_iconButton']` does not declare `type` even though the implementation now sets `type: 'button'`; align the public API type.
 
 ### Feedback
 
