@@ -1,7 +1,7 @@
 # CHANGELOG
 
-## Unreleased
+## 0.0.12
 
-### Added
+### Tooling
 
-- Placeholder `CHANGELOG.md`. Remove this entry when next version CHANGELOG is generated.
+- Bump dependencies on the released Solid Contexts, Solid Composables, and Standard UI versions.

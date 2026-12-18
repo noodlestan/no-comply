@@ -1,6 +1,6 @@
 {
   "name": "@no-comply/solid-dev-tools",
-  "version": "0.0.11",
+  "version": "0.0.12",
   "description": "Instrumentation and debug tools for [No Comply] applications and libraries",
   "keywords": [
     "library",
@@ -46,11 +46,11 @@
     "ci": "npm run lint && npm run build && npm run test:ci"
   },
   "dependencies": {
-    "@no-comply/solid-contexts": "*",
+    "@no-comply/solid-contexts": "^0.0.12",
     "@no-comply/solid-accessibility": "*",
     "@no-comply/solid-primitives": "*",
-    "@no-comply/solid-composables": "*",
-    "@no-comply/standard-ui": "*"
+    "@no-comply/solid-composables": "^0.0.12",
+    "@no-comply/standard-ui": "^0.0.12"
   },
   "peerDependencies": {
     "lucide-solid": "^1.61.0",
