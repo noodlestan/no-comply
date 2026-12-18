@@ -152,11 +152,11 @@ Work is executed from `$WORKSPACE` in the No Comply checkout at `$PROJECT`. All 
 
 This section lists the downstream work items produced by the plan. There are no external work-item dependencies.
 
-| Iteration / Instructions                                                                         | Status  |
-| ------------------------------------------------------------------------------------------------ | ------- |
-| Iteration: Validate Signup Form `./instructions/validate-signup-form.md`                         | `DONE`  |
-| Iteration: Add Signed-In and Quit Flow `./instructions/add-signup-success-quit-flow.md`          | `DONE`  |
-| Iteration: Replace Referral Input with Select `./instructions/replace-signup-referral-select.md` | `READY` |
+| Iteration / Instructions                                                                         | Status |
+| ------------------------------------------------------------------------------------------------ | ------ |
+| Iteration: Validate Signup Form `./instructions/validate-signup-form.md`                         | `DONE` |
+| Iteration: Add Signed-In and Quit Flow `./instructions/add-signup-success-quit-flow.md`          | `DONE` |
+| Iteration: Replace Referral Input with Select `./instructions/replace-signup-referral-select.md` | `DONE` |
 
 ### Iteration: Validate Signup Form
 
@@ -251,7 +251,7 @@ build(page-signup): Render signed-in state with confirmed quit.
 
 **Id:** `replace-signup-referral-select`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Make referral selection consistent with standard-ui and usable by keyboard and pointer.
 
@@ -275,9 +275,9 @@ build(page-signup): Render signed-in state with confirmed quit.
 
 #### Commits:
 
-| ID                               | Repository / Checkout / Branch                | Policy   | Hash  | Status     |
-| -------------------------------- | --------------------------------------------- | -------- | ----- | ---------- |
-| `replace-signup-referral-select` | No Comply / `$PROJECT` / `temp/signup-screen` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                               | Repository / Checkout / Branch                | Policy   | Hash      | Status      |
+| -------------------------------- | --------------------------------------------- | -------- | --------- | ----------- |
+| `replace-signup-referral-select` | No Comply / `$PROJECT` / `temp/signup-screen` | `NOPUSH` | `676bc9c` | `COMMITTED` |
 
 ##### Commit: replace-signup-referral-select
 
@@ -376,6 +376,10 @@ npm run ci # lint, build and test
 - `CloseButtonAPI['_iconButton']` does not declare `type` even though the implementation now sets `type: 'button'`; align the public API type.
 - `mockSubmit` calls `reject()` unconditionally after a possible `resolve()`, so roughly half of signup submits show an error; make the demo submit deterministic before relying on the signed-in browser-preview gate.
 - The `tsx-view-target` wording in the signed-in/quit instructions is ambiguous: the marker belongs to the Components-screen playground and the cited `QuitAppDialog` pattern does not use it.
+- The referral `Field`/`Select` omits the `size="medium"` used by sibling signup fields; `Select` defaults to `size: 's'` and renders smaller.
+- The referral Select forwards only `field.$input.id`; the `{...field.$input}` convention (`ref`, `onInput`, `required`) is not wired and `Select` ignores those props. Revisit if referral becomes required.
+- The pre-existing `stopImmediatePropagation()` handlers on `Select` keydown/keyup remain; justify or remove them in the shared component.
+- The referral placeholder is a child `<option value="">` instead of the Select's own `placeholder` prop, duplicating the component API.
 
 ### Feedback
 
