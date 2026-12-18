@@ -1,5 +1,5 @@
-import { Button, Callout, CloseButton, Flex, Form, ListInputBox } from '@no-comply/standard-ui';
-import { type Component, Show, createSignal } from 'solid-js';
+import { Button, Callout, CloseButton, Field, Flex, Form, Select } from '@no-comply/standard-ui';
+import { type Component, For, Show, createSignal } from 'solid-js';
 
 import { ConfirmPasswordField, CreatePasswordField, CreateUsernameField } from '../../fields';
 
@@ -59,50 +59,50 @@ export const SignupForm: Component<Props> = props => {
 		}));
 
 	return (
-		<>
-			<ListInputBox
-				items={() => REFERRAL_SOURCES}
-				value={() => signupData().referralSource}
-				onValueChange={handleReferralSourceChange}
-				selectedItem={({ key }) => <span>{key}</span>}
-			>
-				{({ key }) => <span>{key}</span>}
-			</ListInputBox>
-			{signupData().referralSource}
-			<Flex direction="column" gap="l">
-				<CloseButton label="Cancel" onPress={handleCancel} />
-				<Form pending={isSubmitting()} noValidate onSubmit={handleSubmit}>
-					{({ form }) => (
-						<Flex direction="column" gap="l">
-							<Flex direction="column" gap="m">
-								<CreateUsernameField
-									value={signupData().email}
-									onValueChange={handleUsernameChange}
-								/>
+		<Flex direction="column" gap="l">
+			<CloseButton label="Cancel" onPress={handleCancel} />
+			<Form pending={isSubmitting()} noValidate onSubmit={handleSubmit}>
+				{({ form }) => (
+					<Flex direction="column" gap="l">
+						<Flex direction="column" gap="m">
+							<CreateUsernameField
+								value={signupData().email}
+								onValueChange={handleUsernameChange}
+							/>
 
-								<CreatePasswordField
-									value={signupData().password}
-									onValueChange={handlePasswordChange}
-								/>
-								<ConfirmPasswordField
-									value={confirmPassword()}
-									onValueChange={setConfirmPassword}
-								/>
-							</Flex>
-							<Flex direction="column" gap="m">
-								<Button {...form.$submitButton}>Submit</Button>
-								<Show when={submitError()}>
-									<Callout
-										title={submitError()?.message as string}
-										variant="warning"
-										summary="Lorem ipsum"
-									/>
-								</Show>
-							</Flex>
+							<CreatePasswordField
+								value={signupData().password}
+								onValueChange={handlePasswordChange}
+							/>
+							<ConfirmPasswordField value={confirmPassword()} onValueChange={setConfirmPassword} />
+							<Field label="Referral source">
+								{({ field }) => (
+									<Select
+										id={field.$input.id}
+										value={signupData().referralSource ?? ''}
+										onValueChange={handleReferralSourceChange}
+									>
+										<option value="">Select an option</option>
+										<For each={REFERRAL_SOURCES}>
+											{source => <option value={source}>{source}</option>}
+										</For>
+									</Select>
+								)}
+							</Field>
 						</Flex>
-					)}
-				</Form>
-			</Flex>
-		</>
+						<Flex direction="column" gap="m">
+							<Button {...form.$submitButton}>Submit</Button>
+							<Show when={submitError()}>
+								<Callout
+									title={submitError()?.message as string}
+									variant="warning"
+									summary="Lorem ipsum"
+								/>
+							</Show>
+						</Flex>
+					</Flex>
+				)}
+			</Form>
+		</Flex>
 	);
 };
