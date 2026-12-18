@@ -2,7 +2,7 @@
 
 **ID:** `evolve-signup-screen-state`
 
-**Status:** `WORKING`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -294,7 +294,7 @@ build(signup-form): Replace referral input with standard Select.
 
 ### Next
 
-Delegate the three `READY` iterations in order and integrate each worker report before advancing to the next iteration.
+None — all iterations delivered and integrated.
 
 ---
 
