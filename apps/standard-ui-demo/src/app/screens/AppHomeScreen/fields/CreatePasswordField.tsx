@@ -12,7 +12,9 @@ export const CreatePasswordField: Component<Props> = props => {
 						Must have a minimum of 8 characters and include at least a number and a symbol.
 					</div>
 					<Show when={field.hasFeedback()}>
-						<div {...field.$feedback}>error message</div>
+						<div {...field.$feedback}>
+							{field.context.isInvalid() ? 'Password is required.' : ''}
+						</div>
 					</Show>
 					<TextInput
 						type="password"

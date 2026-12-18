@@ -6,4 +6,5 @@ import type { ContentSize } from '../../../size';
 export type FormProps = HeadlessFormProps & {
 	size?: ContentSize;
 	classList?: ClassList;
+	noValidate?: boolean;
 };

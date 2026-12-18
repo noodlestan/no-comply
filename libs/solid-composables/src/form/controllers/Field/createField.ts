@@ -10,6 +10,8 @@ import { createSignal } from 'solid-js';
 import { $FIELD } from './constants';
 import type { FieldAPI, FieldProps } from './types';
 
+type ValidityElement = HTMLElement & { checkValidity?: () => boolean };
+
 export const createField = (props: FieldProps): FieldAPI => {
 	const [locals, expose, compose] = createExposable($FIELD, props);
 
@@ -27,13 +29,24 @@ export const createField = (props: FieldProps): FieldAPI => {
 	const [context] = contextValue;
 	compose(context);
 
-	let inputEl: HTMLElement;
+	let inputEl: ValidityElement | undefined;
 	const form = useFormMaybe();
 
+	const syncValidity = () => {
+		if (inputEl?.checkValidity) {
+			setIsInvalid(!inputEl.checkValidity());
+		}
+	};
+
 	const setInputRef = (el: HTMLElement) => {
-		inputEl = el;
-		// WIP
-		console.info(setIsTouched, setIsInvalid, setIsModified, inputEl);
+		inputEl = el as ValidityElement;
+		syncValidity();
+	};
+
+	const handleInput = () => {
+		setIsTouched(true);
+		setIsModified(true);
+		syncValidity();
 	};
 
 	const hasFeedback = () => context.isInvalid() && (!form || form?.isFeedbackEnabled());
@@ -58,7 +71,8 @@ export const createField = (props: FieldProps): FieldAPI => {
 	const $input = {
 		id: context.id,
 		ref: setInputRef,
-		onInput: () => setIsTouched(true),
+		onInput: handleInput,
+		required: context.isRequired() ? true : undefined,
 	};
 
 	const $feedback = {};

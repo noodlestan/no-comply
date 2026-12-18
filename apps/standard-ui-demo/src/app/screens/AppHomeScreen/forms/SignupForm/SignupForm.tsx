@@ -1,4 +1,4 @@
-import { Button, Callout, Flex, Form, ListInputBox } from '@no-comply/standard-ui';
+import { Button, Callout, CloseButton, Flex, Form, ListInputBox } from '@no-comply/standard-ui';
 import { type Component, Show, createSignal } from 'solid-js';
 
 import { ConfirmPasswordField, CreatePasswordField, CreateUsernameField } from '../../fields';
@@ -69,35 +69,40 @@ export const SignupForm: Component<Props> = props => {
 				{({ key }) => <span>{key}</span>}
 			</ListInputBox>
 			{signupData().referralSource}
-			<Form pending={isSubmitting()} onSubmit={handleSubmit}>
-				{({ form }) => (
-					<Flex direction="column" gap="l">
-						<Button onPress={handleCancel}>close</Button>
-						<Flex direction="column" gap="m">
-							<CreateUsernameField
-								value={signupData().email}
-								onValueChange={handleUsernameChange}
-							/>
-
-							<CreatePasswordField
-								value={signupData().password}
-								onValueChange={handlePasswordChange}
-							/>
-							<ConfirmPasswordField value={confirmPassword()} onValueChange={setConfirmPassword} />
-						</Flex>
-						<Flex direction="column" gap="m">
-							<Button {...form.$submitButton}>Submit</Button>
-							<Show when={submitError()}>
-								<Callout
-									title={submitError()?.message as string}
-									variant="warning"
-									summary="Lorem ipsum"
+			<Flex direction="column" gap="l">
+				<CloseButton label="Cancel" onPress={handleCancel} />
+				<Form pending={isSubmitting()} noValidate onSubmit={handleSubmit}>
+					{({ form }) => (
+						<Flex direction="column" gap="l">
+							<Flex direction="column" gap="m">
+								<CreateUsernameField
+									value={signupData().email}
+									onValueChange={handleUsernameChange}
 								/>
-							</Show>
+
+								<CreatePasswordField
+									value={signupData().password}
+									onValueChange={handlePasswordChange}
+								/>
+								<ConfirmPasswordField
+									value={confirmPassword()}
+									onValueChange={setConfirmPassword}
+								/>
+							</Flex>
+							<Flex direction="column" gap="m">
+								<Button {...form.$submitButton}>Submit</Button>
+								<Show when={submitError()}>
+									<Callout
+										title={submitError()?.message as string}
+										variant="warning"
+										summary="Lorem ipsum"
+									/>
+								</Show>
+							</Flex>
 						</Flex>
-					</Flex>
-				)}
-			</Form>
+					)}
+				</Form>
+			</Flex>
 		</>
 	);
 };

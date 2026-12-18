@@ -26,6 +26,8 @@ export type FieldAPI = {
 	$input: {
 		id: string;
 		ref: (el: HTMLElement) => void;
+		onInput: () => void;
+		required?: boolean;
 	};
 	$feedback: object;
 	context: FieldContext;

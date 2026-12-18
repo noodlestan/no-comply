@@ -16,7 +16,11 @@ export const createForm = (props: FormProps = {}): FormAPI => {
 	const { $root: $formRoot, $label, $description } = createAriaForm(locals);
 
 	const $static = {
-		onSubmit: () => locals.onSubmit?.(state.api),
+		onSubmit: (e?: Event) => {
+			e?.preventDefault?.();
+			context.submit();
+			locals.onSubmit?.(state.api);
+		},
 	};
 	const $root = computedProps($static, {
 		'data-disabled': () => dataBoolean(context.isDisabled()),
