@@ -50,6 +50,10 @@ export const createTextInputValue = (props: TextInputValueProps): TextInputValue
 	const $root = computedProps(handlers, {
 		value,
 		type: () => locals.type ?? 'text',
+		placeholder: () => locals.placeholder,
+		maxLength: () => locals.maxLength,
+		minLength: () => locals.minLength,
+		pattern: () => locals.pattern,
 	});
 
 	return exposeAPI(expose, '$root', {

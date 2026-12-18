@@ -1,30 +1,27 @@
-import { Button } from '@no-comply/standard-ui';
-import { type ParentComponent, createSignal } from 'solid-js';
+import { type ParentComponent, Show, createSignal } from 'solid-js';
 
-import { QuitAppModalDialog } from '../../dialogs';
 import { SidebarNav } from '../../navigation';
 import { ScreenTemplateWithSidebar } from '../../templates';
 
 import { APP_SIDEBAR_ITEMS } from './constants';
-import { SignupPage } from './pages';
+import { HomeScreen, SignupScreen } from './pages';
 
 export const AppHomeScreen: ParentComponent = () => {
-	const [showQuitAppModalDialog, setShowQuitAppModalDialog] = createSignal(false);
+	const [isSignedIn, setIsSignedIn] = createSignal(false);
 
-	const handleQuitAppConfirm = () => {
-		console.info('quit');
-		setShowQuitAppModalDialog(false);
+	const handleSignupComplete = () => {
+		setIsSignedIn(true);
+	};
+
+	const handleQuit = () => {
+		setIsSignedIn(false);
 	};
 
 	return (
 		<ScreenTemplateWithSidebar id="app" sidebar={<SidebarNav items={APP_SIDEBAR_ITEMS} />}>
-			<SignupPage />
-			<Button onPress={() => setShowQuitAppModalDialog(true)}>QUIT</Button>
-			<QuitAppModalDialog
-				show={showQuitAppModalDialog()}
-				onCancel={() => setShowQuitAppModalDialog(false)}
-				onConfirm={handleQuitAppConfirm}
-			/>
+			<Show when={isSignedIn()} fallback={<SignupScreen onComplete={handleSignupComplete} />}>
+				<HomeScreen onQuit={handleQuit} />
+			</Show>
 		</ScreenTemplateWithSidebar>
 	);
 };

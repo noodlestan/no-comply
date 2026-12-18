@@ -1,4 +1,4 @@
-import { Button, Callout, CloseButton, Field, Flex, Form, Select } from '@no-comply/standard-ui';
+import { Button, Callout, Field, Flex, Form, Select } from '@no-comply/standard-ui';
 import { type Component, For, Show, createSignal } from 'solid-js';
 
 import { ConfirmPasswordField, CreatePasswordField, CreateUsernameField } from '../../fields';
@@ -15,7 +15,6 @@ const REFERRAL_SOURCES = [
 ];
 
 type Props = {
-	onCancel: () => void;
 	onComplete: () => void;
 };
 
@@ -23,21 +22,34 @@ export const SignupForm: Component<Props> = props => {
 	const [isSubmitting, setIsSubmitting] = createSignal(false);
 	const [submitError, setSubmitError] = createSignal<Error>();
 	const [signupData, setSignupData] = createSignal<Partial<SignupData>>({});
-	const [confirmPassword, setConfirmPassword] = createSignal<string>();
+	const [confirmPassword, setConfirmPassword] = createSignal('');
 
-	const handleSubmit = async () => {
+	const handleSubmit = async (form: { context: { isInvalid: () => boolean } }) => {
+		if (form.context.isInvalid()) return;
+
+		const data = signupData();
+		const password = data.password ?? '';
+		const confirm = confirmPassword();
+		const isPasswordValid =
+			password.length >= 8 && /[0-9]/.test(password) && /[^A-Za-z0-9]/.test(password);
+		if (!data.username || data.username.length < 3) return;
+		if (!isPasswordValid) return;
+		if (!confirm || confirm !== password) return;
+
 		setIsSubmitting(true);
+		setSubmitError(undefined);
 		try {
-			await mockSubmit(signupData() as SignupData);
+			await mockSubmit({
+				username: data.username,
+				password,
+				referralSource: data.referralSource ?? '',
+			});
 			props.onComplete();
 		} catch (error) {
 			setSubmitError(error as Error);
+		} finally {
 			setIsSubmitting(false);
 		}
-	};
-
-	const handleCancel = () => {
-		props.onCancel();
 	};
 
 	const handleUsernameChange = (value: string) =>
@@ -60,13 +72,13 @@ export const SignupForm: Component<Props> = props => {
 
 	return (
 		<Flex direction="column" gap="l">
-			<CloseButton label="Cancel" onPress={handleCancel} />
+			<Callout variant="info" title="This form is bogus. Nothing leaves the browser." summary="" />
 			<Form pending={isSubmitting()} noValidate onSubmit={handleSubmit}>
 				{({ form }) => (
 					<Flex direction="column" gap="l">
 						<Flex direction="column" gap="m">
 							<CreateUsernameField
-								value={signupData().email}
+								value={signupData().username}
 								onValueChange={handleUsernameChange}
 							/>
 
@@ -74,7 +86,11 @@ export const SignupForm: Component<Props> = props => {
 								value={signupData().password}
 								onValueChange={handlePasswordChange}
 							/>
-							<ConfirmPasswordField value={confirmPassword()} onValueChange={setConfirmPassword} />
+							<ConfirmPasswordField
+								password={signupData().password}
+								value={confirmPassword()}
+								onValueChange={setConfirmPassword}
+							/>
 							<Field label="Referral source">
 								{({ field }) => (
 									<Select
@@ -91,12 +107,14 @@ export const SignupForm: Component<Props> = props => {
 							</Field>
 						</Flex>
 						<Flex direction="column" gap="m">
-							<Button {...form.$submitButton}>Submit</Button>
+							<Flex direction="row">
+								<Button {...form.$submitButton}>Submit</Button>
+							</Flex>
 							<Show when={submitError()}>
 								<Callout
-									title={submitError()?.message as string}
-									variant="warning"
-									summary="Lorem ipsum"
+									title="Could not submit the form. Please try again."
+									summary=""
+									variant="danger"
 								/>
 							</Show>
 						</Flex>

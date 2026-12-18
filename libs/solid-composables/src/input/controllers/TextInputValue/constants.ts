@@ -11,4 +11,6 @@ export const TEXT_INPUT_VALUE_PROPS = definePropKeys<TextInputValueProps>()([
 	'type',
 	'placeholder',
 	'maxLength',
+	'minLength',
+	'pattern',
 ]);

@@ -1,5 +1,5 @@
 export type SignupData = {
-	email: string;
+	username: string;
 	password: string;
 	referralSource: string;
 };
