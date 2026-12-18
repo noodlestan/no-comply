@@ -1,6 +1,6 @@
 {
   "name": "@no-comply/solid-composables",
-  "version": "0.0.11",
+  "version": "0.0.12",
   "description": "Composable components, controllers, and mixins for SolidJS applications and component libraries",
   "keywords": [
     "library",
@@ -48,7 +48,7 @@
   },
   "dependencies": {
     "@no-comply/solid-accessibility": "*",
-    "@no-comply/solid-contexts": "*",
+    "@no-comply/solid-contexts": "^0.0.12",
     "@no-comply/solid-primitives": "*",
     "@solid-primitives/resize-observer": "2.1.5",
     "@solid-primitives/set": "0.7.3"
