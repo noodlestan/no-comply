@@ -155,7 +155,7 @@ This section lists the downstream work items produced by the plan. There are no 
 | Iteration / Instructions                                                                         | Status  |
 | ------------------------------------------------------------------------------------------------ | ------- |
 | Iteration: Validate Signup Form `./instructions/validate-signup-form.md`                         | `DONE`  |
-| Iteration: Add Signed-In and Quit Flow `./instructions/add-signup-success-quit-flow.md`          | `READY` |
+| Iteration: Add Signed-In and Quit Flow `./instructions/add-signup-success-quit-flow.md`          | `DONE`  |
 | Iteration: Replace Referral Input with Select `./instructions/replace-signup-referral-select.md` | `READY` |
 
 ### Iteration: Validate Signup Form
@@ -206,7 +206,7 @@ fix(signup-form): Wire validation and prevent native submission.
 
 **Id:** `add-signup-success-quit-flow`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Demonstrate a successful signup state and an explicit, confirmed way to quit without introducing authentication or persistence.
 
@@ -232,9 +232,9 @@ fix(signup-form): Wire validation and prevent native submission.
 
 #### Commits:
 
-| ID                        | Repository / Checkout / Branch                | Policy   | Hash  | Status     |
-| ------------------------- | --------------------------------------------- | -------- | ----- | ---------- |
-| `add-signup-success-quit` | No Comply / `$PROJECT` / `temp/signup-screen` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                        | Repository / Checkout / Branch                | Policy   | Hash      | Status      |
+| ------------------------- | --------------------------------------------- | -------- | --------- | ----------- |
+| `add-signup-success-quit` | No Comply / `$PROJECT` / `temp/signup-screen` | `NOPUSH` | `502885b` | `COMMITTED` |
 
 ##### Commit: add-signup-success-quit
 
@@ -374,6 +374,8 @@ npm run ci # lint, build and test
 
 - Signup field feedback uses fixed per-field copy; derive messages from the field's `validationMessage` before adding constraints beyond `required`.
 - `CloseButtonAPI['_iconButton']` does not declare `type` even though the implementation now sets `type: 'button'`; align the public API type.
+- `mockSubmit` calls `reject()` unconditionally after a possible `resolve()`, so roughly half of signup submits show an error; make the demo submit deterministic before relying on the signed-in browser-preview gate.
+- The `tsx-view-target` wording in the signed-in/quit instructions is ambiguous: the marker belongs to the Components-screen playground and the cited `QuitAppDialog` pattern does not use it.
 
 ### Feedback
 
