@@ -10,9 +10,7 @@ export const CreateUsernameField: Component<Props> = props => {
 				<>
 					<div {...field.$description}>Will be visible by other users.</div>
 					<Show when={field.hasFeedback()}>
-						<div {...field.$feedback}>
-							{field.context.isInvalid() ? 'Username is required.' : ''}
-						</div>
+						<div {...field.$feedback}>Username is required.</div>
 					</Show>
 					<TextInput
 						size="medium"

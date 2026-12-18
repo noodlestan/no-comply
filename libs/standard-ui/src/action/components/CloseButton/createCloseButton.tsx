@@ -13,6 +13,7 @@ export const createCloseButton = (props: CloseButtonProps): CloseButtonAPI => {
 	const _iconButton = {
 		variant: 'plain' as ActionVariant,
 		icon: XIcon,
+		type: 'button' as const,
 	};
 
 	return exposeAPI(expose, '_iconButton', {

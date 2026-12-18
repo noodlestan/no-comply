@@ -5,7 +5,7 @@ import {
 	useFormMaybe,
 } from '@no-comply/solid-contexts';
 import { combineProps, computedProps, dataBoolean } from '@no-comply/solid-primitives';
-import { createSignal } from 'solid-js';
+import { createEffect, createSignal, onMount } from 'solid-js';
 
 import { $FIELD } from './constants';
 import type { FieldAPI, FieldProps } from './types';
@@ -48,6 +48,16 @@ export const createField = (props: FieldProps): FieldAPI => {
 		setIsModified(true);
 		syncValidity();
 	};
+
+	onMount(() => {
+		syncValidity();
+	});
+
+	createEffect(() => {
+		if (form?.isSubmitted()) {
+			syncValidity();
+		}
+	});
 
 	const hasFeedback = () => context.isInvalid() && (!form || form?.isFeedbackEnabled());
 

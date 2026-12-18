@@ -10,6 +10,7 @@ export type TextInputValueProps = BaseInputValueProps<string> & {
 export type TextInputValueAPI = {
 	$root: {
 		value: string;
+		type?: string;
 		onInput: (ev: InputEvent) => void;
 		onFocus: (ev: FocusEvent) => void;
 		onKeyDown: (ev: KeyboardEvent) => void;

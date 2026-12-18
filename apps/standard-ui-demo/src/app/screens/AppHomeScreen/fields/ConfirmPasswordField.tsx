@@ -9,9 +9,7 @@ export const ConfirmPasswordField: Component<Props> = props => {
 			{({ field }) => (
 				<>
 					<Show when={field.hasFeedback()}>
-						<div {...field.$feedback}>
-							{field.context.isInvalid() ? 'Please confirm your password.' : ''}
-						</div>
+						<div {...field.$feedback}>Please confirm your password.</div>
 					</Show>
 					<TextInput
 						type="password"

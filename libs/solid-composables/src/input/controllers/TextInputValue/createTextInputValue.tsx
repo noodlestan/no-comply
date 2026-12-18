@@ -47,7 +47,10 @@ export const createTextInputValue = (props: TextInputValueProps): TextInputValue
 		onKeyPress: handleKeyPress,
 	};
 
-	const $root = computedProps(handlers, { value });
+	const $root = computedProps(handlers, {
+		value,
+		type: () => locals.type ?? 'text',
+	});
 
 	return exposeAPI(expose, '$root', {
 		$root,
