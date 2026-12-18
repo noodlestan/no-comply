@@ -22,16 +22,16 @@
 
 ## Path Variables
 
-| Variable         | Resolved Path                                          | Purpose                               |
-| ---------------- | ------------------------------------------------------ | ------------------------------------- |
-| `$WORKSPACE`     | Current working directory                              | Workspace root directory.             |
-| `$DOMAINS`       | `$WORKSPACE/.agents/domains`                           | Agent context files.                  |
-| `$PROJECT`       | `$WORKSPACE/checkouts/no-comply`                       | Repository root for all code changes. |
-| `$PLAN`          | `$PROJECT/_backlog/3-now/modal-dialog-dismissal-props` | Plan, instructions, and reports.      |
-| `$MODAL_CONTEXT` | `$PROJECT/libs/solid-contexts`                         | Modal dismissal context and options.  |
-| `$COMPOSABLES`   | `$PROJECT/libs/solid-composables`                      | Headless dialog controller.           |
-| `$STANDARD_UI`   | `$PROJECT/libs/standard-ui`                            | `ModalDialog` props and docs.         |
-| `$DEMO`          | `$PROJECT/apps/standard-ui-demo`                       | Playground examples.                  |
+| Variable         | Resolved Path                                           | Purpose                               |
+| ---------------- | ------------------------------------------------------- | ------------------------------------- |
+| `$WORKSPACE`     | Current working directory                               | Workspace root directory.             |
+| `$DOMAINS`       | `$WORKSPACE/.agents/domains`                            | Agent context files.                  |
+| `$PROJECT`       | `$WORKSPACE/checkouts/no-comply`                        | Repository root for all code changes. |
+| `$PLAN`          | `$PROJECT/_backlog/1-done/modal-dialog-dismissal-props` | Plan, instructions, and reports.      |
+| `$MODAL_CONTEXT` | `$PROJECT/libs/solid-contexts`                          | Modal dismissal context and options.  |
+| `$COMPOSABLES`   | `$PROJECT/libs/solid-composables`                       | Headless dialog controller.           |
+| `$STANDARD_UI`   | `$PROJECT/libs/standard-ui`                             | `ModalDialog` props and docs.         |
+| `$DEMO`          | `$PROJECT/apps/standard-ui-demo`                        | Playground examples.                  |
 
 ## Summary
 
@@ -111,7 +111,7 @@ Execution occurs from `$WORKSPACE/`; work is performed in the `$PROJECT` checkou
 
 ### Upstream Work
 
-- Plan: `modal-dialog-native-api` – `$PROJECT/_backlog/3-now/modal-dialog-native-api/plan.md` — established the native lifecycle that these props extend.
+- Plan: `modal-dialog-native-api` – `$PROJECT/_backlog/1-done/modal-dialog-native-api/plan.md` — established the native lifecycle that these props extend.
 
 ### Required Skills
 

@@ -24,15 +24,15 @@
 
 This section lists the path variables used throughout the plan and its downstream work. File references use these variables rather than bare filesystem paths.
 
-| Variable               | Resolved Path                                             | Purpose                                        |
-| ---------------------- | --------------------------------------------------------- | ---------------------------------------------- |
-| `$WORKSPACE`           | Workspace root provided by the session                    | Workspace context and planning conventions.    |
-| `$DOMAINS`             | `$WORKSPACE/.agents/domains`                              | Workflow, structure, and template references.  |
-| `$PROJECT`             | Project checkout provided by the session                  | No Comply repository and shared code packages. |
-| `$PLAN`                | `$PROJECT/_backlog/3-now/plan-evolve-signup-screen-state` | This plan's artefact directory.                |
-| `$APP_DEMO`            | `$PROJECT/apps/standard-ui-demo`                          | Signup screen and browser-preview application. |
-| `$PACKAGE_STANDARD_UI` | `$PROJECT/libs/standard-ui`                               | Standard UI form and Select components.        |
-| `$PACKAGE_COMPOSABLES` | `$PROJECT/libs/solid-composables`                         | Headless form controller.                      |
+| Variable               | Resolved Path                                              | Purpose                                        |
+| ---------------------- | ---------------------------------------------------------- | ---------------------------------------------- |
+| `$WORKSPACE`           | Workspace root provided by the session                     | Workspace context and planning conventions.    |
+| `$DOMAINS`             | `$WORKSPACE/.agents/domains`                               | Workflow, structure, and template references.  |
+| `$PROJECT`             | Project checkout provided by the session                   | No Comply repository and shared code packages. |
+| `$PLAN`                | `$PROJECT/_backlog/1-done/plan-evolve-signup-screen-state` | This plan's artefact directory.                |
+| `$APP_DEMO`            | `$PROJECT/apps/standard-ui-demo`                           | Signup screen and browser-preview application. |
+| `$PACKAGE_STANDARD_UI` | `$PROJECT/libs/standard-ui`                                | Standard UI form and Select components.        |
+| `$PACKAGE_COMPOSABLES` | `$PROJECT/libs/solid-composables`                          | Headless form controller.                      |
 
 ## Summary
 

@@ -22,13 +22,13 @@
 
 ## Path Variables
 
-| Variable     | Resolved Path                                           | Purpose                     |
-| ------------ | ------------------------------------------------------- | --------------------------- |
-| `$WORKSPACE` | Current working directory                               | Workspace root directory.   |
-| `$DOMAINS`   | `$WORKSPACE/.agents/domains`                            | Agent context files.        |
-| `$PROJECT`   | `$WORKSPACE/checkouts/no-comply`                        | Repository root.            |
-| `$PLAN`      | `$PROJECT/_backlog/3-now/modal-dialog-demo-corrections` | Plan and instruction files. |
-| `$DEMO`      | `$PROJECT/apps/standard-ui-demo`                        | Demo examples.              |
+| Variable     | Resolved Path                                            | Purpose                     |
+| ------------ | -------------------------------------------------------- | --------------------------- |
+| `$WORKSPACE` | Current working directory                                | Workspace root directory.   |
+| `$DOMAINS`   | `$WORKSPACE/.agents/domains`                             | Agent context files.        |
+| `$PROJECT`   | `$WORKSPACE/checkouts/no-comply`                         | Repository root.            |
+| `$PLAN`      | `$PROJECT/_backlog/1-done/modal-dialog-demo-corrections` | Plan and instruction files. |
+| `$DEMO`      | `$PROJECT/apps/standard-ui-demo`                         | Demo examples.              |
 
 ## Summary
 
@@ -63,8 +63,8 @@ Execution occurs from `$WORKSPACE/`; work is performed in `$PROJECT/apps/standar
 
 ### Upstream Work
 
-- Plan: `click-outside-boundary` – `$PROJECT/_backlog/3-now/click-outside-boundary/plan.md` — added the click-boundary example now being removed from the demo.
-- Plan: `escape-dismisses-keyboard-guard` – `$PROJECT/_backlog/3-now/escape-dismisses-keyboard-guard/plan.md` — established the sticky/Escape distinction.
+- Plan: `click-outside-boundary` – `$PROJECT/_backlog/1-done/click-outside-boundary/plan.md` — added the click-boundary example now being removed from the demo.
+- Plan: `escape-dismisses-keyboard-guard` – `$PROJECT/_backlog/1-done/escape-dismisses-keyboard-guard/plan.md` — established the sticky/Escape distinction.
 
 ### Required Skills
 

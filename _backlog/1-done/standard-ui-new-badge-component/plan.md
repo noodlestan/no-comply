@@ -22,13 +22,13 @@
 
 ## Path Variables
 
-| Variable     | Resolved Path                                             | Purpose                                  |
-| ------------ | --------------------------------------------------------- | ---------------------------------------- |
-| `$WORKSPACE` | Current working directory                                 | Workspace root directory.                |
-| `$PROJECT`   | `$WORKSPACE/checkouts/no-comply`                          | Repository root for all code changes.    |
-| `$DOMAINS`   | `$WORKSPACE/.agents/domains`                              | Agent context files.                     |
-| `$PACKAGE`   | `$PROJECT/libs/standard-ui`                               | Library where all changes are made.      |
-| `$PLAN`      | `$PROJECT/_backlog/3-now/standard-ui-new-badge-component` | Plan, task, specifications, and reports. |
+| Variable     | Resolved Path                                              | Purpose                                  |
+| ------------ | ---------------------------------------------------------- | ---------------------------------------- |
+| `$WORKSPACE` | Current working directory                                  | Workspace root directory.                |
+| `$PROJECT`   | `$WORKSPACE/checkouts/no-comply`                           | Repository root for all code changes.    |
+| `$DOMAINS`   | `$WORKSPACE/.agents/domains`                               | Agent context files.                     |
+| `$PACKAGE`   | `$PROJECT/libs/standard-ui`                                | Library where all changes are made.      |
+| `$PLAN`      | `$PROJECT/_backlog/1-done/standard-ui-new-badge-component` | Plan, task, specifications, and reports. |
 
 ## Summary
 

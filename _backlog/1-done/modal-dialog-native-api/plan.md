@@ -22,16 +22,16 @@
 
 ## Path Variables
 
-| Variable         | Resolved Path                                     | Purpose                                         |
-| ---------------- | ------------------------------------------------- | ----------------------------------------------- |
-| `$WORKSPACE`     | Current working directory                         | Workspace root directory.                       |
-| `$DOMAINS`       | `$WORKSPACE/.agents/domains`                      | Agent context files.                            |
-| `$PROJECT`       | `$WORKSPACE/checkouts/no-comply`                  | Repository root for all code changes.           |
-| `$PLAN`          | `$PROJECT/_backlog/3-now/modal-dialog-native-api` | Plan, instructions, and reports.                |
-| `$MODAL_CONTEXT` | `$PROJECT/libs/solid-contexts`                    | Modal lifecycle and context.                    |
-| `$COMPOSABLES`   | `$PROJECT/libs/solid-composables`                 | Headless dialog, portal, pressable, focus trap. |
-| `$STANDARD_UI`   | `$PROJECT/libs/standard-ui`                       | `ModalDialog` component and styles.             |
-| `$DEMO`          | `$PROJECT/apps/standard-ui-demo`                  | Playground examples and manual harness.         |
+| Variable         | Resolved Path                                      | Purpose                                         |
+| ---------------- | -------------------------------------------------- | ----------------------------------------------- |
+| `$WORKSPACE`     | Current working directory                          | Workspace root directory.                       |
+| `$DOMAINS`       | `$WORKSPACE/.agents/domains`                       | Agent context files.                            |
+| `$PROJECT`       | `$WORKSPACE/checkouts/no-comply`                   | Repository root for all code changes.           |
+| `$PLAN`          | `$PROJECT/_backlog/1-done/modal-dialog-native-api` | Plan, instructions, and reports.                |
+| `$MODAL_CONTEXT` | `$PROJECT/libs/solid-contexts`                     | Modal lifecycle and context.                    |
+| `$COMPOSABLES`   | `$PROJECT/libs/solid-composables`                  | Headless dialog, portal, pressable, focus trap. |
+| `$STANDARD_UI`   | `$PROJECT/libs/standard-ui`                        | `ModalDialog` component and styles.             |
+| `$DEMO`          | `$PROJECT/apps/standard-ui-demo`                   | Playground examples and manual harness.         |
 
 ## Summary
 

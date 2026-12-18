@@ -22,16 +22,16 @@
 
 ## Path Variables
 
-| Variable         | Resolved Path                                         | Purpose                              |
-| ---------------- | ----------------------------------------------------- | ------------------------------------ |
-| `$WORKSPACE`     | Current working directory                             | Workspace root directory.            |
-| `$DOMAINS`       | `$WORKSPACE/.agents/domains`                          | Agent context files.                 |
-| `$PROJECT`       | `$WORKSPACE/checkouts/no-comply`                      | Repository root for all work.        |
-| `$ROADMAP`       | `$PROJECT/_roadmap/3-now/milestone-dialog-native-api` | Milestone record.                    |
-| `$MODAL_CONTEXT` | `$PROJECT/libs/solid-contexts`                        | Modal lifecycle and context.         |
-| `$COMPOSABLES`   | `$PROJECT/libs/solid-composables`                     | Headless dialog, portal, focus trap. |
-| `$STANDARD_UI`   | `$PROJECT/libs/standard-ui`                           | `ModalDialog` component and styles.  |
-| `$DEMO`          | `$PROJECT/apps/standard-ui-demo`                      | Playground and demo call sites.      |
+| Variable         | Resolved Path                                          | Purpose                              |
+| ---------------- | ------------------------------------------------------ | ------------------------------------ |
+| `$WORKSPACE`     | Current working directory                              | Workspace root directory.            |
+| `$DOMAINS`       | `$WORKSPACE/.agents/domains`                           | Agent context files.                 |
+| `$PROJECT`       | `$WORKSPACE/checkouts/no-comply`                       | Repository root for all work.        |
+| `$ROADMAP`       | `$PROJECT/_roadmap/1-done/milestone-dialog-native-api` | Milestone record.                    |
+| `$MODAL_CONTEXT` | `$PROJECT/libs/solid-contexts`                         | Modal lifecycle and context.         |
+| `$COMPOSABLES`   | `$PROJECT/libs/solid-composables`                      | Headless dialog, portal, focus trap. |
+| `$STANDARD_UI`   | `$PROJECT/libs/standard-ui`                            | `ModalDialog` component and styles.  |
+| `$DEMO`          | `$PROJECT/apps/standard-ui-demo`                       | Playground and demo call sites.      |
 
 ## Summary
 
@@ -191,13 +191,13 @@ Execution occurs from `$WORKSPACE/`; work is performed in the `$PROJECT` checkou
 
 ## Items:
 
-| Phase | Resource / Record                                                                                           | Status |
-| ----- | ----------------------------------------------------------------------------------------------------------- | ------ |
-| 1     | Plan: `modal-dialog-native-api` `$PROJECT/_backlog/3-now/modal-dialog-native-api/plan.md`                   | `DONE` |
-| -     |                                                                                                             |        |
-| 2     | Plan: `modal-dialog-dismissal-props` `$PROJECT/_backlog/3-now/modal-dialog-dismissal-props/plan.md`         | `DONE` |
-| -     |                                                                                                             |        |
-| 3     | Plan: `modal-dialog-appearance-and-demo` `$PROJECT/_backlog/3-now/modal-dialog-appearance-and-demo/plan.md` | `DONE` |
+| Phase | Resource / Record                                                                                            | Status |
+| ----- | ------------------------------------------------------------------------------------------------------------ | ------ |
+| 1     | Plan: `modal-dialog-native-api` `$PROJECT/_backlog/1-done/modal-dialog-native-api/plan.md`                   | `DONE` |
+| -     |                                                                                                              |        |
+| 2     | Plan: `modal-dialog-dismissal-props` `$PROJECT/_backlog/1-done/modal-dialog-dismissal-props/plan.md`         | `DONE` |
+| -     |                                                                                                              |        |
+| 3     | Plan: `modal-dialog-appearance-and-demo` `$PROJECT/_backlog/1-done/modal-dialog-appearance-and-demo/plan.md` | `DONE` |
 
 ---
 

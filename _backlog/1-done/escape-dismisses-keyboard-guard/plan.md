@@ -22,16 +22,16 @@
 
 ## Path Variables
 
-| Variable         | Path                                                      | Purpose                          |
-| ---------------- | --------------------------------------------------------- | -------------------------------- |
-| `$WORKSPACE`     | Workspace root                                            | Workspace root directory.        |
-| `$DOMAINS`       | `$WORKSPACE/.agents/domains`                              | Agent context files.             |
-| `$PROJECT`       | `$WORKSPACE/checkouts/no-comply`                          | Repository root.                 |
-| `$PLAN`          | `$PROJECT/_backlog/3-now/escape-dismisses-keyboard-guard` | Plan, instructions, and reports. |
-| `$MODAL_CONTEXT` | `$PROJECT/libs/solid-contexts`                            | Modal cancel handling.           |
-| `$COMPOSABLES`   | `$PROJECT/libs/solid-composables`                         | Headless dialog keydown guard.   |
-| `$STANDARD_UI`   | `$PROJECT/libs/standard-ui`                               | Public prop docs.                |
-| `$DEMO`          | `$PROJECT/apps/standard-ui-demo`                          | Playground verification.         |
+| Variable         | Path                                                       | Purpose                          |
+| ---------------- | ---------------------------------------------------------- | -------------------------------- |
+| `$WORKSPACE`     | Workspace root                                             | Workspace root directory.        |
+| `$DOMAINS`       | `$WORKSPACE/.agents/domains`                               | Agent context files.             |
+| `$PROJECT`       | `$WORKSPACE/checkouts/no-comply`                           | Repository root.                 |
+| `$PLAN`          | `$PROJECT/_backlog/1-done/escape-dismisses-keyboard-guard` | Plan, instructions, and reports. |
+| `$MODAL_CONTEXT` | `$PROJECT/libs/solid-contexts`                             | Modal cancel handling.           |
+| `$COMPOSABLES`   | `$PROJECT/libs/solid-composables`                          | Headless dialog keydown guard.   |
+| `$STANDARD_UI`   | `$PROJECT/libs/standard-ui`                                | Public prop docs.                |
+| `$DEMO`          | `$PROJECT/apps/standard-ui-demo`                           | Playground verification.         |
 
 ## Summary
 
@@ -108,7 +108,7 @@ Execution occurs from `$WORKSPACE/`; work is performed in the `$PROJECT` checkou
 
 ### Upstream Work
 
-- Plan: `modal-dialog-dismissal-props` – `$PROJECT/_backlog/3-now/modal-dialog-dismissal-props/plan.md` — introduced `escapeDismisses` and its current `cancel`-based implementation.
+- Plan: `modal-dialog-dismissal-props` – `$PROJECT/_backlog/1-done/modal-dialog-dismissal-props/plan.md` — introduced `escapeDismisses` and its current `cancel`-based implementation.
 
 ### Required Skills
 

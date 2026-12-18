@@ -22,15 +22,15 @@
 
 ## Path Variables
 
-| Variable       | Resolved Path                                              | Purpose                               |
-| -------------- | ---------------------------------------------------------- | ------------------------------------- |
-| `$WORKSPACE`   | Current working directory                                  | Workspace root directory.             |
-| `$DOMAINS`     | `$WORKSPACE/.agents/domains`                               | Agent context files.                  |
-| `$PROJECT`     | `$WORKSPACE/checkouts/no-comply`                           | Repository root for all code changes. |
-| `$PLAN`        | `$PROJECT/_backlog/3-now/modal-dialog-appearance-and-demo` | Plan, instructions, and reports.      |
-| `$COMPOSABLES` | `$PROJECT/libs/solid-composables`                          | Dialog mixin styles.                  |
-| `$STANDARD_UI` | `$PROJECT/libs/standard-ui`                                | Dialog component and styles.          |
-| `$DEMO`        | `$PROJECT/apps/standard-ui-demo`                           | Playground harness and examples.      |
+| Variable       | Resolved Path                                               | Purpose                               |
+| -------------- | ----------------------------------------------------------- | ------------------------------------- |
+| `$WORKSPACE`   | Current working directory                                   | Workspace root directory.             |
+| `$DOMAINS`     | `$WORKSPACE/.agents/domains`                                | Agent context files.                  |
+| `$PROJECT`     | `$WORKSPACE/checkouts/no-comply`                            | Repository root for all code changes. |
+| `$PLAN`        | `$PROJECT/_backlog/1-done/modal-dialog-appearance-and-demo` | Plan, instructions, and reports.      |
+| `$COMPOSABLES` | `$PROJECT/libs/solid-composables`                           | Dialog mixin styles.                  |
+| `$STANDARD_UI` | `$PROJECT/libs/standard-ui`                                 | Dialog component and styles.          |
+| `$DEMO`        | `$PROJECT/apps/standard-ui-demo`                            | Playground harness and examples.      |
 
 ## Summary
 
@@ -97,7 +97,7 @@ Execution occurs from `$WORKSPACE/`; work is performed in the `$PROJECT` checkou
 
 ### Upstream Work
 
-- Plan: `modal-dialog-native-api` – `$PROJECT/_backlog/3-now/modal-dialog-native-api/plan.md` — delivered the native lifecycle and explicitly deferred appearance and labels.
+- Plan: `modal-dialog-native-api` – `$PROJECT/_backlog/1-done/modal-dialog-native-api/plan.md` — delivered the native lifecycle and explicitly deferred appearance and labels.
 
 ### Required Skills
 
