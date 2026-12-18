@@ -27,15 +27,15 @@ This section describes how to report back to the delegator after completing the 
 
 All file references in this instructions file use these variables — never bare filesystem paths.
 
-| Variable               | Resolved Path                                                | Purpose                                        |
-| ---------------------- | ------------------------------------------------------------ | ---------------------------------------------- |
-| `$WORKSPACE`           | Workspace root provided by the session                       | Workspace context and planning conventions.    |
-| `$DOMAINS`             | `$WORKSPACE/.agents/domains`                                 | Workflow, structure, and template references.  |
-| `$PROJECT`             | Project checkout provided by the session                     | No Comply repository and shared code packages. |
-| `$PLAN`                | `$PROJECT/_backlog/5-refine/plan-evolve-signup-screen-state` | This plan's artefact directory.                |
-| `$APP_DEMO`            | `$PROJECT/apps/standard-ui-demo`                             | Signup screen and browser-preview application. |
-| `$PACKAGE_STANDARD_UI` | `$PROJECT/libs/standard-ui`                                  | Standard UI form and Select components.        |
-| `$PACKAGE_COMPOSABLES` | `$PROJECT/libs/solid-composables`                            | Headless form controller.                      |
+| Variable               | Resolved Path                                             | Purpose                                        |
+| ---------------------- | --------------------------------------------------------- | ---------------------------------------------- |
+| `$WORKSPACE`           | Workspace root provided by the session                    | Workspace context and planning conventions.    |
+| `$DOMAINS`             | `$WORKSPACE/.agents/domains`                              | Workflow, structure, and template references.  |
+| `$PROJECT`             | Project checkout provided by the session                  | No Comply repository and shared code packages. |
+| `$PLAN`                | `$PROJECT/_backlog/3-now/plan-evolve-signup-screen-state` | This plan's artefact directory.                |
+| `$APP_DEMO`            | `$PROJECT/apps/standard-ui-demo`                          | Signup screen and browser-preview application. |
+| `$PACKAGE_STANDARD_UI` | `$PROJECT/libs/standard-ui`                               | Standard UI form and Select components.        |
+| `$PACKAGE_COMPOSABLES` | `$PROJECT/libs/solid-composables`                         | Headless form controller.                      |
 
 ## Working Agreements
 
@@ -54,6 +54,7 @@ Replace the referral `ListInputBox` with a labelled standard-ui `Select` that ke
 - Guide: No Comply — `$PROJECT/_guide.md`
 - Guide: Standard UI Demo — `$APP_DEMO/_guide.md`
 - Guide: Standard UI — `$PACKAGE_STANDARD_UI/_guide.md`
+- Guide: Solid Composables — `$PACKAGE_COMPOSABLES/_guide.md`
 - Convention: Writing Commit Message — `$WORKSPACE/knowledge/conventions/writing-commit-message.art`
 - Pattern: Existing Quit App Dialog — `$APP_DEMO/src/app/dialogs/QuitApp/QuitAppDialog.tsx`
 - Signup page — `$APP_DEMO/src/app/screens/AppHomeScreen/pages/SignupPage/SignupPage.tsx`
