@@ -2,7 +2,7 @@
 
 **ID:** `evolve-signup-screen-state`
 
-**Status:** `PLANNING`
+**Status:** `READY`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -12,7 +12,7 @@
 
 **Purpose:** Evolve the signup demo into a coherent, accessible form flow with reliable feedback, a demonstrative signed-in state, and a confirmed quit path.
 
-**Description:** Three draft iterations cover form semantics and validation, signed-in and quit-dialog state, and the referral Select interaction. Each iteration includes a commit blueprint and a browser-preview verification gate.
+**Description:** Three iterations cover form semantics and validation, signed-in and quit-dialog state, and the referral Select interaction. Each iteration has one NOPUSH commit blueprint, a self-contained instruction file, and a browser-preview verification gate; the work spans the demo app, Standard UI, and Solid Composables.
 
 ## Mandatory Reading
 
@@ -24,23 +24,23 @@
 
 This section lists the path variables used throughout the plan and its downstream work. File references use these variables rather than bare filesystem paths.
 
-| Variable               | Resolved Path                                              | Purpose                                        |
-| ---------------------- | ---------------------------------------------------------- | ---------------------------------------------- |
-| `$WORKSPACE`           | Workspace root provided by the session                     | Workspace context and planning conventions.    |
-| `$DOMAINS`             | `$WORKSPACE/.agents/domains`                               | Workflow, structure, and template references.  |
-| `$PROJECT`             | Project checkout provided by the session                   | No Comply repository and shared code packages. |
-| `$PLAN`                | `$PROJECT/_backlog/6-plan/plan-evolve-signup-screen-state` | This plan's artefact directory.                |
-| `$APP_DEMO`            | `$PROJECT/apps/standard-ui-demo`                           | Signup screen and browser-preview application. |
-| `$PACKAGE_STANDARD_UI` | `$PROJECT/libs/standard-ui`                                | Standard UI form and Select components.        |
-| `$PACKAGE_COMPOSABLES` | `$PROJECT/libs/solid-composables`                          | Headless form controller.                      |
+| Variable               | Resolved Path                                                | Purpose                                        |
+| ---------------------- | ------------------------------------------------------------ | ---------------------------------------------- |
+| `$WORKSPACE`           | Workspace root provided by the session                       | Workspace context and planning conventions.    |
+| `$DOMAINS`             | `$WORKSPACE/.agents/domains`                                 | Workflow, structure, and template references.  |
+| `$PROJECT`             | Project checkout provided by the session                     | No Comply repository and shared code packages. |
+| `$PLAN`                | `$PROJECT/_backlog/5-refine/plan-evolve-signup-screen-state` | This plan's artefact directory.                |
+| `$APP_DEMO`            | `$PROJECT/apps/standard-ui-demo`                             | Signup screen and browser-preview application. |
+| `$PACKAGE_STANDARD_UI` | `$PROJECT/libs/standard-ui`                                  | Standard UI form and Select components.        |
+| `$PACKAGE_COMPOSABLES` | `$PROJECT/libs/solid-composables`                            | Headless form controller.                      |
 
 ## Summary
 
-Improve the signup demo's form semantics, validation feedback, and local signed-in/quit flow. Scope includes the demo app, Standard UI, and Solid Composables; the work is based on the signup-screen task supplied with this plan request and has no separate persisted upstream work item.
+Improve the signup demo's form semantics, validation feedback, and local signed-in/quit flow across the demo app and the two shared form layers it consumes. The work is based on the signup-screen request supplied with this plan and has no separate persisted upstream work item.
 
 ## Scope
 
-Changes span the signup demo and the shared form layers it consumes. Keep validation feedback meaningful while deliberately allowing this demo's submit action to succeed independently of field values.
+Changes span the signup demo and the shared form layers it consumes. Keep validation feedback meaningful while deliberately allowing this demo's submit action to succeed independently of field values. Do not add authentication, persistence, or navigation outside the demo page.
 
 ### (Scope) Project: No Comply
 
@@ -105,6 +105,14 @@ Changes span the signup demo and the shared form layers it consumes. Keep valida
 
 - Prevent native form submission/reload in the headless submit path while preserving the form's validation and submit callbacks.
 
+## Execution Context
+
+Work is executed from `$WORKSPACE` in the No Comply checkout at `$PROJECT`. All commit blueprints target the `temp/signup-screen` branch; commits are NOPUSH and must not be pushed by delegated workers.
+
+## Upstream Work
+
+- None — the work is based on the signup-screen request supplied with this plan request and has no separate persisted upstream work item.
+
 ## Required Skills
 
 - `write-plan` — `$WORKSPACE/.agents/skills/write-plan/SKILL.md`
@@ -134,28 +142,35 @@ Changes span the signup demo and the shared form layers it consumes. Keep valida
 - Convention: Writing Commit Message — `$WORKSPACE/knowledge/conventions/writing-commit-message.art`
 - Pattern: Existing Quit App Dialog — `$APP_DEMO/src/app/dialogs/QuitApp/QuitAppDialog.tsx`
 - Signup page context — `$APP_DEMO/src/app/screens/AppHomeScreen/pages/SignupPage/SignupPage.tsx`
+- Signup form context — `$APP_DEMO/src/app/screens/AppHomeScreen/forms/SignupForm/SignupForm.tsx`
+- Shared Select — `$PACKAGE_STANDARD_UI/src/input/components/Select/Select.tsx`
+- Headless form controller — `$PACKAGE_COMPOSABLES/src/form/controllers/Form/createForm.ts`
 
 ---
 
-## Items
+## Items:
 
-This section lists the iterations produced by the plan. There are no external work-item dependencies.
+This section lists the downstream work items produced by the plan. There are no external work-item dependencies.
 
-| Iteration / Instructions                      | Status  |
-| --------------------------------------------- | ------- |
-| Iteration: Validate Signup Form               | `DRAFT` |
-| Iteration: Add Signed-In and Quit Flow        | `DRAFT` |
-| Iteration: Replace Referral Input with Select | `DRAFT` |
+| Iteration / Instructions                                                                         | Status  |
+| ------------------------------------------------------------------------------------------------ | ------- |
+| Iteration: Validate Signup Form `./instructions/validate-signup-form.md`                         | `READY` |
+| Iteration: Add Signed-In and Quit Flow `./instructions/add-signup-success-quit-flow.md`          | `READY` |
+| Iteration: Replace Referral Input with Select `./instructions/replace-signup-referral-select.md` | `READY` |
 
 ### Iteration: Validate Signup Form
 
 **Id:** `validate-signup-form`
 
-**Status:** `DRAFT`
+**Status:** `READY`
 
 **Purpose:** Make signup controls purposeful, prevent native submission, and show field feedback from actual validation state.
 
-**Description:** Remove or correctly replace the roleless generic close control; wire Form submission cancellation and Field validation through the standard Form, Field, FieldLabel, and TextInput conventions; replace hardcoded feedback with the field's real error state.
+**Description:** Remove or correctly replace the roleless generic close control; wire Form submission cancellation and Field validation through the standard Form, Field, FieldLabel, and TextInput conventions; replace hardcoded feedback with the field's real error state while keeping demo submission independent of field values.
+
+**Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
+
+**Instructions:** `./instructions/validate-signup-form.md`
 
 **Changes:**
 
@@ -191,11 +206,15 @@ fix(signup-form): Wire validation and prevent native submission.
 
 **Id:** `add-signup-success-quit-flow`
 
-**Status:** `DRAFT`
+**Status:** `READY`
 
 **Purpose:** Demonstrate a successful signup state and an explicit, confirmed way to quit without introducing authentication or persistence.
 
 **Description:** Replace the Signup page's logging-only completion behavior with a page-local signal that renders signed-in content after any handled submit, plus a quit action whose confirmation uses the established native ModalDialog lifecycle.
+
+**Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
+
+**Instructions:** `./instructions/add-signup-success-quit-flow.md`
 
 **Changes:**
 
@@ -206,6 +225,10 @@ fix(signup-form): Wire validation and prevent native submission.
 - On cancel, keep the signed-in state; on confirmation, close the dialog and reset the page-local signal to return to the signup form.
 - Reuse the interaction/lifecycle demonstrated by `$APP_DEMO/src/app/dialogs/QuitApp/QuitAppDialog.tsx`.
 - Browser-preview gate: submit both empty and populated forms and verify each renders the signed-in state; open the quit dialog, cancel and confirm in separate runs, and verify close/unmount and return behavior are correct.
+
+**Dependencies:**
+
+- None.
 
 #### Commits:
 
@@ -228,11 +251,15 @@ build(page-signup): Render signed-in state with confirmed quit.
 
 **Id:** `replace-signup-referral-select`
 
-**Status:** `DRAFT`
+**Status:** `READY`
 
 **Purpose:** Make referral selection consistent with standard-ui and usable by keyboard and pointer.
 
 **Description:** Replace `ListInputBox` with a labelled standard-ui Select, bind the selected value to the form, and verify interaction and state updates in the browser preview.
+
+**Instructions Mode:** `INSTRUCTIONS_SELF_CONTAINED_FILE`
+
+**Instructions:** `./instructions/replace-signup-referral-select.md`
 
 **Changes:**
 
@@ -241,6 +268,10 @@ build(page-signup): Render signed-in state with confirmed quit.
 - Bind the selected option to the signup form value using the existing Select/form API; do not add a parallel uncontrolled value.
 - Verify pointer selection and keyboard navigation/selection both update the selected value and visible selection.
 - Browser-preview gate: choose every referral option with pointer input and with keyboard navigation/confirmation; verify the selected option remains visible and the form receives the same value.
+
+**Dependencies:**
+
+- None.
 
 #### Commits:
 
@@ -263,26 +294,47 @@ build(signup-form): Replace referral input with standard Select.
 
 ### Next
 
-Refine the three draft iterations into execution-ready instructions, retaining the browser-preview gates and validating the final instructions before changing iteration statuses.
+Delegate the three `READY` iterations in order and integrate each worker report before advancing to the next iteration.
 
 ---
 
 ## Operating Instructions
 
-| Operation              | Source                                                                   | Origin | Overrides | Workflow       | Purpose                                                      |
-| ---------------------- | ------------------------------------------------------------------------ | ------ | --------- | -------------- | ------------------------------------------------------------ |
-| Planning Work Item     | `$DOMAINS/work/workflows/planning-work/planning-work-item/operation.art` |        |           | Planning Work  | Define iterations and delivery approach.                     |
-| Writing Commit Message | `$WORKSPACE/knowledge/conventions/writing-commit-message.art`            |        |           | Planning Work  | Keep planned commit messages within project conventions.     |
-| Setting Up             | `$APP_DEMO/_guide.md`                                                    |        |           | Executing Work | Install dependencies from the repository root.               |
-| Verifying Step         | `$APP_DEMO/_guide.md`                                                    |        |           | Executing Work | Run package-level lint, tests, and build checks after steps. |
-| Verifying Step         | `$PACKAGE_STANDARD_UI/_guide.md`                                         |        |           | Executing Work | Run shared UI package checks after relevant changes.         |
-| Verifying Step         | `$PACKAGE_COMPOSABLES/_guide.md`                                         |        |           | Executing Work | Run form-controller package checks after relevant changes.   |
-| Verifying Completion   | `$PROJECT/_guide.md`                                                     |        |           | Executing Work | Run repository-wide CI after the complete change.            |
-| Verifying Completion   | `$APP_DEMO/_guide.md`                                                    |        |           | Executing Work | Run demo package CI after the complete change.               |
-| Verifying Completion   | `$PACKAGE_STANDARD_UI/_guide.md`                                         |        |           | Executing Work | Run UI package CI after the complete change.                 |
-| Verifying Completion   | `$PACKAGE_COMPOSABLES/_guide.md`                                         |        |           | Executing Work | Run composables package CI after the complete change.        |
+### Operating Instructions: Setting Up
 
-::READ `$WORKSPACE/knowledge/conventions/writing-commit-message.art` — Commit message conventions.
+**Instructions:**
+
+Run from `$WORKSPACE/`:
+
+```bash
+npm ci # to install dependencies.
+```
+
+### Operating Instructions: Writing Commit Message
+
+**Instructions:**
+
+Follow the commit message conventions in `$WORKSPACE/knowledge/conventions/writing-commit-message.art`. Each blueprint uses `$WORK` type `fix` or `build` with scope `signup-form` or `page-signup`, and must keep the message under 120 characters with bullet lines under 100 characters.
+
+### Operating Instructions: Verifying Step
+
+**Instructions:**
+
+When changes are made to `$PROJECT`, run from `$PROJECT/`:
+
+```bash
+npm run ci # lint, build and test
+```
+
+### Operating Instructions: Verifying Completion
+
+**Instructions:**
+
+When changes are made to `$PROJECT`, run from `$PROJECT/`:
+
+```bash
+npm run ci # lint, build and test
+```
 
 ---
 
@@ -290,31 +342,29 @@ Refine the three draft iterations into execution-ready instructions, retaining t
 
 ### Not In Scope
 
-- **Authentication** — Do not add a backend, auth service, or real account creation.
-- **Persistence** — Do not use localStorage or persist signup/signed-in state.
-- **Signup redesign** — Keep this work focused on the listed controls, validation, state, and quit interaction.
+- **Authentication or persistence** — signup success is an in-memory demo state only.
+- **Validation as auth gate** — field feedback must be real, but submit outcome remains independent of field values.
+- **Unrelated plans or milestones** — untouched by this plan.
+- **Pushing or deployment** — all commits are NOPUSH.
 
 ### Evidence
 
-- **Form feedback and submit behavior** — In the browser preview, invalid and valid values produce the corresponding field feedback, and submit never reloads the page.
-- **Demo success** — Submitting with empty or populated fields renders the signed-in state.
-- **Confirmed quit** — Quit opens the standard-ui dialog; cancel preserves the signed-in state, while confirmation resets the page-local state to the signup form and unmounts the dialog.
-- **Referral selection** — Pointer and keyboard selection both update and display the form's selected value.
-- **Build quality** — Repository and affected package checks pass after implementation.
+- **Real feedback without reload** — browser preview shows field validity feedback and no native page reload on submit.
+- **Unconditional demo success** — both empty and populated submissions render signed-in state.
+- **Confirmed quit** — quit uses native ModalDialog; cancel retains signed-in state, confirm returns to signup form.
+- **Accessible referral Select** — labelled Standard UI Select supports pointer and keyboard selection with bound value.
 
 ### Findings
 
-- **Current page behavior** — Signup currently logs cancel/complete and has no auth or persisted state.
-- **Current form behavior** — The form uses `ListInputBox`, a generic `close` Button, a native submit path without event cancellation, randomly resolving/rejecting mock submission, hardcoded feedback text, and unused `required` flags.
-- **Headless form behavior** — `createForm` does not prevent the native submit default, and Field input bindings do not currently pass required/validator state through.
-- **Existing dialog pattern** — The app's quit dialog demonstrates conditional mounting, native dialog close handling, and render-prop access to dialog context.
+- **Existing dialog pattern** — `$APP_DEMO/src/app/dialogs/QuitApp/QuitAppDialog.tsx` provides the ModalDialog lifecycle to reuse.
+- **Current form gaps** — signup currently uses `ListInputBox`, hardcoded `"error message"` feedback, and a roleless `close` button.
+- **Current submit gap** — `$PACKAGE_COMPOSABLES/src/form/controllers/Form/createForm.ts` does not currently cancel native submit.
 
 ### Decisions
 
-- **Unconditional demo success** — Validation feedback is real and visible, but it does not gate the requested in-memory success demonstration.
-- **Local-only state** — Signup success is page-local and ephemeral; it is not authentication and is not persisted.
-- **Explicit control roles** — Every retained control has a clear action; the generic close control is removed unless it performs one.
-- **Separate Select verification** — The referral control is validated independently for both keyboard and pointer interaction.
+- **Three sequential READY iterations** — validation first, then signed-in/quit flow, then referral Select.
+- **NOPUSH commits** — every iteration commits locally without pushing.
+- **Browser-preview gates retained** — each iteration requires explicit preview verification.
 
 ### Knowledge to Update
 
@@ -322,8 +372,10 @@ Refine the three draft iterations into execution-ready instructions, retaining t
 
 ### Follow Ups
 
-- None identified.
+- None.
 
 ### Feedback
 
 - None.
+
+---
