@@ -1,6 +1,6 @@
 {
   "name": "@no-comply/solid-contexts",
-  "version": "0.0.11",
+  "version": "0.0.12",
   "description": "Context-aware services and providers for SolidJS applications and component libraries.",
   "keywords": [
     "library",
