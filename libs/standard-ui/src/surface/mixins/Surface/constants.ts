@@ -1,6 +1,6 @@
 import { definePropKeys } from '@no-comply/solid-primitives';
 
-import { LAYOUT_MIXIN_PROPS } from '../../../layout';
+import { LAYOUT_MIXIN_PROPS } from '../../../layout/mixins/Layout';
 
 import type { SurfaceMixinProps } from './types';
 

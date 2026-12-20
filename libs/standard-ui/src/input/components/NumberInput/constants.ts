@@ -1,7 +1,7 @@
 import { NUMBER_INPUT_VALUE_PROPS } from '@no-comply/solid-composables';
 import { definePropKeys } from '@no-comply/solid-primitives';
 
-import { CONTENT_LENGTH_MIXIN_PROPS } from '../../../content';
+import { CONTENT_LENGTH_MIXIN_PROPS } from '../../../content/mixins/ContentLength';
 import { INPUT_STATE_MIXIN_PROPS, SIZED_INPUT_BOX_MIXIN_PROPS } from '../../mixins';
 
 import type { NumberInputProps } from './types';

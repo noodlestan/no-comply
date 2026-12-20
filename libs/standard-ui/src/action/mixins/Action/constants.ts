@@ -1,6 +1,6 @@
 import { definePropKeys } from '@no-comply/solid-primitives';
 
-import { FOCUS_RING_OFFSET_MIXIN_PROPS } from '../../../focus';
+import { FOCUS_RING_OFFSET_MIXIN_PROPS } from '../../../focus/mixins/FocusRingOffset';
 
 import type { ActionMixinProps } from './types';
 

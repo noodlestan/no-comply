@@ -1,7 +1,7 @@
 import { ICON_PROPS as HEADLESS_ICON_PROPS } from '@no-comply/solid-composables';
 import { definePropKeys, omitPropKeys } from '@no-comply/solid-primitives';
 
-import { SIZED_CONTENT_MIXIN_PROPS } from '../../../content';
+import { SIZED_CONTENT_MIXIN_PROPS } from '../../../content/mixins/SizedContent';
 
 import type { IconProps } from './types';
 

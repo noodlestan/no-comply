@@ -1,6 +1,6 @@
 import { definePropKeys } from '@no-comply/solid-primitives';
 
-import { SIZED_CONTENT_MIXIN_PROPS } from '../../../content';
+import { SIZED_CONTENT_MIXIN_PROPS } from '../../../content/mixins/SizedContent';
 
 import type { SizedActionMixinProps } from './types';
 
