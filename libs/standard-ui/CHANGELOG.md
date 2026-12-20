@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 0.0.13
+
+### Fixed
+
+- Import mixin props directly instead of through cross-domain barrels in `constants` modules, preventing undefined bindings at module-evaluation time under Vite-node SSR interop.
+
+### Tooling
+
+- Add a `dep-check` gate (dependency-cruiser) to flag runtime cross-domain barrel imports in `constants` modules and to keep circular dependencies visible.
+
 ## 0.0.12
 
 ### Added
