@@ -21,6 +21,7 @@
   "engines": {
     "node": ">=22"
   },
+  "type": "module",
   "scripts": {
     "dev": "vite",
     "preview": "vite preview",
