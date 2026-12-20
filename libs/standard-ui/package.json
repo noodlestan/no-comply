@@ -38,13 +38,14 @@
     "dev": "vite build --watch",
     "lint": "prettier . -c && eslint . && tsc --noEmit",
     "lint:fix": "prettier . -c --write && eslint . --fix",
+    "dep-check": "depcruise --config ../../.dependency-cruiser.cjs src",
     "build": "vite build",
     "build:clean": "rm -rf dist",
     "test": "vitest run",
     "test:ci": "vitest run --coverage",
     "test:watch": "vitest",
     "extract": "tsx scripts/extract.ts",
-    "ci": "npm run lint && npm run build && npm run test:ci"
+    "ci": "npm run lint && npm run dep-check && npm run build && npm run test:ci"
   },
   "dependencies": {
     "@no-comply/solid-contexts": "^0.0.12",

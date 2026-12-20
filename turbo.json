@@ -23,6 +23,7 @@
     "lint": {
       "dependsOn": ["^lint"]
     },
+    "dep-check": {},
     "lint:fix": {
       "dependsOn": ["^lint:fix"]
     },
