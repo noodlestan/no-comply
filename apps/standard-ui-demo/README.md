@@ -18,4 +18,4 @@ Make sure you read the [@no-comply README](../../README.md) first.
 
 Copyright (c) 2025 [Noodlestan](https://noodlestan.org/).
 
-Published under a [MIT license](https://noodlestan.mit-license.org/).
+Published under an [MIT license](https://noodlestan.mit-license.org/).

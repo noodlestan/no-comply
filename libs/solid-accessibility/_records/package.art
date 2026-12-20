@@ -2,7 +2,7 @@
 
 ## Package: Solid Accessibility
 
-**Purpose:** Foundational layer for No Comply composables.
+**Purpose:** Provide an accessibility foundation for SolidJS component libraries.
 
 **Description:** Aria types, primitives, and utils for SolidJS applications and component libraries.
 

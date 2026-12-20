@@ -1,6 +1,8 @@
 # @no-comply/solid-accessibility
 
-> Aria types, primitives, and utils for [SolidJS](https://www.solidjs.com/) applications and component libraries.
+> Provide an accessibility foundation for SolidJS component libraries.
+
+Aria types, primitives, and utils for SolidJS applications and component libraries.
 
 This package is part of the [@no-comply](../../README.md) project.
 
@@ -22,4 +24,4 @@ This library is packaged for use in bundlers such as Vite and Astro. The main en
 
 Copyright (c) 2025 [Noodlestan](https://noodlestan.org/).
 
-Published under a [MIT license](https://noodlestan.mit-license.org/).
+Published under an [MIT license](https://noodlestan.mit-license.org/).
