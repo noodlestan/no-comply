@@ -1,6 +1,6 @@
 {
   "name": "@no-comply/solid-dev-tools",
-  "version": "0.0.12",
+  "version": "0.0.13",
   "description": "Instrumentation and debug tools for [No Comply] applications and libraries",
   "keywords": [
     "library",
@@ -50,7 +50,7 @@
     "@no-comply/solid-accessibility": "*",
     "@no-comply/solid-primitives": "*",
     "@no-comply/solid-composables": "^0.0.12",
-    "@no-comply/standard-ui": "^0.0.12"
+    "@no-comply/standard-ui": "^0.0.13"
   },
   "peerDependencies": {
     "lucide-solid": "^1.61.0",
