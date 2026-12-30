@@ -1,7 +1,7 @@
 {
   "name": "noodlestan/no-comply",
   "version": "0.0.11",
-  "description": "Monorepo containing the No Comply roadmap, library packages, CLI tools to extract codebase matadata, docs and demo applications, and their backlogs, and knowledge.",
+  "description": "Monorepo containing the No Comply roadmap, library packages, CLI tools to extract codebase metadata, docs and demo applications, and their backlogs, and knowledge.",
   "keywords": [
     "solidjs",
     "ui",
