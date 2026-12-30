@@ -1,7 +1,7 @@
 {
   "name": "noodlestan/no-comply",
   "version": "0.0.11",
-  "description": "SolidJS layered library ecosystem spanning foundational types, accessibility primitives, contexts and services, composable controllers, a themeable component library, and developer tooling.",
+  "description": "Monorepo containing the No Comply roadmap, library packages, CLI tools to extract codebase matadata, docs and demo applications, and their backlogs, and knowledge.",
   "keywords": [
     "solidjs",
     "ui",
@@ -50,7 +50,7 @@
     "ci": "npm run ci:root && npm run dep-check && turbo run ci"
   },
   "devDependencies": {
-    "@noodlestan/conventions-typescript": "0.1.0",
+    "@noodlestan/conventions-typescript": "0.2.0",
     "@noodlestan/conventions-unit-tests": "0.1.0",
     "@noodlestan/esbuild": "0.1.1",
     "@noodlestan/eslint-config": "0.0.9",

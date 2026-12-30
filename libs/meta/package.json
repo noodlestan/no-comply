@@ -19,7 +19,7 @@
     "url": "https://github.com/noodlestan/no-comply.git",
     "directory": "libs/meta"
   },
-  "private": false,
+  "private": true,
   "publishConfig": {
     "access": "public"
   },
@@ -46,7 +46,7 @@
     "ci": "npm run lint && npm run build && npm run test:ci"
   },
   "dependencies": {
-    "@purrception/lang-ts": "0.1.0",
+    "@purrception/lang-ts": "0.1.1",
     "@purrception/primitives": "0.1.0"
   },
   "peerDependencies": {},

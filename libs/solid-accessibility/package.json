@@ -1,7 +1,7 @@
 {
   "name": "@no-comply/solid-accessibility",
   "version": "0.0.11",
-  "description": "Aria types, primitives, and utils for SolidJS applications and component libraries",
+  "description": "Aria types, primitives, and utils for SolidJS applications and component libraries.",
   "keywords": [
     "library",
     "accessibility",

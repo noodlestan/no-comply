@@ -1,7 +1,7 @@
 {
   "name": "@no-comply/solid-composables",
   "version": "0.0.12",
-  "description": "Composable components, controllers, and mixins for SolidJS applications and component libraries",
+  "description": "Composable components, controllers, and mixins for SolidJS applications and component libraries.",
   "keywords": [
     "library",
     "composables",
@@ -54,7 +54,7 @@
     "@solid-primitives/set": "0.7.3"
   },
   "peerDependencies": {
-    "lucide-solid": "^1.6.1",
+    "lucide-solid": "^1.61.0",
     "solid-js": "^1.9.17"
   },
   "devDependencies": {

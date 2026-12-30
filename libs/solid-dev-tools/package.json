@@ -1,7 +1,7 @@
 {
   "name": "@no-comply/solid-dev-tools",
   "version": "0.0.13",
-  "description": "Instrumentation and debug tools for [No Comply] applications and libraries",
+  "description": "Instrumentation and debug tools for [No Comply] applications and libraries.",
   "keywords": [
     "library",
     "dev-tools",
