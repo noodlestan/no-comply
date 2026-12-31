@@ -133,8 +133,8 @@ Execution occurs from `$WORKSPACE/`; code changes are in `$PROJECT`. The generic
 
 ### Upstream Work
 
-- Plan: `modal-dialog-native-api` – `$PROJECT/_backlog/3-now/modal-dialog-native-api/plan.md` — established the native `ModalDialog` foundation.
-- Plan: `modal-dialog-demo-corrections` – `$PROJECT/_backlog/3-now/modal-dialog-demo-corrections/plan.md` — clarified the current dialog demo patterns.
+- Plan: `modal-dialog-native-api` – `$PROJECT/_backlog/1-done/modal-dialog-native-api/plan.md` — established the native `ModalDialog` foundation.
+- Plan: `modal-dialog-demo-corrections` – `$PROJECT/_backlog/1-done/modal-dialog-demo-corrections/plan.md` — clarified the current dialog demo patterns.
 
 ### Required Skills
 

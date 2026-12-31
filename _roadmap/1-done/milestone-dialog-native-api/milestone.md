@@ -35,11 +35,11 @@
 
 ## Summary
 
-Complete the native `<dialog>` migration for `ModalDialog`: lifecycle first, then consumer-controlled dismissal, then visual and demo cleanup. The first plan is delivered; the remaining two are planning.
+Complete the native `<dialog>` migration for `ModalDialog`: lifecycle first, then consumer-controlled dismissal, then visual and demo cleanup. All three plans are delivered (`DONE`).
 
 ## Scope
 
-Work spans four packages in `$PROJECT`, coordinated through three plans in `$PROJECT/_backlog/3-now`.
+Work spans four packages in `$PROJECT`, coordinated through three plans in `$PROJECT/_backlog/1-done`.
 
 ### (Scope) Package: Solid Contexts
 
@@ -50,7 +50,7 @@ Work spans four packages in `$PROJECT`, coordinated through three plans in `$PRO
 **Changes:**
 
 - Native `close`/`cancel`-driven state, `open()`/`onOpenChange`, and modal stack service deletion (delivered).
-- New `escapeDismisses` and `clickOutsideDismisses` options (planned).
+- New `escapeDismisses` and `clickOutsideDismisses` options (delivered).
 
 **Dependencies:**
 
@@ -65,8 +65,8 @@ Work spans four packages in `$PROJECT`, coordinated through three plans in `$PRO
 **Changes:**
 
 - Native-only controller with opt-in focus trap and optional Portal (delivered).
-- New dismissal props composed through the controller (planned).
-- Dead closing-transition CSS removed (planned).
+- New dismissal props composed through the controller (delivered).
+- Dead closing-transition CSS removed (delivered).
 
 **Dependencies:**
 
@@ -81,7 +81,7 @@ Work spans four packages in `$PROJECT`, coordinated through three plans in `$PRO
 **Changes:**
 
 - Native dialog rendering, sizes, portal and trap props (delivered).
-- Dismissal props, centering, backdrop, and ARIA label wiring (planned).
+- Dismissal props, centering, backdrop, and ARIA label wiring (delivered).
 
 **Dependencies:**
 
@@ -96,7 +96,7 @@ Work spans four packages in `$PROJECT`, coordinated through three plans in `$PRO
 **Changes:**
 
 - New playground harness and native-dialog examples (delivered).
-- New dismissal examples, demo cleanup, and `QuitAppDialog` migration (planned).
+- New dismissal examples, demo cleanup, and `QuitAppDialog` migration (delivered).
 
 **Dependencies:**
 
@@ -145,11 +145,11 @@ Execution occurs from `$WORKSPACE/`; work is performed in the `$PROJECT` checkou
 
 ## Phases
 
-| Index | Name                        | Status     |
-| ----- | --------------------------- | ---------- |
-| 1     | Native dialog lifecycle     | `DONE`     |
-| 2     | Dismissal controls          | `PLANNING` |
-| 3     | Appearance and demo cleanup | `PLANNING` |
+| Index | Name                        | Status |
+| ----- | --------------------------- | ------ |
+| 1     | Native dialog lifecycle     | `DONE` |
+| 2     | Dismissal controls          | `DONE` |
+| 3     | Appearance and demo cleanup | `DONE` |
 
 ### Phase: 1 — Native dialog lifecycle
 
@@ -205,7 +205,7 @@ Execution occurs from `$WORKSPACE/`; work is performed in the `$PROJECT` checkou
 
 ### Next
 
-Plan the corrective plans `click-outside-boundary` and `escape-dismisses-keyboard-guard` to `READY`; no further delegation is authorized until instructed.
+None — milestone `DONE`; corrective plans `click-outside-boundary` and `escape-dismisses-keyboard-guard` are delivered.
 
 ### Blockers
 
@@ -270,8 +270,6 @@ Run `npm run ci` from each scoped package; rebuild `$DEMO` and verify the playgr
 ### Follow Ups
 
 - Regression tests in packages that currently report no test files.
-- **Escape opt-out only suppresses one platform request** — corrective plan `escape-dismisses-keyboard-guard`.
-- **Empty dialog surface treated as outside click** — corrective plan `click-outside-boundary`.
 
 ### Feedback
 

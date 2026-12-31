@@ -108,7 +108,7 @@ Execution occurs from `$WORKSPACE/`; versioned changes are made in `$PROJECT` on
 
 ### Upstream Work
 
-- Plan: `evolve-signup-screen-state` – `$PROJECT/_backlog/3-now/plan-evolve-signup-screen-state/plan.md` — source of the library changes.
+- Plan: `evolve-signup-screen-state` – `$PROJECT/_backlog/1-done/plan-evolve-signup-screen-state/plan.md` — source of the library changes.
 
 ### Required Skills
 
