@@ -2,6 +2,8 @@
 
 **Continues Monday.** This captures the session state; it is not a plan.
 
+> **Update 2026-12-31 (supersedes the state below):** the staged changes were committed as `c0c105e` (iterations 1–2 delivered). Plan `field-feedback` is `DONE` — feedback now renders red via `FieldFeedback` in all three fields. This plan moved to `_backlog/3-now/`; still open: submit-button size, field-validation encapsulation (proto-iteration in the plan), and the unchecked findings below (text-input focus/size, invalid-form message, feedback variant vocabulary). Resume from the parking lot (`_backlog/_parking-lot.md`).
+
 ## Where state lives
 
 - Repository: `$PROJECT`, branch `main`, 16 commits ahead of `origin/main`, nothing pushed.
