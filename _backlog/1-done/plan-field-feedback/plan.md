@@ -2,7 +2,7 @@
 
 **ID:** `field-feedback`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Template:** `$DOMAINS/plans/templates/plan.tart`
 
@@ -22,14 +22,14 @@
 
 ## Path Variables
 
-| Variable               | Resolved Path                                 | Purpose                                |
-| ---------------------- | --------------------------------------------- | -------------------------------------- |
-| `$WORKSPACE`           | Current working directory                     | Workspace root directory.              |
-| `$DOMAINS`             | `$WORKSPACE/.agents/domains`                  | Agent context files.                   |
-| `$PROJECT`             | `$WORKSPACE/checkouts/no-comply`              | Repository root.                       |
-| `$PLAN`                | `$PROJECT/_backlog/3-now/plan-field-feedback` | Plan, specification, and instructions. |
-| `$PACKAGE_STANDARD_UI` | `$PROJECT/libs/standard-ui`                   | Home of the new `FieldFeedback`.       |
-| `$APP_DEMO`            | `$PROJECT/apps/standard-ui-demo`              | Playground page and signup fields.     |
+| Variable               | Resolved Path                                  | Purpose                                |
+| ---------------------- | ---------------------------------------------- | -------------------------------------- |
+| `$WORKSPACE`           | Current working directory                      | Workspace root directory.              |
+| `$DOMAINS`             | `$WORKSPACE/.agents/domains`                   | Agent context files.                   |
+| `$PROJECT`             | `$WORKSPACE/checkouts/no-comply`               | Repository root.                       |
+| `$PLAN`                | `$PROJECT/_backlog/1-done/plan-field-feedback` | Plan, specification, and instructions. |
+| `$PACKAGE_STANDARD_UI` | `$PROJECT/libs/standard-ui`                    | Home of the new `FieldFeedback`.       |
+| `$APP_DEMO`            | `$PROJECT/apps/standard-ui-demo`               | Playground page and signup fields.     |
 
 ## Summary
 
@@ -259,7 +259,7 @@ refactor(standard-ui-demo): Adopt FieldFeedback in signup fields.
 
 ### Next
 
-Delegate iteration `add-field-feedback-component` to an `agent-worker`; then delegate `document-field-feedback-playground` and `adopt-field-feedback-in-signup-fields`.
+All iterations `DONE` — see Items and commit tables for hashes.
 
 ### Blockers
 
