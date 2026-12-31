@@ -5,9 +5,9 @@ import { FIELD_LABEL_PROPS } from './constants';
 import { createFieldLabel } from './createFieldLabel';
 import type { FieldLabelProps } from './types';
 
-export type Props = ClosedTagProps & FieldLabelProps;
+type Props = ClosedTagProps & FieldLabelProps;
 
-export const FieldLabel: ParentComponent<FieldLabelProps> = props => {
+export const FieldLabel: ParentComponent<Props> = props => {
 	const [locals, $others] = splitProps(props, [...FIELD_LABEL_PROPS, 'children']);
 
 	const { $root } = createFieldLabel(locals);
