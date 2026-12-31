@@ -79,6 +79,18 @@ const data = {
 			},
 		],
 	},
+	FieldFeedback: {
+		examples: [
+			{
+				title: 'Basic usage',
+				description:
+					'Field feedback always renders in the semantic error colour; there are no colour or size variants.',
+				tsx: `<Flex padding="l" direction="column" wrap>
+					<FieldFeedback tsx-view-target>Password must be at least 8 characters.</FieldFeedback>
+				</Flex>`,
+			},
+		],
+	},
 	ModalDialog: {
 		examples: [
 			{

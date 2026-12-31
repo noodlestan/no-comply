@@ -13,6 +13,7 @@ import {
 	Divider,
 	ExpandButton,
 	Field,
+	FieldFeedback,
 	FieldLabel,
 	Fieldset,
 	FieldsetLabel,
@@ -67,6 +68,7 @@ export const STATIC_SCOPE = {
 	ToastMessage,
 	// form
 	Field,
+	FieldFeedback,
 	FieldLabel,
 	Fieldset,
 	FieldsetLabel,
