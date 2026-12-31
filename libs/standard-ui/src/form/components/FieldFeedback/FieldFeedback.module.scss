@@ -1,0 +1,9 @@
+@use '../../../theme/mixins/color.scss' as *;
+
+@layer lib.standard-ui.field-feedback {
+  .FieldFeedback {
+    @include set-palette(__field-feedback-fg, bad);
+    @include set-level(__field-feedback-fg, fg-saturated);
+    @include apply-color(color, __field-feedback-fg);
+  }
+}
