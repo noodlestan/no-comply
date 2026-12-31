@@ -117,7 +117,7 @@ Execution occurs from `$WORKSPACE/`; work is performed in `$PROJECT`, verified i
 
 | Iteration / Instructions                                                                                  | Status  |
 | --------------------------------------------------------------------------------------------------------- | ------- |
-| Iteration: Add FieldFeedback Component `./instructions/add-field-feedback-component.md`                   | `READY` |
+| Iteration: Add FieldFeedback Component `./instructions/add-field-feedback-component.md`                   | `DONE`  |
 | Iteration: Document FieldFeedback Playground `./instructions/document-field-feedback-playground.md`       | `READY` |
 | Iteration: Adopt FieldFeedback in Signup Fields `./instructions/adopt-field-feedback-in-signup-fields.md` | `READY` |
 
@@ -125,7 +125,7 @@ Execution occurs from `$WORKSPACE/`; work is performed in `$PROJECT`, verified i
 
 **Id:** `add-field-feedback-component`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Deliver the `FieldFeedback` component in Standard UI so field feedback renders in the fixed semantic error colour without inline styles.
 
@@ -147,9 +147,9 @@ Execution occurs from `$WORKSPACE/`; work is performed in `$PROJECT`, verified i
 
 #### Commits:
 
-| ID                             | Repository / Checkout / Branch  | Policy   | Hash  | Status     |
-| ------------------------------ | ------------------------------- | -------- | ----- | ---------- |
-| `add-field-feedback-component` | No Comply / `$PROJECT` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                             | Repository / Checkout / Branch  | Policy   | Hash      | Status      |
+| ------------------------------ | ------------------------------- | -------- | --------- | ----------- |
+| `add-field-feedback-component` | No Comply / `$PROJECT` / `main` | `NOPUSH` | `3beeb5f` | `COMMITTED` |
 
 ##### Commit: add-field-feedback-component
 
