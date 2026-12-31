@@ -22,14 +22,14 @@
 
 ## Path Variables
 
-| Variable               | Resolved Path                                    | Purpose                                |
-| ---------------------- | ------------------------------------------------ | -------------------------------------- |
-| `$WORKSPACE`           | Current working directory                        | Workspace root directory.              |
-| `$DOMAINS`             | `$WORKSPACE/.agents/domains`                     | Agent context files.                   |
-| `$PROJECT`             | `$WORKSPACE/checkouts/no-comply`                 | Repository root.                       |
-| `$PLAN`                | `$PROJECT/_backlog/5-refine/plan-field-feedback` | Plan, specification, and instructions. |
-| `$PACKAGE_STANDARD_UI` | `$PROJECT/libs/standard-ui`                      | Home of the new `FieldFeedback`.       |
-| `$APP_DEMO`            | `$PROJECT/apps/standard-ui-demo`                 | Playground page and signup fields.     |
+| Variable               | Resolved Path                                  | Purpose                                |
+| ---------------------- | ---------------------------------------------- | -------------------------------------- |
+| `$WORKSPACE`           | Current working directory                      | Workspace root directory.              |
+| `$DOMAINS`             | `$WORKSPACE/.agents/domains`                   | Agent context files.                   |
+| `$PROJECT`             | `$WORKSPACE/checkouts/no-comply`               | Repository root.                       |
+| `$PLAN`                | `$PROJECT/_backlog/4-next/plan-field-feedback` | Plan, specification, and instructions. |
+| `$PACKAGE_STANDARD_UI` | `$PROJECT/libs/standard-ui`                    | Home of the new `FieldFeedback`.       |
+| `$APP_DEMO`            | `$PROJECT/apps/standard-ui-demo`               | Playground page and signup fields.     |
 
 ## Summary
 
@@ -292,7 +292,7 @@ Run `npm run ci` from each scoped package; verify the playground page and signup
 
 ### Evidence
 
-- `FieldFeedback` renders feedback in the semantic `bad` colour on its playground page and on the signup screen.
+- `FieldFeedback` renders feedback in the semantic `bad` colour on its playground page and on the signup screen, evidenced by browser screenshots (or an explicit statement in the iteration report when screenshot tooling is unavailable).
 - No `hsla(var(--data-error-fg-color)` remains in the demo fields.
 - `npm run ci` passes in all scoped packages.
 
@@ -315,6 +315,7 @@ Run `npm run ci` from each scoped package; verify the playground page and signup
 - **No `size` prop in v1** — typography inherited, preserving current field appearance.
 - **Renders a `<div>`** — drop-in replacement for the current feedback div.
 - **Three iterations, one commit each** — component, sandbox registration, and field adoption are independently verifiable and independently revertible; the sandbox iteration mirrors the `Badge` registration commit (`build(standard-ui-demo): Add Badge to render scope and component examples.`).
+- **Execute fully before remaining `signup-screen-review` feedback** — user confirmed `field-feedback` runs now in planned order; the adoption iteration's `REPORT A BLOCKER` guard protects against upstream field-markup drift.
 - **Explicit sandbox example for `FieldFeedback`** — unlike `FieldLabel`'s placeholder fallback. A named example stating the fixed error colour makes the component's purpose testable at `/features/components/FieldFeedback#main`.
 
 ### Knowledge to Update

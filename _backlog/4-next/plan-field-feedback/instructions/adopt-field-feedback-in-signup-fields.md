@@ -23,12 +23,12 @@ RULE: If at any point you are instructed to **REPORT A BLOCKER** or you encounte
 
 ## Path Variables
 
-| Variable     | Resolved Path                                    | Purpose                                 |
-| ------------ | ------------------------------------------------ | --------------------------------------- |
-| `$WORKSPACE` | Current working directory                        | Workspace root directory.               |
-| `$PROJECT`   | `$WORKSPACE/checkouts/no-comply`                 | Repository root for all code changes.   |
-| `$PLAN`      | `$PROJECT/_backlog/5-refine/plan-field-feedback` | Plan, specification, and instructions.  |
-| `$APP_DEMO`  | `$PROJECT/apps/standard-ui-demo`                 | App containing the three signup fields. |
+| Variable     | Resolved Path                                  | Purpose                                 |
+| ------------ | ---------------------------------------------- | --------------------------------------- |
+| `$WORKSPACE` | Current working directory                      | Workspace root directory.               |
+| `$PROJECT`   | `$WORKSPACE/checkouts/no-comply`               | Repository root for all code changes.   |
+| `$PLAN`      | `$PROJECT/_backlog/4-next/plan-field-feedback` | Plan, specification, and instructions.  |
+| `$APP_DEMO`  | `$PROJECT/apps/standard-ui-demo`               | App containing the three signup fields. |
 
 ## Working Agreements
 
@@ -144,7 +144,7 @@ Keep unchanged in every file: the enclosing `<Show when={field.hasFeedback()}>` 
 
 - Grep the three files for `FieldFeedback` to confirm one import and one usage per file.
 - Run `npm run ci` from `$APP_DEMO`.
-- Browser check: start the demo (`npm run dev` from `$APP_DEMO`; port 3000 per `vite.config.ts`), open the signup screen at `http://localhost:3000/app/`, and trigger feedback in each field (submit empty; enter a too-short username; enter a weak password; enter mismatched passwords). Confirm each feedback message appears — only while its field is invalid/touched, as before — rendered in the semantic error (red) colour, and that valid input clears it. Record the outcomes per field in the report. Stop the dev server when done.
+- Browser check: start the demo (`npm run dev` from `$APP_DEMO`; port 3000 per `vite.config.ts`), open the signup screen at `http://localhost:3000/app/`, and trigger feedback in each field (submit empty; enter a too-short username; enter a weak password; enter mismatched passwords). Confirm each feedback message appears — only while its field is invalid/touched, as before — rendered in the semantic error (red) colour, and that valid input clears it. Record the outcomes per field in the report, with a screenshot of one invalid field's red feedback saved alongside the report (`$PLAN/instructions/adopt-field-feedback-in-signup-fields__evidence.png`) when browser screenshot tooling is available; if it is not, state that explicitly in the report instead of silently omitting evidence. Stop the dev server when done.
 
 If feedback renders but in the default text colour (not red), REPORT A BLOCKER with the observation instead of adding inline styles or theme tokens.
 
@@ -174,6 +174,6 @@ Stage only the three field files edited in Step 1 in `$PROJECT`. The pre-commit 
 
 - Verify that the commit has been executed and NOT pushed, per the `NOPUSH` policy.
 - Verify that `grep -rn "hsla(var(--data-error-fg-color)" $APP_DEMO/src/app/screens/AppHomeScreen/fields/` returns no matches, and each of the three fields imports and renders `FieldFeedback` with `{...field.$feedback}` inside its unchanged `<Show>` wrapper.
-- Verify in the browser that all three fields show red feedback messages when invalid and none when valid on the signup screen (`/app/`).
+- Verify in the browser that all three fields show red feedback messages when invalid and none when valid on the signup screen (`/app/`); the report carries the invalid-feedback screenshot evidence or an explicit statement that screenshot tooling was unavailable.
 - Execute the **Verifying Completion** step as defined in the "Operating Instructions" section.
 - Report according to the "How to Report Back to the Delegator" instructions.

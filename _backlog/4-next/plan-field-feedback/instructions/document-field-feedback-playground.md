@@ -23,13 +23,13 @@ RULE: If at any point you are instructed to **REPORT A BLOCKER** or you encounte
 
 ## Path Variables
 
-| Variable               | Resolved Path                                    | Purpose                                 |
-| ---------------------- | ------------------------------------------------ | --------------------------------------- |
-| `$WORKSPACE`           | Current working directory                        | Workspace root directory.               |
-| `$PROJECT`             | `$WORKSPACE/checkouts/no-comply`                 | Repository root for all code changes.   |
-| `$PLAN`                | `$PROJECT/_backlog/5-refine/plan-field-feedback` | Plan, specification, and instructions.  |
-| `$PACKAGE_STANDARD_UI` | `$PROJECT/libs/standard-ui`                      | Extracted-metadata source for the demo. |
-| `$APP_DEMO`            | `$PROJECT/apps/standard-ui-demo`                 | Demo app receiving the sandbox entry.   |
+| Variable               | Resolved Path                                  | Purpose                                 |
+| ---------------------- | ---------------------------------------------- | --------------------------------------- |
+| `$WORKSPACE`           | Current working directory                      | Workspace root directory.               |
+| `$PROJECT`             | `$WORKSPACE/checkouts/no-comply`               | Repository root for all code changes.   |
+| `$PLAN`                | `$PROJECT/_backlog/4-next/plan-field-feedback` | Plan, specification, and instructions.  |
+| `$PACKAGE_STANDARD_UI` | `$PROJECT/libs/standard-ui`                    | Extracted-metadata source for the demo. |
+| `$APP_DEMO`            | `$PROJECT/apps/standard-ui-demo`               | Demo app receiving the sandbox entry.   |
 
 ## Working Agreements
 
@@ -154,7 +154,7 @@ Then verify:
   - the example text "Password must be at least 8 characters." renders in the semantic error (red) colour, clearly distinct from surrounding text;
   - the sidebar lists `FieldFeedback` under the Form group.
 - Open `http://localhost:3000/features/components/FieldFeedback/playground` and confirm the playground loads without errors (no prop controls are expected — `FieldFeedback` has no own props).
-- Stop the dev server when done. Record the browser results (URLs checked, colour observed) in the report.
+- Stop the dev server when done. Record the browser results (URLs checked, colour observed) in the report, with a screenshot of `/features/components/FieldFeedback#main` saved alongside the report (`$PLAN/instructions/document-field-feedback-playground__evidence.png`) when browser screenshot tooling is available; if it is not, state that explicitly in the report instead of silently omitting evidence.
 
 If the page 404s despite a regenerated `meta.json` containing `FieldFeedback`, or the example renders unstyled/black, REPORT A BLOCKER with the evidence instead of editing routing/theme code.
 
@@ -185,6 +185,6 @@ Stage only the two files edited in Steps 1–2 (`$APP_DEMO/src/app/controllers/R
 - Verify that the commit has been executed and NOT pushed, per the `NOPUSH` policy.
 - Verify that `FieldFeedback` is imported from `@no-comply/standard-ui` and present in `STATIC_SCOPE` (`// form` section) in `RenderExample/constants.ts`.
 - Verify that `fetchComponentDocsData.tsx` contains the `FieldFeedback` examples entry with the basic-usage example in the semantic error colour.
-- Verify in the browser: `/features/components/FieldFeedback#main` renders the example in red (not the not-found page, not the placeholder "Maybe" example) and `/features/components/FieldFeedback/playground` loads.
+- Verify in the browser: `/features/components/FieldFeedback#main` renders the example in red (not the not-found page, not the placeholder "Maybe" example) and `/features/components/FieldFeedback/playground` loads; the report carries the `...#main` screenshot evidence or an explicit statement that screenshot tooling was unavailable.
 - Execute the **Verifying Completion** step as defined in the "Operating Instructions" section.
 - Report according to the "How to Report Back to the Delegator" instructions.

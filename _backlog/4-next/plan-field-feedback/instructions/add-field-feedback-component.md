@@ -23,12 +23,12 @@ RULE: If at any point you are instructed to **REPORT A BLOCKER** or you encounte
 
 ## Path Variables
 
-| Variable               | Resolved Path                                    | Purpose                                 |
-| ---------------------- | ------------------------------------------------ | --------------------------------------- |
-| `$WORKSPACE`           | Current working directory                        | Workspace root directory.               |
-| `$PROJECT`             | `$WORKSPACE/checkouts/no-comply`                 | Repository root for all code changes.   |
-| `$PLAN`                | `$PROJECT/_backlog/5-refine/plan-field-feedback` | Plan, specification, and instructions.  |
-| `$PACKAGE_STANDARD_UI` | `$PROJECT/libs/standard-ui`                      | Library where `FieldFeedback` is added. |
+| Variable               | Resolved Path                                  | Purpose                                 |
+| ---------------------- | ---------------------------------------------- | --------------------------------------- |
+| `$WORKSPACE`           | Current working directory                      | Workspace root directory.               |
+| `$PROJECT`             | `$WORKSPACE/checkouts/no-comply`               | Repository root for all code changes.   |
+| `$PLAN`                | `$PROJECT/_backlog/4-next/plan-field-feedback` | Plan, specification, and instructions.  |
+| `$PACKAGE_STANDARD_UI` | `$PROJECT/libs/standard-ui`                    | Library where `FieldFeedback` is added. |
 
 ## Working Agreements
 
