@@ -115,11 +115,11 @@ Execution occurs from `$WORKSPACE/`; work is performed in `$PROJECT`, verified i
 
 ## Items:
 
-| Iteration / Instructions                                                                                  | Status  |
-| --------------------------------------------------------------------------------------------------------- | ------- |
-| Iteration: Add FieldFeedback Component `./instructions/add-field-feedback-component.md`                   | `DONE`  |
-| Iteration: Document FieldFeedback Playground `./instructions/document-field-feedback-playground.md`       | `DONE`  |
-| Iteration: Adopt FieldFeedback in Signup Fields `./instructions/adopt-field-feedback-in-signup-fields.md` | `READY` |
+| Iteration / Instructions                                                                                  | Status |
+| --------------------------------------------------------------------------------------------------------- | ------ |
+| Iteration: Add FieldFeedback Component `./instructions/add-field-feedback-component.md`                   | `DONE` |
+| Iteration: Document FieldFeedback Playground `./instructions/document-field-feedback-playground.md`       | `DONE` |
+| Iteration: Adopt FieldFeedback in Signup Fields `./instructions/adopt-field-feedback-in-signup-fields.md` | `DONE` |
 
 ### Iteration: Add FieldFeedback Component
 
@@ -214,7 +214,7 @@ build(standard-ui-demo): Add FieldFeedback to render scope and component example
 
 **Id:** `adopt-field-feedback-in-signup-fields`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Remove the deprecated inline `hsla(var(--data-error-fg-color), 1)` feedback style from the signup fields by adopting `FieldFeedback`.
 
@@ -237,9 +237,9 @@ build(standard-ui-demo): Add FieldFeedback to render scope and component example
 
 #### Commits:
 
-| ID                                      | Repository / Checkout / Branch  | Policy   | Hash  | Status     |
-| --------------------------------------- | ------------------------------- | -------- | ----- | ---------- |
-| `adopt-field-feedback-in-signup-fields` | No Comply / `$PROJECT` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                                      | Repository / Checkout / Branch  | Policy   | Hash      | Status      |
+| --------------------------------------- | ------------------------------- | -------- | --------- | ----------- |
+| `adopt-field-feedback-in-signup-fields` | No Comply / `$PROJECT` / `main` | `NOPUSH` | `53dbcff` | `COMMITTED` |
 
 ##### Commit: adopt-field-feedback-in-signup-fields
 
