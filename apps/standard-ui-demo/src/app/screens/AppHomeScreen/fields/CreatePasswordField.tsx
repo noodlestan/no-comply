@@ -1,4 +1,4 @@
-import { Field, TextInput, type TextInputProps } from '@no-comply/standard-ui';
+import { Field, FieldFeedback, TextInput, type TextInputProps } from '@no-comply/standard-ui';
 import { type Component, Show } from 'solid-js';
 
 type Props = Pick<TextInputProps, 'value' | 'onValueChange'>;
@@ -21,9 +21,7 @@ export const CreatePasswordField: Component<Props> = props => {
 							Must have a minimum of 8 characters and include at least a number and a symbol.
 						</div>
 						<Show when={field.hasFeedback()}>
-							<div {...field.$feedback} style={{ color: 'hsla(var(--data-error-fg-color), 1)' }}>
-								{feedbackMessage()}
-							</div>
+							<FieldFeedback {...field.$feedback}>{feedbackMessage()}</FieldFeedback>
 						</Show>
 						<TextInput
 							type="password"

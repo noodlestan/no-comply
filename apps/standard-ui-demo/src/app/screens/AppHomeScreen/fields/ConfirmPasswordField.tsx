@@ -1,4 +1,4 @@
-import { Field, TextInput, type TextInputProps } from '@no-comply/standard-ui';
+import { Field, FieldFeedback, TextInput, type TextInputProps } from '@no-comply/standard-ui';
 import { type Component, Show, createEffect } from 'solid-js';
 
 type Props = Pick<TextInputProps, 'value' | 'onValueChange'> & {
@@ -53,9 +53,7 @@ export const ConfirmPasswordField: Component<Props> = props => {
 				return (
 					<>
 						<Show when={field.hasFeedback()}>
-							<div {...field.$feedback} style={{ color: 'hsla(var(--data-error-fg-color), 1)' }}>
-								{feedbackMessage()}
-							</div>
+							<FieldFeedback {...field.$feedback}>{feedbackMessage()}</FieldFeedback>
 						</Show>
 						<TextInput
 							type="password"
