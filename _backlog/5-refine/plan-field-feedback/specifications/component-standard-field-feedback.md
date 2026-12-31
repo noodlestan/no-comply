@@ -40,7 +40,7 @@ Render children as field feedback text, always in the semantic error colour. No 
 
 **Own props:**
 
-- none
+- none — `FieldFeedbackProps` is an empty props object; `FIELD_FEEDBACK_PROPS` is an empty prop-key list.
 
 **Composed props:**
 
@@ -49,6 +49,16 @@ Render children as field feedback text, always in the semantic error colour. No 
 ## Computes
 
 - `classList` with the `FieldFeedback` class from its SCSS module.
+
+## Exposes API
+
+**$root** = `{ classList: ClassList }` — local only; no headless or mixin roots are composed.
+
+- RULE: The factory MUST use `createExposable($FIELD_FEEDBACK, props)` with `$FIELD_FEEDBACK = 'component:standard:field-feedback'`, destructuring only `[locals, expose]` (no `compose()` — nothing is composed, following `ContentPaletteMixin`).
+
+## Parts
+
+- None — single-part component; the `<div>` root is the only part.
 
 ## Component
 
@@ -90,3 +100,5 @@ Own SCSS module (`FieldFeedback.module.scss`), layer `lib.standard-ui.field-feed
 ```
 
 Colour is composed from the semantic `bad` palette at the `fg-saturated` level — never an inline style or the deprecated `--data-error-fg-color` HSL tuple. Typography is inherited from the enclosing field, preserving current appearance.
+
+The `bad` palette (`--bad-palette`/`--bad-color`, from `--p-red`) and the `fg-saturated` level are defined under `[data-theme-standard]` in `theme/styles/foundations/color.scss`; the component adds no new tokens and assumes the theme ancestor every Standard UI component assumes. `ClosedTagProps` still permits a consumer `style`, but the component itself never sets an inline style, and call sites must not pass the deprecated `hsla(var(--data-error-fg-color), 1)` style.
