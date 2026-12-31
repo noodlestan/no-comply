@@ -23,13 +23,13 @@ RULE: If at any point you are instructed to **REPORT A BLOCKER** or you encounte
 
 ## Path Variables
 
-| Variable               | Resolved Path                                  | Purpose                                 |
-| ---------------------- | ---------------------------------------------- | --------------------------------------- |
-| `$WORKSPACE`           | Current working directory                      | Workspace root directory.               |
-| `$PROJECT`             | `$WORKSPACE/checkouts/no-comply`               | Repository root for all code changes.   |
-| `$PLAN`                | `$PROJECT/_backlog/4-next/plan-field-feedback` | Plan, specification, and instructions.  |
-| `$PACKAGE_STANDARD_UI` | `$PROJECT/libs/standard-ui`                    | Extracted-metadata source for the demo. |
-| `$APP_DEMO`            | `$PROJECT/apps/standard-ui-demo`               | Demo app receiving the sandbox entry.   |
+| Variable               | Resolved Path                                 | Purpose                                 |
+| ---------------------- | --------------------------------------------- | --------------------------------------- |
+| `$WORKSPACE`           | Current working directory                     | Workspace root directory.               |
+| `$PROJECT`             | `$WORKSPACE/checkouts/no-comply`              | Repository root for all code changes.   |
+| `$PLAN`                | `$PROJECT/_backlog/3-now/plan-field-feedback` | Plan, specification, and instructions.  |
+| `$PACKAGE_STANDARD_UI` | `$PROJECT/libs/standard-ui`                   | Extracted-metadata source for the demo. |
+| `$APP_DEMO`            | `$PROJECT/apps/standard-ui-demo`              | Demo app receiving the sandbox entry.   |
 
 ## Working Agreements
 

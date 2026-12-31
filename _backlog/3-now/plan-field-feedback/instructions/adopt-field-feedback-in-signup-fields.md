@@ -23,12 +23,12 @@ RULE: If at any point you are instructed to **REPORT A BLOCKER** or you encounte
 
 ## Path Variables
 
-| Variable     | Resolved Path                                  | Purpose                                 |
-| ------------ | ---------------------------------------------- | --------------------------------------- |
-| `$WORKSPACE` | Current working directory                      | Workspace root directory.               |
-| `$PROJECT`   | `$WORKSPACE/checkouts/no-comply`               | Repository root for all code changes.   |
-| `$PLAN`      | `$PROJECT/_backlog/4-next/plan-field-feedback` | Plan, specification, and instructions.  |
-| `$APP_DEMO`  | `$PROJECT/apps/standard-ui-demo`               | App containing the three signup fields. |
+| Variable     | Resolved Path                                 | Purpose                                 |
+| ------------ | --------------------------------------------- | --------------------------------------- |
+| `$WORKSPACE` | Current working directory                     | Workspace root directory.               |
+| `$PROJECT`   | `$WORKSPACE/checkouts/no-comply`              | Repository root for all code changes.   |
+| `$PLAN`      | `$PROJECT/_backlog/3-now/plan-field-feedback` | Plan, specification, and instructions.  |
+| `$APP_DEMO`  | `$PROJECT/apps/standard-ui-demo`              | App containing the three signup fields. |
 
 ## Working Agreements
 
@@ -57,7 +57,7 @@ Replace the deprecated inline error-colour style in the three signup fields with
   - `$APP_DEMO/src/app/screens/AppHomeScreen/fields/ConfirmPasswordField.tsx`
 - Headless source of the spread: `field.$feedback` is `{}` (type `object`) in `$PROJECT/libs/solid-composables/src/form/controllers/Field/createField.ts` — the spread is currently a no-op placeholder and stays as-is.
 
-**Prerequisites:** iteration `add-field-feedback-component` must be DONE — `FieldFeedback` is exported from `@no-comply/standard-ui`. If the export is missing, REPORT A BLOCKER. Each field file must currently contain the exact inline-styled feedback `<div>` shown in Step 1; if any file's feedback markup has changed (e.g. the upstream `signup-screen-review` plan landed first), REPORT A BLOCKER with the observed markup instead of improvising a replacement.
+**Prerequisites:** iterations `add-field-feedback-component` and `document-field-feedback-playground` must be DONE — `FieldFeedback` is exported from `@no-comply/standard-ui` and registered in the demo sandbox. If either is missing, REPORT A BLOCKER. Each field file must currently contain the exact inline-styled feedback `<div>` shown in Step 1; if any file's feedback markup has changed (e.g. the upstream `signup-screen-review` plan landed first), REPORT A BLOCKER with the observed markup instead of improvising a replacement.
 
 - RULE: You MUST follow any links under `## Mandatory Reading` sections found in the listed files.
 - RULE: If you are unable to read a file linked under `## Mandatory Reading` you must stop and REPORT A BLOCKER.

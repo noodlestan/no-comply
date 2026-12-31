@@ -22,14 +22,14 @@
 
 ## Path Variables
 
-| Variable               | Resolved Path                                  | Purpose                                |
-| ---------------------- | ---------------------------------------------- | -------------------------------------- |
-| `$WORKSPACE`           | Current working directory                      | Workspace root directory.              |
-| `$DOMAINS`             | `$WORKSPACE/.agents/domains`                   | Agent context files.                   |
-| `$PROJECT`             | `$WORKSPACE/checkouts/no-comply`               | Repository root.                       |
-| `$PLAN`                | `$PROJECT/_backlog/4-next/plan-field-feedback` | Plan, specification, and instructions. |
-| `$PACKAGE_STANDARD_UI` | `$PROJECT/libs/standard-ui`                    | Home of the new `FieldFeedback`.       |
-| `$APP_DEMO`            | `$PROJECT/apps/standard-ui-demo`               | Playground page and signup fields.     |
+| Variable               | Resolved Path                                 | Purpose                                |
+| ---------------------- | --------------------------------------------- | -------------------------------------- |
+| `$WORKSPACE`           | Current working directory                     | Workspace root directory.              |
+| `$DOMAINS`             | `$WORKSPACE/.agents/domains`                  | Agent context files.                   |
+| `$PROJECT`             | `$WORKSPACE/checkouts/no-comply`              | Repository root.                       |
+| `$PLAN`                | `$PROJECT/_backlog/3-now/plan-field-feedback` | Plan, specification, and instructions. |
+| `$PACKAGE_STANDARD_UI` | `$PROJECT/libs/standard-ui`                   | Home of the new `FieldFeedback`.       |
+| `$APP_DEMO`            | `$PROJECT/apps/standard-ui-demo`              | Playground page and signup fields.     |
 
 ## Summary
 
@@ -233,6 +233,7 @@ build(standard-ui-demo): Add FieldFeedback to render scope and component example
 **Dependencies:**
 
 - Iteration: Add FieldFeedback Component must be completed first.
+- Iteration: Document FieldFeedback Playground must be completed first.
 
 #### Commits:
 

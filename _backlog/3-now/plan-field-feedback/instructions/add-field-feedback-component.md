@@ -23,12 +23,12 @@ RULE: If at any point you are instructed to **REPORT A BLOCKER** or you encounte
 
 ## Path Variables
 
-| Variable               | Resolved Path                                  | Purpose                                 |
-| ---------------------- | ---------------------------------------------- | --------------------------------------- |
-| `$WORKSPACE`           | Current working directory                      | Workspace root directory.               |
-| `$PROJECT`             | `$WORKSPACE/checkouts/no-comply`               | Repository root for all code changes.   |
-| `$PLAN`                | `$PROJECT/_backlog/4-next/plan-field-feedback` | Plan, specification, and instructions.  |
-| `$PACKAGE_STANDARD_UI` | `$PROJECT/libs/standard-ui`                    | Library where `FieldFeedback` is added. |
+| Variable               | Resolved Path                                 | Purpose                                 |
+| ---------------------- | --------------------------------------------- | --------------------------------------- |
+| `$WORKSPACE`           | Current working directory                     | Workspace root directory.               |
+| `$PROJECT`             | `$WORKSPACE/checkouts/no-comply`              | Repository root for all code changes.   |
+| `$PLAN`                | `$PROJECT/_backlog/3-now/plan-field-feedback` | Plan, specification, and instructions.  |
+| `$PACKAGE_STANDARD_UI` | `$PROJECT/libs/standard-ui`                   | Library where `FieldFeedback` is added. |
 
 ## Working Agreements
 
@@ -54,7 +54,7 @@ Add the `FieldFeedback` component to the Form group of `@no-comply/standard-ui`:
 - Shape model: `$PACKAGE_STANDARD_UI/src/form/components/FieldLabel/` (`FieldLabel.tsx`, `createFieldLabel.ts`, `constants.ts`, `types.ts`, `FieldLabel.module.scss`, `index.ts`) — mirror its file layout, factory shape, and `@index` barrel header; drop the headless compose and the `size` prop.
 - No-compose factory precedent: `$PACKAGE_STANDARD_UI/src/color/mixins/ContentPalette/createContentPaletteMixin.ts` and `$PACKAGE_STANDARD_UI/src/content/mixins/AlignContentHeight/createAlignContentHeight.ts` — destructure only `[locals, expose]` from `createExposable` when nothing is composed.
 - Empty-props precedent: `$PACKAGE_STANDARD_UI/src/menu/mixins/Menu/types.ts` (`MenuMixinProps = object`) and `.../Menu/constants.ts` (`definePropKeys<...>()([])`).
-- Colour machinery: `$PACKAGE_STANDARD_UI/src/theme/mixins/color.scss` (`set-palette`, `set-level`, `apply-color`) and `$PACKAGE_STANDARD_UI/src/content/mixins/Badge/BadgeMixin.module.scss` (fg level usage). The `bad` palette and `fg-saturated` level are already defined in `$PACKAGE_STANDARD_UI/src/theme/styles/foundations/color.scss`; add no new tokens.
+- Colour machinery: `$PACKAGE_STANDARD_UI/src/theme/mixins/color.scss` (`set-palette`, `set-level`, `apply-color`) and `$PACKAGE_STANDARD_UI/src/content/mixins/Badge/BadgeMixin.module.scss` (fg level usage). The `bad` palette and `fg-saturated` level are already defined in `$PACKAGE_STANDARD_UI/src/theme/styles/foundations/color.scss`, and `danger` selects the `bad` palette in `$PACKAGE_STANDARD_UI/src/theme/styles/surfaces/surfaces.scss`; add no new tokens.
 
 **Spec decisions (do not revisit):**
 
