@@ -118,7 +118,7 @@ Execution occurs from `$WORKSPACE/`; work is performed in `$PROJECT`, verified i
 | Iteration / Instructions                                                                                  | Status  |
 | --------------------------------------------------------------------------------------------------------- | ------- |
 | Iteration: Add FieldFeedback Component `./instructions/add-field-feedback-component.md`                   | `DONE`  |
-| Iteration: Document FieldFeedback Playground `./instructions/document-field-feedback-playground.md`       | `READY` |
+| Iteration: Document FieldFeedback Playground `./instructions/document-field-feedback-playground.md`       | `DONE`  |
 | Iteration: Adopt FieldFeedback in Signup Fields `./instructions/adopt-field-feedback-in-signup-fields.md` | `READY` |
 
 ### Iteration: Add FieldFeedback Component
@@ -170,7 +170,7 @@ build(standard-ui): Add FieldFeedback component.
 
 **Id:** `document-field-feedback-playground`
 
-**Status:** `READY`
+**Status:** `DONE`
 
 **Purpose:** Make `FieldFeedback` documented and visually testable in the demo sandbox, mirroring how `FieldLabel` reaches `/features/components/FieldLabel` and how `Badge` was registered for the sandbox.
 
@@ -192,9 +192,9 @@ build(standard-ui): Add FieldFeedback component.
 
 #### Commits:
 
-| ID                                   | Repository / Checkout / Branch  | Policy   | Hash  | Status     |
-| ------------------------------------ | ------------------------------- | -------- | ----- | ---------- |
-| `document-field-feedback-playground` | No Comply / `$PROJECT` / `main` | `NOPUSH` | (TBD) | `AUTHORED` |
+| ID                                   | Repository / Checkout / Branch  | Policy   | Hash      | Status      |
+| ------------------------------------ | ------------------------------- | -------- | --------- | ----------- |
+| `document-field-feedback-playground` | No Comply / `$PROJECT` / `main` | `NOPUSH` | `642c65c` | `COMMITTED` |
 
 ##### Commit: document-field-feedback-playground
 
