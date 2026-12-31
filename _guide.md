@@ -126,4 +126,5 @@ Run from the repository root (monorepo):
 
 ```bash
 npm run ci # lint, build and test
+npm run peer:check # enforces Noodlestan commons conventions
 ```

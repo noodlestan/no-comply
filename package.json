@@ -47,9 +47,11 @@
     "extract": "turbo run extract",
     "dep-check": "turbo run dep-check",
     "ci:root": "npm run lint",
-    "ci": "npm run ci:root && npm run dep-check && turbo run ci"
+    "ci": "npm run ci:root && npm run dep-check && turbo run ci",
+    "peer:check": "commons-peer-cli check"
   },
   "devDependencies": {
+    "@noodle-commons/peer": "0.1.0",
     "@noodlestan/conventions-typescript": "0.2.0",
     "@noodlestan/conventions-unit-tests": "0.1.0",
     "@noodlestan/esbuild": "0.1.1",
