@@ -6,7 +6,6 @@
 - Make two Badge palette colours distinct in value (two are too close).
 - Fix the visual breakage in the dropdown selector.
 - Add bottom spacing between the playground Source/preview/html tabs and the component.
-- Fix demo dev-server crashes: `npm run dev` in `$APP_DEMO` usually crashes/needs restarting when agents run `npm run ci`, pre-commit hooks, or `build:clean`, because a `meta.json` file temporarily disappears; make the meta file not a hard build requirement (e.g. load it asynchronously). Pointer: `$WORKSPACE/checkouts/artificials-web` consumes similar meta files (Astro SSG — note the SSG difference).
 
 ## UNKNOWN
 
