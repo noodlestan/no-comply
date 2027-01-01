@@ -25,6 +25,12 @@ export function createPressable(
 			ev.preventDefault();
 			return;
 		}
+		// In nativePress mode a keyboard activation already fired onPress at
+		// keydown; the following native click (detail 0) must not fire it again.
+		// Its native side-effects (submit, navigation) still happen.
+		if (locals.nativePress && ev.detail === 0) {
+			return;
+		}
 		locals.onPress?.(ev);
 	};
 
@@ -34,8 +40,12 @@ export function createPressable(
 		}
 		if (ev.key === 'Enter' || ev.key === ' ') {
 			// Prevent the native click that follows Enter (and Space on a button)
-			// from dispatching onPress a second time.
-			ev.preventDefault();
+			// from dispatching onPress a second time. In nativePress mode the
+			// native click is allowed through so its side-effects happen; the
+			// onClick detail guard above suppresses the duplicate onPress.
+			if (!locals.nativePress) {
+				ev.preventDefault();
+			}
 			ev.stopImmediatePropagation();
 			locals.onPress?.(ev);
 		}

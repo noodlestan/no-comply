@@ -8,4 +8,5 @@ export const $PRESSABLE = 'controller:composable:pressable';
 export const PRESSABLE_PROPS = definePropKeys<PressableProps>()([
 	...ARIA_PRESSABLE_PROPS,
 	...PRESS_EVENT_HANDLERS,
+	'nativePress',
 ]);
