@@ -13,7 +13,11 @@ export default function (): DocsSectionData {
 				<AnchoredPopover
 					anchor="start-end"
 					direction="inline"
-					trigger={trigger => <Button {...trigger}>Open popover</Button>}
+					trigger={trigger => (
+						<Button {...trigger} nativePress={true}>
+							Open popover
+						</Button>
+					)}
 				>
 					{popover => <ExamplePopoverContents id={popover.id} />}
 				</AnchoredPopover>
@@ -22,7 +26,11 @@ export default function (): DocsSectionData {
 				<AnchoredPopover
 					anchor="start-end"
 					direction="block"
-					trigger={trigger => <Button {...trigger}>Open popover</Button>}
+					trigger={trigger => (
+						<Button {...trigger} nativePress={true}>
+							Open popover
+						</Button>
+					)}
 				>
 					{popover => <ExamplePopoverContents id={popover.id} />}
 				</AnchoredPopover>

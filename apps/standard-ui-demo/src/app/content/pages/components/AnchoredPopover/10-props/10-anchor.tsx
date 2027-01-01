@@ -15,7 +15,11 @@ export default function (): DocsSectionData {
 					<AnchoredPopover
 						direction="inline"
 						anchor="start-end"
-						trigger={trigger => <Button {...trigger}>Open popover</Button>}
+						trigger={trigger => (
+							<Button {...trigger} nativePress={true}>
+								Open popover
+							</Button>
+						)}
 					>
 						{popover => <ExamplePopoverContents id={popover.id} />}
 					</AnchoredPopover>
@@ -24,7 +28,11 @@ export default function (): DocsSectionData {
 			createDocsItemData({ title: 'start-start', props }, () => (
 				<AnchoredPopover
 					anchor="start-start"
-					trigger={trigger => <Button {...trigger}>Open popover</Button>}
+					trigger={trigger => (
+						<Button {...trigger} nativePress={true}>
+							Open popover
+						</Button>
+					)}
 				>
 					{popover => <ExamplePopoverContents id={popover.id} />}
 				</AnchoredPopover>
@@ -35,7 +43,11 @@ export default function (): DocsSectionData {
 					<AnchoredPopover
 						anchor="end-start"
 						direction="block"
-						trigger={trigger => <Button {...trigger}>Open popover</Button>}
+						trigger={trigger => (
+							<Button {...trigger} nativePress={true}>
+								Open popover
+							</Button>
+						)}
 					>
 						{popover => <ExamplePopoverContents id={popover.id} />}
 					</AnchoredPopover>

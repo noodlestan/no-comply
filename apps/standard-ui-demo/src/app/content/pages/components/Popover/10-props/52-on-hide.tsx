@@ -12,7 +12,12 @@ export default createDocsSectionData({
 
 			return (
 				<>
-					<Button id="trigger-id" popoverTarget="popover-id" popoverTargetAction="show">
+					<Button
+						id="trigger-id"
+						popoverTarget="popover-id"
+						popoverTargetAction="show"
+						nativePress={true}
+					>
 						Open popover
 					</Button>
 					<Popover id="popover-id" onHide={handleOnHide}>

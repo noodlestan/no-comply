@@ -11,7 +11,9 @@ export default createDocsSectionData({
 		createDocsItemData({ title: 'Triggered by AnchoredPopover', props }, () => (
 			<AnchoredPopover
 				direction="inline"
-				trigger={trigger => <IconButton icon={EllipsisIcon} label="More options" {...trigger} />}
+				trigger={trigger => (
+					<IconButton icon={EllipsisIcon} label="More options" {...trigger} nativePress={true} />
+				)}
 			>
 				{content => (
 					<Menu aria-labelledby={content['aria-labelledby']}>

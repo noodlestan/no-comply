@@ -12,7 +12,7 @@ export const ExampleMenuTrigger: Component<ExamplePopoverContentsProps> = props 
 		<AnchoredPopover
 			direction="inline"
 			trigger={trigger => (
-				<Button variant="secondary" {...trigger}>
+				<Button variant="secondary" {...trigger} nativePress={true}>
 					Options
 				</Button>
 			)}

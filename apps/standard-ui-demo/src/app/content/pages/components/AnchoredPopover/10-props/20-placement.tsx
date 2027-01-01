@@ -14,7 +14,11 @@ export default function (): DocsSectionData {
 						['end-end', 'start-start'],
 						['start-start', 'end-end'],
 					]}
-					trigger={trigger => <Button {...trigger}>Open popover</Button>}
+					trigger={trigger => (
+						<Button {...trigger} nativePress={true}>
+							Open popover
+						</Button>
+					)}
 				>
 					{popover => <ExamplePopoverContents id={popover.id} />}
 				</AnchoredPopover>

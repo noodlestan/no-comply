@@ -14,7 +14,11 @@ export default function (): DocsSectionData {
 					direction="inline"
 					flip="inline"
 					gap="var(--space-gap-2)"
-					trigger={trigger => <Button {...trigger}>Open popover</Button>}
+					trigger={trigger => (
+						<Button {...trigger} nativePress={true}>
+							Open popover
+						</Button>
+					)}
 				>
 					{popover => <ExamplePopoverContents id={popover.id} />}
 				</AnchoredPopover>
