@@ -10,7 +10,8 @@ import type { LinkAPI, LinkProps } from './types';
 export const createLink = (props: LinkProps): LinkAPI => {
 	const [locals, expose] = createExposable($LINK, props);
 
-	const { $root: $pressabeRoot } = createPressable(locals);
+	const pressableProps = combineProps({ nativePress: true }, locals);
+	const { $root: $pressabeRoot } = createPressable(pressableProps);
 
 	const href = () => (locals.disabled ? undefined : locals.href);
 	const target = () => locals.target;

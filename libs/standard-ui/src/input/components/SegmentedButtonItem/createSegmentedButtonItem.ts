@@ -38,7 +38,10 @@ export const createSegmentedButtonItem = (
 
 	const disabled = () => props.disabled || isDisabled();
 
-	const pressableProps = computedProps({ disabled });
+	const pressablePropsStatic = {
+		nativePress: true,
+	};
+	const pressableProps = computedProps(pressablePropsStatic, { disabled });
 	const { $root: $pressableRoot } = compose(createPressable(pressableProps));
 
 	const { $root: $focusableRoot, $target, contextValue, isFocused } = compose(createFocusable({}));

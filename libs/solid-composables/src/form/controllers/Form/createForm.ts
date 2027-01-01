@@ -35,6 +35,7 @@ export const createForm = (props: FormProps = {}): FormAPI => {
 
 	const $submitButtonStatic = {
 		type: 'submit' as const,
+		nativePress: true,
 	};
 	const $submitButton = computedProps($submitButtonStatic, {
 		disabled: () => context.isDisabled() || context.isPending(),
