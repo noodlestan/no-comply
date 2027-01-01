@@ -294,6 +294,8 @@ To be defined when this iteration is refined.
 
 **Status:** `DRAFT`
 
+> Extracted 2027-01-01 to Plan `field-validation-encapsulation` (`$PROJECT/_backlog/6-plan/plan-field-validation-encapsulation/plan.md`, milestone `signup-demo-completion`) — this proto-iteration is superseded by that plan.
+
 **Purpose:** Capture the intent that each field unit encapsulates its own validation rules and feedback, instead of the form repeating field rules at submit time. No solution is decided yet.
 
 **Description:** Proto-iteration recording user direction from the 2026-12-31 review session. Today `CreatePasswordField` (and sibling fields) express their rules only to display validation feedback, while `SignupForm.handleSubmit` repeats part of the same rules (username minimum length, password strength, confirm-password equality) before calling `mockSubmit`. The direction: a field unit should own its rule, its feedback message, and its validity state end-to-end. Still to design when this proto-iteration is refined: the mechanism by which a field reads a sibling field's current value.
