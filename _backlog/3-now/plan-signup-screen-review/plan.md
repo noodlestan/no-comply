@@ -264,6 +264,8 @@ fix(page-signup): Render feedback in semantic colour and enlarge submit.
 
 **Status:** `DRAFT`
 
+Superseded/extracted to Plan `pressable-keyboard-activation` (`$PROJECT/_backlog/1-done/plan-pressable-keyboard-activation/plan.md`).
+
 **Purpose:** Pressing Enter or Space on the focused submit button must submit the form, as clicking it and pressing Enter in a field already do.
 
 **Description:** Reported 2026-12-31: Enter/Space on the submit button itself does not submit the form, while Enter inside a text field and mouse click on the button both do. Suspected mechanism (to confirm during investigation): `Button` composes `createPressable` from `@no-comply/solid-composables`, whose `onKeyDown` handler suppresses the native Enter/Space click (`preventDefault` + `stopImmediatePropagation`) and only invokes `locals.onPress` — but the submit button wires submission through the native `type="submit"` click (`form.$submitButton` supplies only `type`/`disabled`, no `onPress`), so keyboard activation is swallowed. The attribute layer `createAriaPressable` (`@no-comply/solid-accessibility`) sets `component`/`role`/`type`/`tabIndex` only and synthesises no keyboard behaviour.
